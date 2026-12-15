@@ -723,9 +723,9 @@ document.addEventListener('click',function(event){
             <span class="badge badge-p1">PLAYER 1 (BLUE)</span>
             <span style="font-size:0.75rem;color:#94a3b8;">HP 150 · SPD 185</span>
           </div><select id="selP1" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">🎥</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">seo.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><div class="skill-box">
-            <div class="passive-tag">🎬 장비 연동 &amp; 🎯 포커스: 기본평타(7타 직선 빔 포함) 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도</div>
-            <div class="skill-row"><strong>📸 카메라 촬영 &amp; 7타 직선 빔 (1.55s)</strong><p>짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치장비 동시 작동. 7번째 기본공격마다 긴 직선 빔(피해 5 · 포커스 스택 · 반사판/조명 연동) 발사.</p></div>
-            <div class="skill-row"><strong>🎥 촬영장비 랜덤 설치 (Ki 3.6s)</strong><p>장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(부채꼴 빔 7) · 대형 반사판(연쇄 반사 직선 빔 10, 포커스 시 적 조준) · 조명(원형 빔 5, 직선 빔 적중 시 범위 증폭).</p></div>
+            <div class="passive-tag">🎬 연쇄 장비 연동 &amp; 🎯 포커스: 기본평타(7타 직선 빔 포함) 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도</div>
+            <div class="skill-row"><strong>📸 카메라 촬영 &amp; 7타 직선 빔 (1.55s)</strong><p>짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치장비 연쇄 작동. 7번째 기본공격마다 긴 직선 빔(피해 3 · 포커스 스택 · 연쇄 트리거) 발사.</p></div>
+            <div class="skill-row"><strong>🎥 촬영장비 랜덤 설치 (Ki 3.6s)</strong><p>장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(부채꼴 빔 7) · 반사판(연쇄 반사 빔 10, 포커스 시 적 조준) · 조명(원형 빔 5, 평타·카메라·반사판·다른 조명에 닿으면 범위 증폭 후 연쇄).</p></div>
           </div></section>
 
     <!-- Center Stage -->
@@ -742,27 +742,27 @@ document.addEventListener('click',function(event){
         <div class="hud-card p1" id="hudP1">
           <div class="hud-top">
             <span class="hud-name" id="hudName0">🎥 서용욱</span>
-            <span class="hud-hp-num" id="hudHp0">86 / 150</span>
+            <span class="hud-hp-num" id="hudHp0">150 / 150</span>
           </div>
-          <div class="bar-track"><div class="bar-fill hp-fill-p1" id="hudHpBar0" style="width: 57.3333%;"></div></div>
+          <div class="bar-track"><div class="bar-fill hp-fill-p1" id="hudHpBar0" style="width: 100%;"></div></div>
           <div class="sub-bar-wrap" id="hudSub0">
-                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:58.09999999999968%"></div></div></div>
+                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
                 
               </div>
-          <div class="chip-row" id="hudChips0"><span class="chip" style="background:rgba(225,29,72,0.28);border-color:#f43f5e;color:#fecdd3;">🩸출혈 1/3 ●○○</span><span class="chip">🎬장비 랜덤 · 7타 1/7</span></div>
+          <div class="chip-row" id="hudChips0"><span class="chip">🎬장비 랜덤 · 7타 0/7</span></div>
         </div>
 
         <div class="hud-card p2" id="hudP2">
           <div class="hud-top">
-            <span class="hud-name" id="hudName1">👒 몽키 D 성준</span>
-            <span class="hud-hp-num" id="hudHp1">87 / 150</span>
+            <span class="hud-name" id="hudName1">🔧 신지환</span>
+            <span class="hud-hp-num" id="hudHp1">150 / 150</span>
           </div>
-          <div class="bar-track"><div class="bar-fill hp-fill-p2" id="hudHpBar1" style="width: 58%;"></div></div>
+          <div class="bar-track"><div class="bar-fill hp-fill-p2" id="hudHpBar1" style="width: 100%;"></div></div>
           <div class="sub-bar-wrap" id="hudSub1">
-                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:93.9229166666666%"></div></div></div>
+                <div class="sub-bar-row"><span>⚡출동</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
                 
               </div>
-          <div class="chip-row" id="hudChips1"><span class="chip">⚙️다음 기어 2</span><span class="chip">🎯유도 2.2s</span></div>
+          <div class="chip-row" id="hudChips1"><span class="chip">🚚출격 2.8s</span></div>
         </div>
       </div>
 
@@ -770,14 +770,14 @@ document.addEventListener('click',function(event){
       <div class="arena-wrap">
         <canvas id="arenaCanvas" width="600" height="600"></canvas>
 
-        <div id="readyOverlay" class="overlay">
-          <div id="readyMatchTxt" class="vs-pill">🎥 서용욱 VS 👒 몽키 D 성준</div>
+        <div id="readyOverlay" class="overlay show">
+          <div id="readyMatchTxt" class="vs-pill">🎥 서용욱 VS 🔧 신지환</div>
           <button id="btnOverlayStart" class="btn btn-primary btn-cta">⚔️ 전투 시작 (START BATTLE)</button>
         </div>
 
         <div id="winOverlay" class="overlay">
-          <div id="winTitle" class="win-title">🏆 👒 몽키 D 성준 승리!</div>
-          <div id="winSub" class="win-sub">잔여 체력 21 / 150 · 전투 시간 58.6초</div>
+          <div id="winTitle" class="win-title">🏆 승리!</div>
+          <div id="winSub" class="win-sub">전투 종료</div>
           <button id="btnRematch" class="btn btn-primary btn-cta">🔄 다시 싸우기</button>
         </div>
       </div>
@@ -785,7 +785,7 @@ document.addEventListener('click',function(event){
       <!-- Controls -->
       <div class="controls-bar">
         <div class="ctrl-group">
-          <button id="btnStartPause" class="btn btn-primary">⏸️ 일시정지</button>
+          <button id="btnStartPause" class="btn btn-primary">⚔️ 전투 시작</button>
           <button id="btnReset" class="btn">🔄 리셋</button>
         </div>
         <div class="ctrl-group">
@@ -797,18 +797,19 @@ document.addEventListener('click',function(event){
       </div>
 
       <!-- Battle Log -->
-      <div id="logBox" class="log-box"><div class="log-item">🎬 서용욱 [🪞반사판 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 고속 야구공] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚔️ 🎥 서용욱 VS 👒 몽키 D 성준 전투 개시!</div><div class="log-item">🏆 👒 몽키 D 성준 승리! (잔여 HP 21/150)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 달리기] 발동! 이동속도 대폭 증가!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 대형 무한 축구공] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 대형 무한 축구공] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 고속 야구공] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚔️ 🎥 서용욱 VS 👒 몽키 D 성준 전투 개시!</div>
-        </div>
+      <div id="logBox" class="log-box">
+        <div class="log-item">⚔️ 전투 준비 완료! 캐릭터를 선택하고 전투 시작을 눌러주세요.</div>
+      </div>
     </section>
 
     <!-- Right Panel: P2 -->
     <section id="panelP2" class="side-panel p2"><div class="panel-head">
             <span class="badge badge-p2">PLAYER 2 (RED)</span>
-            <span style="font-size:0.75rem;color:#94a3b8;">HP 150 · SPD 220</span>
-          </div><select id="selP2" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">👒</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">sungjun.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">👒</div><div class="slot-meta"><div class="slot-title">🔪 식칼 공격 사진</div><div class="slot-file">knife.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">👒</div><div class="slot-meta"><div class="slot-title">🚽 양변기 사진</div><div class="slot-file">toilet.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><div class="skill-box">
-            <div class="passive-tag">🔄 기어 순환: Ki 충전마다 광명기어 1 → 2 → 3 순서로 발동</div>
-            <div class="skill-row"><strong>👊 고무고무 난타 &amp; 🔪 식칼 찌르기 (0.95s)</strong><p>고무 주먹 7연타(사거리 90px, 타당 3 피해) 또는 35% 확률로 식칼 찌르기(사거리 118px, 12 피해 + 4초간 최대 3중첩 약한 출혈·이속감소)!</p></div>
-            <div class="skill-row"><strong>⚙️ 광명기어 1 · 2 · 3 (Ki 4.8s)</strong><p>기어1: 양변기(3 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 끌어당김) → 기어3: 야구공(7)·대형 무한 축구공(5 피해 · 오브젝트 즉파)·달리기 중 택1!</p></div>
+            <span style="font-size:0.75rem;color:#94a3b8;">HP 150 · SPD 185</span>
+          </div><select id="selP2" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">🔧</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">shin.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><div class="skill-box">
+            <div class="passive-tag">🚚 화물 트럭 2대 직선 돌진(8 피해 · 경로 오브젝트 관통 · 최진영 트럭 면역) &amp; ⚠️ 고장 위험구역(2 틱뎀)</div>
+            <div class="skill-row"><strong>🔧 공구 투척 (3.5s)</strong><p>가장 근접한 트럭(고장 우선) 방향으로 대형 공구(3 피해 · 고장 트럭 수리) 투척. 3번째 평타마다 각 트럭을 향해 2개 동시 투척.</p></div>
+            <div class="skill-row"><strong>⚡ 출동 (Ki 8.0s)</strong><p>8초마다 가장 멀리 있는 트럭 위치로 출동! 주행 중 신지환 접촉 시 적 방향으로 궤도 변경, 고장 시 즉시 수리.</p></div>
           </div></section>
   </main>
 
@@ -859,11 +860,11 @@ document.addEventListener('click',function(event){
             radius: 34,
             kiCd: 3.6,
             slots: [{ key: 'base', label: '기본 사진', file: 'seo' }],
-            passive: '🎬 장비 연동 & 🎯 포커스: 기본평타(7타 직선 빔 포함) 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도',
+            passive: '🎬 연쇄 장비 연동 & 🎯 포커스: 기본평타(7타 직선 빔 포함) 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도',
             basicTitle: '📸 카메라 촬영 & 7타 직선 빔 (1.55s)',
-            basicDesc: '짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치장비 동시 작동. 7번째 기본공격마다 긴 직선 빔(피해 5 · 포커스 스택 · 반사판/조명 연동) 발사.',
+            basicDesc: '짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치장비 연쇄 작동. 7번째 기본공격마다 긴 직선 빔(피해 3 · 포커스 스택 · 연쇄 트리거) 발사.',
             specialTitle: '🎥 촬영장비 랜덤 설치 (Ki 3.6s)',
-            specialDesc: '장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(부채꼴 빔 7) · 대형 반사판(연쇄 반사 직선 빔 10, 포커스 시 적 조준) · 조명(원형 빔 5, 직선 빔 적중 시 범위 증폭).'
+            specialDesc: '장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(부채꼴 빔 7) · 반사판(연쇄 반사 빔 10, 포커스 시 적 조준) · 조명(원형 빔 5, 평타·카메라·반사판·다른 조명에 닿으면 범위 증폭 후 연쇄).'
           },
           choi_jinyoung: {
             id: 'choi_jinyoung',
@@ -879,11 +880,11 @@ document.addEventListener('click',function(event){
               { key: 'base', label: '기본 사진', file: 'choi' },
               { key: 'truck', label: '🚚 생수 트럭 사진', file: 'choi_truck' }
             ],
-            passive: '💧 대형물통(3s 설치 · 5s 자동 폭발 · 최대 3개) & 🚚 트럭(피해 50% 감소 · 오브젝트만 타격)',
+            passive: '💧 대형물통(3s 설치 · 5s 자동 폭발 · 최대 4개 유지) & 🚚 트럭(피해 50% 감소 · 오브젝트만 타격)',
             basicTitle: '💧 500ml 생수통 투척 (1.25s)',
             basicDesc: '무반사 500ml 생수통 투척(피해 6). 벽 충돌 시 물방울 3갈래(각 3 피해, 사거리 증가) 폭발.',
             specialTitle: '🫧 대형물통(3.0s) & 🚚 생수 트럭 배달(10.0s)',
-            specialDesc: '3.0초마다 대형물통(HP 10, 5초 후 5갈래 물방울 각 4 피해) 설치. 10초마다 가장 먼 벽까지 빠르게 이동하며 대형물통 3개 배달(캐릭터 무피해 · 적 오브젝트 15 피해).'
+            specialDesc: '3.0초마다 대형물통(HP 10, 5초 후 5갈래 물방울 각 4 피해, 최대 4개) 설치. 10초마다 가장 먼 벽까지 돌진하며 최대치(4개)까지 대형물통 배달(기존 물통 삭제 없음).'
           },
           kim_dongwoo: {
             id: 'kim_dongwoo',
@@ -915,9 +916,9 @@ document.addEventListener('click',function(event){
               { key: 'base', label: '기본 사진', file: 'lee' },
               { key: 'alt', label: '😈 조롱/변신 사진', file: 'lee_taunt' }
             ],
-            passive: '💥 잣지 9스택(9 피해) & 😈 1회 부활(HP 20 · 일시 무적 & 고속 이동 "빨았어 ㅋㅋ")',
-            basicTitle: '💬 거짓말 탄환 3발 (1.35s)',
-            basicDesc: '꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 5 피해 + 가짜 2발 0 피해 "뻥!").',
+            passive: '💥 잣지 9스택(9 피해 · 폭발마다 투사체 +1, 최대 5발) & 😈 1회 부활(HP 20 · 일시 무적 & 고속 이동 "빨았어 ㅋㅋ")',
+            basicTitle: '💬 거짓말 탄환 2~5발 (1.35s)',
+            basicDesc: '초기 2발(모두 가짜 "뻥!" · 0 피해, 적중 시 잣지 스택 누적) 부채꼴 발사. 잣지 스택 폭발마다 투사체 1발씩 증가(최대 5발, 분신 공유).',
             specialTitle: '👥 완전 위장 분신술 (Ki 3.2s)',
             specialDesc: '1회 사용 시 분신 2체 소환(최대 5체 유지, 7초 지속). 분신 사망 시 6방향으로 가짜 투사체 발사!'
           },
@@ -960,7 +961,7 @@ document.addEventListener('click',function(event){
             basicTitle: '👊 고무고무 난타 & 🔪 식칼 찌르기 (0.95s)',
             basicDesc: '고무 주먹 7연타(사거리 90px, 타당 3 피해) 또는 35% 확률로 식칼 찌르기(사거리 118px, 12 피해 + 4초간 최대 3중첩 약한 출혈·이속감소)!',
             specialTitle: '⚙️ 광명기어 1 · 2 · 3 (Ki 4.8s)',
-            specialDesc: '기어1: 양변기(3 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 끌어당김) → 기어3: 야구공(7)·대형 무한 축구공(5 피해 · 오브젝트 즉파)·달리기 중 택1!'
+            specialDesc: '기어1: 양변기(3 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 끌어당김) → 기어3: 야구공(7)·대형 무한 축구공(3 피해 · 오브젝트 즉파)·달리기(적 방향 약대쉬 + 이속 대폭 증가) 중 택1!'
           },
           shin_jihwan: {
             id: 'shin_jihwan',
@@ -973,7 +974,7 @@ document.addEventListener('click',function(event){
             kiCd: 8.0,
             truckDelay: 2.8,
             slots: [{ key: 'base', label: '기본 사진', file: 'shin' }],
-            passive: '🚚 화물 트럭 2대 직선 돌진(8 피해 · 경로 오브젝트 관통 · 최진영 트럭 면역) & ⚠️ 고장 위험구역(1 틱뎀)',
+            passive: '🚚 화물 트럭 2대 직선 돌진(8 피해 · 경로 오브젝트 관통 · 최진영 트럭 면역) & ⚠️ 고장 위험구역(2 틱뎀)',
             basicTitle: '🔧 공구 투척 (3.5s)',
             basicDesc: '가장 근접한 트럭(고장 우선) 방향으로 대형 공구(3 피해 · 고장 트럭 수리) 투척. 3번째 평타마다 각 트럭을 향해 2개 동시 투척.',
             specialTitle: '⚡ 출동 (Ki 8.0s)',
@@ -1302,7 +1303,6 @@ document.addEventListener('click',function(event){
           const spec = CONFIG.CHARS[charId];
           const x = side === 0 ? 150 : CONFIG.ARENA - 150;
           const y = CONFIG.ARENA * 0.5 + (Math.random() - 0.5) * 90;
-          // 무작위 직선 출발 각도
           const ang = Math.random() * Math.PI * 2;
           return {
             side,
@@ -1335,6 +1335,7 @@ document.addEventListener('click',function(event){
             juldamBurstLeft: 0,
             juldamBurstTick: 0,
             lieStacks: 0,
+            lieProjCount: 2,
             transformTimer: 0,
             revived: false,
             // Im Jaemin
@@ -1449,6 +1450,10 @@ document.addEventListener('click',function(event){
           target.lieStacks++;
           if (target.lieStacks >= 9) {
             target.lieStacks = 0;
+            if (leeFighter && leeFighter.charId === 'lee_junmyeong' && (leeFighter.lieProjCount || 2) < 5) {
+              leeFighter.lieProjCount = Math.min(5, (leeFighter.lieProjCount || 2) + 1);
+              addPopup(leeFighter.x, leeFighter.y - leeFighter.radius - 34, `💬투사체 ${leeFighter.lieProjCount}발!`, '#c084fc', 13, 1.0);
+            }
             addShockwave(target.x, target.y, '#c084fc', 110);
             addSparks(target.x, target.y, '#e879f9', 18, 220);
             applyDamage(leeFighter, target, 9, target.x, target.y, 175, {
@@ -1458,7 +1463,7 @@ document.addEventListener('click',function(event){
               spark: '#c084fc'
             });
             triggerLeeTransform(leeFighter);
-            callbacks.onLog(`💥 이준명 [잣지 9스택 폭발]! ${target.spec.name}에게 9 피해!`);
+            callbacks.onLog(`💥 이준명 [잣지 9스택 폭발]! ${target.spec.name}에게 9 피해! (투사체 ${leeFighter ? leeFighter.lieProjCount : 2}발)`);
           }
         }
 
@@ -1622,15 +1627,15 @@ document.addEventListener('click',function(event){
         }
 
         function shootLieSpread(realOwner, source, angle, allFake) {
-          const offsets = [-0.28, 0, 0.28];
-          const realIndex = allFake ? -1 : Math.floor(Math.random() * offsets.length);
-          for (let i = 0; i < offsets.length; i++) {
-            const a = angle + offsets[i];
-            const isReal = i === realIndex;
+          const count = Math.min(5, Math.max(2, (realOwner && realOwner.lieProjCount) || 2));
+          const stepAng = count === 2 ? 0.30 : (count === 3 ? 0.26 : 0.22);
+          for (let i = 0; i < count; i++) {
+            const offset = (i - (count - 1) / 2) * stepAng;
+            const a = angle + offset;
             capPush(projectiles, {
               kind: 'lie',
               owner: realOwner,
-              isReal,
+              isReal: false,
               word: CONFIG.LIE_TEXTS[Math.floor(Math.random() * CONFIG.LIE_TEXTS.length)],
               x: source.x + Math.cos(a) * (source.radius + 8),
               y: source.y + Math.sin(a) * (source.radius + 8),
@@ -1640,16 +1645,17 @@ document.addEventListener('click',function(event){
               rotSpd: 0,
               radius: 14,
               bounces: 0,
-              dmg: isReal ? 5 : 0,
-              kb: isReal ? 120 : 0,
+              dmg: 0,
+              kb: 0,
               life: 2.8
             }, CONFIG.CAPS.projectiles);
           }
         }
 
+        // 최진영 대형물통: 최대 4개까지 설치, 이미 4개면 기존 물통 삭제 없이 설치 생략
         function spawnChoiJug(owner, x, y) {
           const mine = jugs.filter((j) => j.alive && j.owner === owner);
-          if (mine.length >= 3) mine[0].alive = false;
+          if (mine.length >= 4) return false;
           const jx = Math.max(40, Math.min(CONFIG.ARENA - 40, x));
           const jy = Math.max(40, Math.min(CONFIG.FLOOR_Y - 36, y));
           jugs.push({
@@ -1665,6 +1671,7 @@ document.addEventListener('click',function(event){
           });
           addSparks(jx, jy, '#67e8f9', 8, 120);
           AudioSystem.pop();
+          return true;
         }
 
         function detonateJug(jug, label) {
@@ -1758,17 +1765,25 @@ document.addEventListener('click',function(event){
           return Math.hypot(tx - px, ty - py) <= halfW + tr;
         }
 
+        function beamTouchesPoint(b, tx, ty, tr) {
+          if (b.kind === 'cone') return hitCone(b.x, b.y, b.angle, b.halfArc, b.range, tx, ty, tr);
+          if (b.kind === 'line') return hitSegment(b.x1, b.y1, b.x2, b.y2, (b.width || 14) * 0.5, tx, ty, tr);
+          return Math.hypot(tx - b.x, ty - b.y) <= b.radius + tr;
+        }
+
         function fireSeoShutter(owner, enemy) {
           const toEnemy = Math.atan2(enemy.y - owner.y, enemy.x - owner.x);
           const emittedBeams = [];
+          const chainQueue = [];
           const triggeredReflectors = new Set();
           const boostedLights = new Set();
 
-          // 7번째 기본공격마다 긴 직선 빔(피해 5, 포커스 스택, 반사판/조명 연동)
+          // 7번째 기본공격마다 긴 직선 빔(피해 3, 포커스 스택, 연쇄 트리거)
           owner.seoBasicCount = (owner.seoBasicCount || 0) + 1;
+          let basicBeam;
           if (owner.seoBasicCount % 7 === 0) {
             const bLen = 460;
-            emittedBeams.push({
+            basicBeam = {
               kind: 'line',
               isBasic: true,
               x1: owner.x,
@@ -1776,15 +1791,15 @@ document.addEventListener('click',function(event){
               x2: owner.x + Math.cos(toEnemy) * bLen,
               y2: owner.y + Math.sin(toEnemy) * bLen,
               width: 14,
-              dmg: 5,
+              dmg: 3,
               kb: 110,
               color: '#38bdf8',
               life: 0.28,
               maxLife: 0.28
-            });
+            };
             addPopup(owner.x, owner.y - owner.radius - 14, '⚡7타 직선 빔!', '#38bdf8', 13);
           } else {
-            emittedBeams.push({
+            basicBeam = {
               kind: 'cone',
               isBasic: true,
               x: owner.x,
@@ -1797,15 +1812,19 @@ document.addEventListener('click',function(event){
               color: '#fef08a',
               life: 0.24,
               maxLife: 0.24
-            });
+            };
           }
+          emittedBeams.push(basicBeam);
+          chainQueue.push(basicBeam);
 
           const myEquips = equipment.filter((e) => e.owner === owner && e.alive);
           const focusActive = enemy.seoFocusTimer > 0;
+          const lightBeamMap = new Map();
+
           myEquips.forEach((eq) => {
             if (eq.type === 'camera') {
               const camAngle = focusActive ? Math.atan2(enemy.y - eq.y, enemy.x - eq.x) : eq.angle;
-              emittedBeams.push({
+              const camBeam = {
                 kind: 'cone',
                 x: eq.x,
                 y: eq.y,
@@ -1817,11 +1836,14 @@ document.addEventListener('click',function(event){
                 color: focusActive ? '#60a5fa' : '#38bdf8',
                 life: 0.26,
                 maxLife: 0.26
-              });
+              };
+              emittedBeams.push(camBeam);
+              chainQueue.push(camBeam);
             } else if (eq.type === 'light') {
-              emittedBeams.push({
+              const ltBeam = {
                 kind: 'circle',
                 sourceLight: eq,
+                boosted: false,
                 x: eq.x,
                 y: eq.y,
                 radius: 72,
@@ -1830,28 +1852,27 @@ document.addEventListener('click',function(event){
                 color: '#fde047',
                 life: 0.28,
                 maxLife: 0.28
-              });
+              };
+              emittedBeams.push(ltBeam);
+              lightBeamMap.set(eq, ltBeam);
+              chainQueue.push(ltBeam);
             }
           });
 
           const reflectors = myEquips.filter((e) => e.type === 'reflector');
           const lights = myEquips.filter((e) => e.type === 'light');
-          const tryTriggerReflectors = (b) => {
+
+          while (chainQueue.length > 0) {
+            const b = chainQueue.shift();
+
+            // 1) 반사판 연쇄 체크
             reflectors.forEach((ref) => {
               if (triggeredReflectors.has(ref) || b.sourceRef === ref) return;
-              let touched = false;
-              if (b.kind === 'cone') {
-                touched = hitCone(b.x, b.y, b.angle, b.halfArc, b.range, ref.x, ref.y, ref.radius + 6);
-              } else if (b.kind === 'circle') {
-                touched = Math.hypot(ref.x - b.x, ref.y - b.y) <= b.radius + ref.radius + 6;
-              } else if (b.kind === 'line') {
-                touched = hitSegment(b.x1, b.y1, b.x2, b.y2, (b.width || 14) * 0.5, ref.x, ref.y, ref.radius + 6);
-              }
-              if (touched) {
+              if (beamTouchesPoint(b, ref.x, ref.y, ref.radius + 6)) {
                 triggeredReflectors.add(ref);
                 const rLen = 480;
                 const refAngle = focusActive ? Math.atan2(enemy.y - ref.y, enemy.x - ref.x) : ref.angle;
-                emittedBeams.push({
+                const refBeam = {
                   kind: 'line',
                   sourceRef: ref,
                   x1: ref.x,
@@ -1864,28 +1885,28 @@ document.addEventListener('click',function(event){
                   color: focusActive ? '#60a5fa' : '#fde047',
                   life: 0.3,
                   maxLife: 0.3
-                });
+                };
+                emittedBeams.push(refBeam);
+                chainQueue.push(refBeam);
                 addSparks(ref.x, ref.y, '#fde047', 10, 170);
                 addPopup(ref.x, ref.y - 24, '✨반사 빔!', '#fde047', 13);
               }
             });
-          };
 
-          for (let i = 0; i < emittedBeams.length; i++) {
-            const b = emittedBeams[i];
-            tryTriggerReflectors(b);
-            if (b.kind === 'line') {
+            // 2) 조명 증폭 연쇄 체크 (평타/카메라 부채꼴, 직선 빔, 또는 다른 조명 빔이 조명에 닿을 때)
+            if (b.kind === 'cone' || b.kind === 'line' || b.kind === 'circle') {
               lights.forEach((lt) => {
-                if (boostedLights.has(lt)) return;
-                if (hitSegment(b.x1, b.y1, b.x2, b.y2, (b.width || 14) * 0.5, lt.x, lt.y, lt.radius + 6)) {
+                if (boostedLights.has(lt) || b.sourceLight === lt) return;
+                if (beamTouchesPoint(b, lt.x, lt.y, lt.radius + 6)) {
                   boostedLights.add(lt);
-                  const ltBeam = emittedBeams.find((eb) => eb.sourceLight === lt);
+                  const ltBeam = lightBeamMap.get(lt);
                   if (ltBeam) {
                     ltBeam.radius = 96;
+                    ltBeam.boosted = true;
                     ltBeam.color = '#fef08a';
+                    chainQueue.push(ltBeam);
                     addSparks(lt.x, lt.y, '#fef08a', 10, 150);
-                    addPopup(lt.x, lt.y - 24, '💡범위 증폭!', '#fef08a', 12);
-                    tryTriggerReflectors(ltBeam);
+                    addPopup(lt.x, lt.y - 24, '💡연쇄 증폭!', '#fef08a', 12);
                   }
                 }
               });
@@ -1898,15 +1919,10 @@ document.addEventListener('click',function(event){
 
           emittedBeams.forEach((b) => {
             capPush(beams, b, CONFIG.CAPS.beams);
-            const checkHit = (tx, ty, tr) => {
-              if (b.kind === 'cone') return hitCone(b.x, b.y, b.angle, b.halfArc, b.range, tx, ty, tr);
-              if (b.kind === 'line') return hitSegment(b.x1, b.y1, b.x2, b.y2, b.width * 0.5, tx, ty, tr);
-              return Math.hypot(tx - b.x, ty - b.y) <= b.radius + tr;
-            };
 
             targets.forEach((t) => {
               if (!t.alive || state !== 'RUNNING') return;
-              if (checkHit(t.x, t.y, t.radius)) {
+              if (beamTouchesPoint(b, t.x, t.y, t.radius)) {
                 applyDamage(owner, t, b.dmg, t.x, t.y, b.kb, {
                   heavy: b.kind === 'line',
                   spark: b.color,
@@ -1927,14 +1943,14 @@ document.addEventListener('click',function(event){
               }
             });
             enemyJugs.forEach((j) => {
-              if (j.alive && checkHit(j.x, j.y, j.radius)) {
+              if (j.alive && beamTouchesPoint(b, j.x, j.y, j.radius)) {
                 j.hp -= b.dmg;
                 j.flash = 0.1;
                 if (j.hp <= 0) detonateJug(j, '🫧💥물통 폭발!');
               }
             });
             enemyEquips.forEach((eq) => {
-              if (eq.alive && checkHit(eq.x, eq.y, eq.radius)) {
+              if (eq.alive && beamTouchesPoint(b, eq.x, eq.y, eq.radius)) {
                 damageEquipment(eq, b.dmg, eq.x, eq.y);
               }
             });
@@ -2089,7 +2105,6 @@ document.addEventListener('click',function(event){
             if (myTrucks.length === 0) {
               spawnShinTrucks(f, enemy);
             } else {
-              // 가장 멀리 있는 트럭으로 출동
               let farthest = myTrucks[0];
               let maxD = -1;
               myTrucks.forEach((t) => {
@@ -2136,7 +2151,6 @@ document.addEventListener('click',function(event){
               addPopup(f.x, f.y - 34, '🚽기어1: 양변기!', '#38bdf8', 14);
               callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!`);
             } else if (gear === 2) {
-              // 3장 부채꼴 부메랑 (사거리/각도 조정, 피해 1, 관통 & 복귀 끌어당김)
               [-0.19, 0, 0.19].forEach((off) => {
                 const a = toEnemy + off;
                 capPush(projectiles, {
@@ -2193,7 +2207,7 @@ document.addEventListener('click',function(event){
                   rotSpd: 14,
                   radius: 21,
                   bounces: 99,
-                  dmg: 5,
+                  dmg: 3,
                   kb: 130,
                   life: 7.0,
                   hitCd: 0
@@ -2202,9 +2216,19 @@ document.addEventListener('click',function(event){
                 callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 3: 대형 무한 축구공] 투척!`);
               } else {
                 f.hasteTimer = 2.4;
+                const distToEnemy = Math.hypot(enemy.x - f.x, enemy.y - f.y);
+                const dashDist = Math.max(0, Math.min(48, distToEnemy - (f.radius + enemy.radius + 6)));
+                capPush(trails, { x: f.x, y: f.y, color: '#fde047', life: 0.22, maxLife: 0.22 }, CONFIG.CAPS.trails);
+                if (dashDist > 0) {
+                  f.x = Math.max(f.radius, Math.min(CONFIG.ARENA - f.radius, f.x + Math.cos(toEnemy) * dashDist));
+                  f.y = Math.max(f.radius, Math.min(CONFIG.FLOOR_Y - f.radius, f.y + Math.sin(toEnemy) * dashDist));
+                }
+                const dashSpd = f.spec.speed * 2.5;
+                f.vx = Math.cos(toEnemy) * dashSpd;
+                f.vy = Math.sin(toEnemy) * dashSpd;
                 addShockwave(f.x, f.y, '#fde047', 85);
-                addPopup(f.x, f.y - 34, '🏃기어3: 달리기!', '#fde047', 15);
-                callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 3: 달리기] 발동! 이동속도 대폭 증가!`);
+                addPopup(f.x, f.y - 34, '🏃기어3: 달리기 대쉬!', '#fde047', 15);
+                callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 3: 달리기] 적 방향 대쉬 + 이동속도 대폭 증가!`);
               }
             }
             AudioSystem.pop();
@@ -2293,7 +2317,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 화상 DoT
             if (f.burnTimer > 0) {
               f.burnTimer -= dt;
               f.burnTick -= dt;
@@ -2304,7 +2327,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 중첩 출혈 DoT (틱 주기를 늘려 초당 출혈딜 감소, 지속시간 연장)
             if (f.bleeds && f.bleeds.length > 0) {
               for (let bIdx = f.bleeds.length - 1; bIdx >= 0; bIdx--) {
                 const bl = f.bleeds[bIdx];
@@ -2319,7 +2341,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 김동우 간접흡연 오라
             if (f.smokeTimer > 0) {
               f.smokeTimer -= dt;
               f.smokeTick -= dt;
@@ -2335,7 +2356,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 김동우 줄담 연사 처리 (3발 고속 투척)
             if (f.charId === 'kim_dongwoo') {
               f.juldamTimer += dt;
               if (f.juldamTimer >= f.spec.juldamCd) {
@@ -2359,7 +2379,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 물웅덩이 판정 (성준 본인 가속 / 적 감속)
             for (let p = 0; p < puddles.length; p++) {
               const pd = puddles[p];
               if (Math.hypot(f.x - pd.x, f.y - pd.y) < pd.r + f.radius * 0.6) {
@@ -2371,7 +2390,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 신지환 트럭 2대 첫 소환
             if (f.charId === 'shin_jihwan' && !f.shinTruckSpawned) {
               f.shinTruckTimer -= dt;
               if (f.shinTruckTimer <= 0) {
@@ -2379,7 +2397,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 이동 처리
             const bleedSlow = f.bleeds && f.bleeds.length > 0 ? Math.max(0.55, 1 - f.bleeds.length * 0.12) : 1.0;
             const speedMod = (f.slowTimer > 0 ? 0.55 : 1.0) * bleedSlow * (f.hasteTimer > 0 ? 1.85 : 1.0);
             const baseSpd = f.spec.speed * speedMod;
@@ -2417,7 +2434,6 @@ document.addEventListener('click',function(event){
             f.y += f.vy * dt;
             if (Math.abs(f.vx) > 5) f.facing = f.vx > 0 ? 1 : -1;
 
-            // 벽 반사 (최진영 트럭은 가장 먼 벽에 닿으면 종료)
             let hitWall = false;
             if (f.x - f.radius < 0) { f.x = f.radius; f.vx = Math.abs(f.vx); hitWall = true; }
             else if (f.x + f.radius > CONFIG.ARENA) { f.x = CONFIG.ARENA - f.radius; f.vx = -Math.abs(f.vx); hitWall = true; }
@@ -2435,7 +2451,6 @@ document.addEventListener('click',function(event){
               f.vy = Math.sin(rAng) * f.spec.speed;
             }
 
-            // 몽키 D 성준 고무고무 7연타 (사거리 90)
             if (f.gatlingLeft > 0) {
               f.gatlingTick -= dt;
               if (f.gatlingTick <= 0) {
@@ -2479,7 +2494,6 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 기본공격 쿨타임
             f.basicCd -= dt;
             if (f.basicCd <= 0) {
               const toEnemy = Math.atan2(enemy.y - f.y, enemy.x - f.x);
@@ -2495,7 +2509,6 @@ document.addEventListener('click',function(event){
                 f.basicCd = 1.35;
                 shootLieSpread(f, f, toEnemy, false);
               } else if (f.charId === 'im_jaemin') {
-                // 임재민 기본 근접공격 (캐릭터 & 오브젝트 모두 4 피해)
                 f.basicCd = 0.9;
                 const reach = 76;
                 const tx = f.x + Math.cos(toEnemy) * reach;
@@ -2528,7 +2541,6 @@ document.addEventListener('click',function(event){
               } else if (f.charId === 'monkey_sungjun') {
                 f.basicCd = 0.95;
                 if (Math.random() < 0.35) {
-                  // 35% 확률 식칼 찌르기 (사거리 118, 너비 확대, 12 피해 + 중첩 출혈)
                   const reach = 118;
                   const tx = f.x + Math.cos(toEnemy) * reach;
                   const ty = f.y + Math.sin(toEnemy) * reach;
@@ -2545,7 +2557,7 @@ document.addEventListener('click',function(event){
                           t.bleeds.sort((a, b) => a.timer - b.timer);
                           t.bleeds[0].timer = 4.0;
                         }
-                        addPopup(t.x, t.y - t.radius - 16, `🩸출혈 ${t.bleeds.length}/3`, '#fb7185', 13, 0.75);
+                        addPopup(t.x, t.y - t.radius - 16, '🩸'.repeat(t.bleeds.length), '#fb7185', 15, 0.75);
                       }
                     }
                   });
@@ -2587,7 +2599,6 @@ document.addEventListener('click',function(event){
                 f.shinBasicCount = (f.shinBasicCount || 0) + 1;
                 const myTrucks = shinTrucks.filter((t) => t.alive && t.owner === f);
                 if (f.shinBasicCount % 3 === 0 && myTrucks.length >= 2) {
-                  // 3번째 기본공격마다 각각 다른 트럭을 향해 2개 동시 투척
                   myTrucks.slice(0, 2).forEach((tr) => {
                     fireShinWrench(f, Math.atan2(tr.y - f.y, tr.x - f.x));
                   });
@@ -2608,7 +2619,6 @@ document.addEventListener('click',function(event){
               if (state !== 'RUNNING') return;
             }
 
-            // 특수능력 게이지
             if (f.charId === 'choi_jinyoung') {
               f.jugCdTimer += dt;
               if (f.jugCdTimer >= f.spec.jugCd) {
@@ -2620,7 +2630,6 @@ document.addEventListener('click',function(event){
                 if (f.truckCdTimer >= f.spec.truckCd) {
                   f.truckCdTimer = 0;
                   f.truckActive = true;
-                  // 가장 멀리 있는 벽 방향으로 직선 이동
                   const dists = [
                     { d: f.x, dx: -1, dy: 0 },
                     { d: CONFIG.ARENA - f.x, dx: 1, dy: 0 },
@@ -2634,7 +2643,7 @@ document.addEventListener('click',function(event){
                   f.truckDropTick = 0.12;
                   addShockwave(f.x, f.y, '#38bdf8', 100);
                   addPopup(f.x, f.y - 36, '🚚생수 트럭 배달!', '#38bdf8', 15);
-                  callbacks.onLog(`🚚 최진영 [생수 트럭 배달] 가장 먼 벽까지 돌진하며 물통 3개 설치!`);
+                  callbacks.onLog(`🚚 최진영 [생수 트럭 배달] 가장 먼 벽까지 돌진하며 대형물통 배달!`);
                   AudioSystem.heavy();
                 }
               }
@@ -2679,7 +2688,6 @@ document.addEventListener('click',function(event){
                   spark: atk.awakened ? '#facc15' : '#38bdf8'
                 });
               }
-              // 최진영 트럭은 상대 캐릭터에게 무피해 (적 오브젝트만 타격)
             });
           }
 
@@ -2690,7 +2698,6 @@ document.addEventListener('click',function(event){
             if (t.redirectCd > 0) t.redirectCd -= dt;
 
             if (!t.broken) {
-              // 주행 중 신지환과 접촉 시 적 방향으로 궤도 변경
               if (t.redirectCd <= 0 && t.owner && t.owner.alive) {
                 if (Math.hypot(t.owner.x - t.x, t.owner.y - t.y) < t.radius + t.owner.radius) {
                   const enemy = fighters[1 - t.side];
@@ -2731,7 +2738,7 @@ document.addEventListener('click',function(event){
                   y: t.y,
                   r: 78,
                   tick: 0.3,
-                  dmg: 1
+                  dmg: 2
                 });
               } else {
                 damageAlongShinTruckPath(t, dt);
@@ -2770,7 +2777,7 @@ document.addEventListener('click',function(event){
             }
           }
 
-          // 4. Update Clones (이준명 분신: 직선 반사 이동 + 소멸 시 6방향 가짜 투사체)
+          // 4. Update Clones
           for (let i = clones.length - 1; i >= 0; i--) {
             const c = clones[i];
             c.life -= dt;
@@ -2783,7 +2790,6 @@ document.addEventListener('click',function(event){
               continue;
             }
 
-            // 최진영 트럭은 적 분신 파괴
             fighters.forEach((f) => {
               if (f.charId === 'choi_jinyoung' && f.truckActive && f.side !== c.side) {
                 if (Math.hypot(f.x - c.x, f.y - c.y) < f.radius + c.radius + 6) {
@@ -2814,7 +2820,7 @@ document.addEventListener('click',function(event){
             }
           }
 
-          // 5. Update Water Jugs (5초 후 자동 폭발, 텍스트 미표시), Seo Equipment & Puddles
+          // 5. Update Water Jugs, Seo Equipment & Puddles
           for (let i = jugs.length - 1; i >= 0; i--) {
             const j = jugs[i];
             if (!j.alive) { jugs.splice(i, 1); continue; }
@@ -2825,7 +2831,6 @@ document.addEventListener('click',function(event){
               jugs.splice(i, 1);
               continue;
             }
-            // 최진영 트럭은 적의 물통만 타격 (본인 물통 폭발 효과 없음)
             fighters.forEach((f) => {
               if (f.charId === 'choi_jinyoung' && f.truckActive && f !== j.owner && Math.hypot(f.x - j.x, f.y - j.y) < f.radius + j.radius + 6) {
                 detonateJug(j, '🚚💥물통 파괴!');
@@ -2882,7 +2887,6 @@ document.addEventListener('click',function(event){
             p.y += p.vy * dt;
             p.rot += (p.rotSpd || 0) * dt;
 
-            // 신지환 공구가 고장 난 트럭에 닿으면 수리
             if (p.kind === 'wrench') {
               const brokenTruck = shinTrucks.find((t) => t.alive && t.owner === p.owner && t.broken && Math.hypot(p.x - t.x, p.y - t.y) < p.radius + t.radius + 8);
               if (brokenTruck) {
@@ -2964,7 +2968,6 @@ document.addEventListener('click',function(event){
                   if (!p[flag]) {
                     p[flag] = true;
                     applyDamage(p.owner, target, p.dmg, p.x, p.y, 0, { spark: '#facc15', color: '#fde047' });
-                    // 복귀 시 상대를 성준 쪽으로 끌어당김
                     if (p.returning && !target.isClone && target.alive && target.invulnTimer <= 0) {
                       const pullAng = Math.atan2(p.owner.y - target.y, p.owner.x - target.x);
                       target.x = Math.max(target.radius, Math.min(CONFIG.ARENA - target.radius, target.x + Math.cos(pullAng) * 34));
@@ -2996,7 +2999,6 @@ document.addEventListener('click',function(event){
             }
             if (hitBody) continue;
 
-            // 물통 피격 (무한 축구공은 적 물통 즉시 파괴 & 관통)
             for (let j = 0; j < jugs.length; j++) {
               const jug = jugs[j];
               if (!jug.alive || p.originJug === jug) continue;
@@ -3021,7 +3023,6 @@ document.addEventListener('click',function(event){
             }
             if (hitBody) continue;
 
-            // 촬영장비 피격 (무한 축구공은 적 장비 즉시 파괴 & 관통)
             for (let e = 0; e < equipment.length; e++) {
               const eq = equipment[e];
               if (!eq.alive || p.owner === eq.owner) continue;
@@ -3152,7 +3153,6 @@ document.addEventListener('click',function(event){
             ctx.restore();
           }
 
-          // 이준명 부활 일시 무적 보호막
           if (!f.isClone && f.invulnTimer > 0) {
             ctx.save();
             ctx.strokeStyle = '#facc15';
@@ -3246,7 +3246,6 @@ document.addEventListener('click',function(event){
 
           ctx.restore();
 
-          // 머리 위 상태 텍스트
           if (!f.isClone) {
             let overY = f.y - f.radius - 12;
             if (f.lieStacks > 0) {
@@ -3277,13 +3276,9 @@ document.addEventListener('click',function(event){
             }
             if (f.bleeds && f.bleeds.length > 0) {
               ctx.save();
-              ctx.font = '900 13px sans-serif';
+              ctx.font = '15px sans-serif';
               ctx.textAlign = 'center';
-              ctx.fillStyle = '#fb7185';
-              ctx.strokeStyle = '#070b14';
-              ctx.lineWidth = 3.5;
-              const bTxt = `🩸출혈 ${f.bleeds.length}/3`;
-              ctx.strokeText(bTxt, f.x, overY);
+              const bTxt = '🩸'.repeat(f.bleeds.length);
               ctx.fillText(bTxt, f.x, overY);
               ctx.restore();
               overY -= 16;
@@ -3297,7 +3292,6 @@ document.addEventListener('click',function(event){
             }
           }
 
-          // 하단 HP & 특수능력 게이지
           {
             const ref = f.isClone ? f.owner : f;
             const bw = 60;
@@ -3323,6 +3317,23 @@ document.addEventListener('click',function(event){
               if (jugRatio > 0) ctx.fillRect(bx, by + 9, halfW * jugRatio, 4);
               ctx.fillStyle = '#fb923c';
               if (truckRatio > 0) ctx.fillRect(bx + halfW + 2, by + 9, halfW * truckRatio, 4);
+            } else if (ref.charId === 'kim_dongwoo') {
+              const kiRatio = Math.max(0, Math.min(1, ref.kiTimer / ref.spec.kiCd));
+              const julRatio = Math.max(0, Math.min(1, ref.juldamTimer / ref.spec.juldamCd));
+              // 오라 바 (노란색)
+              ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+              ctx.beginPath(); ctx.roundRect(bx - 1, by + 8, bw + 2, 6, 2); ctx.fill();
+              ctx.fillStyle = '#facc15';
+              if (kiRatio > 0) {
+                ctx.beginPath(); ctx.roundRect(bx, by + 9, bw * kiRatio, 4, 2); ctx.fill();
+              }
+              // 줄담 특수능력 바 (주황-빨강)
+              ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+              ctx.beginPath(); ctx.roundRect(bx - 1, by + 15, bw + 2, 6, 2); ctx.fill();
+              ctx.fillStyle = '#f97316';
+              if (julRatio > 0) {
+                ctx.beginPath(); ctx.roundRect(bx, by + 16, bw * julRatio, 4, 2); ctx.fill();
+              }
             } else {
               const kiRatio = Math.max(0, Math.min(1, ref.kiTimer / ref.spec.kiCd));
               ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
@@ -3355,6 +3366,36 @@ document.addEventListener('click',function(event){
                 ctx.strokeStyle = filled ? '#ffffff' : '#64748b';
                 ctx.stroke();
               }
+            } else if (ref.charId === 'seo_yongwook') {
+              const cy = by + 20;
+              const spacing = 9;
+              const cur = (ref.seoBasicCount || 0) % 7;
+              const ready = cur === 6;
+              for (let i = 0; i < 7; i++) {
+                const cx = f.x + (i - 3) * spacing;
+                const isSeventh = i === 6;
+                const filled = i < cur;
+                const r = isSeventh ? 3.7 : 2.8;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                if (ready && isSeventh) {
+                  ctx.fillStyle = Math.floor(sec * 10) % 2 === 0 ? '#38bdf8' : '#fef08a';
+                  ctx.shadowColor = '#38bdf8';
+                  ctx.shadowBlur = 8;
+                } else if (filled) {
+                  ctx.fillStyle = ready ? '#fef08a' : '#38bdf8';
+                  ctx.shadowColor = ready ? '#facc15' : '#38bdf8';
+                  ctx.shadowBlur = 5;
+                } else {
+                  ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+                  ctx.shadowBlur = 0;
+                }
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.lineWidth = isSeventh ? 1.5 : 1.2;
+                ctx.strokeStyle = (ready || filled) ? '#ffffff' : (isSeventh ? '#38bdf8' : '#64748b');
+                ctx.stroke();
+              }
             }
             ctx.restore();
           }
@@ -3367,7 +3408,6 @@ document.addEventListener('click',function(event){
           ctx.rotate(t.angle);
           ctx.scale(0.82, 0.82);
 
-          // 전조등 빛 원뿔
           if (!t.broken) {
             const beamG = ctx.createLinearGradient(34, 0, 82, 0);
             beamG.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
@@ -3382,7 +3422,6 @@ document.addEventListener('click',function(event){
             ctx.fill();
           }
 
-          // 타이어 4개
           ctx.fillStyle = '#0f172a';
           ctx.strokeStyle = '#334155';
           ctx.lineWidth = 1.5;
@@ -3390,30 +3429,25 @@ document.addEventListener('click',function(event){
             ctx.beginPath(); ctx.roundRect(wx, wy, 14, 7, 2); ctx.fill(); ctx.stroke();
           });
 
-          // 화물 적재함
           ctx.fillStyle = t.broken ? '#451a03' : '#e2e8f0';
           ctx.strokeStyle = t.broken ? '#f59e0b' : '#475569';
           ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.roundRect(-36, -20, 44, 40, 4); ctx.fill(); ctx.stroke();
 
-          // 적재함 주름 라인
           ctx.strokeStyle = t.broken ? 'rgba(245,158,11,0.4)' : 'rgba(100,116,139,0.45)';
           ctx.lineWidth = 1.5;
           for (let rx = -28; rx <= 0; rx += 9) {
             ctx.beginPath(); ctx.moveTo(rx, -17); ctx.lineTo(rx, 17); ctx.stroke();
           }
 
-          // 운전석 캐빈
           ctx.fillStyle = t.broken ? '#78350f' : '#2563eb';
           ctx.strokeStyle = t.broken ? '#fbbf24' : '#93c5fd';
           ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.roundRect(9, -18, 26, 36, 6); ctx.fill(); ctx.stroke();
 
-          // 앞유리창
           ctx.fillStyle = '#bae6fd';
           ctx.beginPath(); ctx.roundRect(21, -14, 9, 28, 3); ctx.fill();
 
-          // 후면 테일라이트 / 고장 비상등
           const blink = Math.floor(sec * 8) % 2 === 0;
           ctx.fillStyle = t.broken ? (blink ? '#facc15' : '#78350f') : '#ef4444';
           ctx.fillRect(-38, -16, 3, 7);
@@ -3670,7 +3704,6 @@ document.addEventListener('click',function(event){
             ctx.restore();
           });
 
-          // 펀치 & 식칼 (빨간 선 제거, 식칼 자체만 크게 뻗어나감)
           CombatEngine.punches.forEach((pn) => {
             ctx.save();
             if (pn.kind === 'knife') {
@@ -3683,7 +3716,7 @@ document.addEventListener('click',function(event){
                 const kImg = knifePhoto.img;
                 const kw = 122;
                 const kh = Math.max(32, (kImg.height / (kImg.width || 1)) * kw);
-                ctx.scale(-1, 1); // 칼날이 적 방향을 향하도록 반전
+                ctx.scale(-1, 1);
                 ctx.drawImage(kImg, -kw * 0.5, -kh * 0.5, kw, kh);
               } else {
                 ctx.fillStyle = '#1e293b';
@@ -3970,8 +4003,7 @@ document.addEventListener('click',function(event){
             if (f.invulnTimer > 0) chips.push(`🛡️무적 ${f.invulnTimer.toFixed(1)}s`);
             if (f.burnTimer > 0) chips.push(`🔥화상`);
             if (f.bleeds && f.bleeds.length > 0) {
-              const dots = [0, 1, 2].map((i) => (i < f.bleeds.length ? '●' : '○')).join('');
-              chips.push(`🩸출혈 ${f.bleeds.length}/3 ${dots}`);
+              chips.push('🩸'.repeat(f.bleeds.length));
             }
             if (f.slowTimer > 0) chips.push(`💧감속`);
             if (f.hasteTimer > 0) chips.push(`🏃가속`);
@@ -3979,6 +4011,7 @@ document.addEventListener('click',function(event){
             if (f.awakened) chips.push(`🔥각성(-50%)`);
             if (f.transformTimer > 0) chips.push(`😈병신 ㅋㅋ`);
             if (f.lieStacks > 0) chips.push(`💬잣지 ${f.lieStacks}/9`);
+            if (f.charId === 'lee_junmyeong') chips.push(`💬투사체 ${f.lieProjCount}/5`);
             if (f.charId === 'monkey_sungjun') chips.push(`⚙️다음 기어 ${(f.gearIndex % 3) + 1}`);
             if (f.charId === 'seo_yongwook') chips.push(`🎬장비 랜덤 · 7타 ${f.seoBasicCount % 7}/7`);
             if (f.seoFocusTimer > 0) chips.push(`🎯유도 ${f.seoFocusTimer.toFixed(1)}s`);
@@ -3993,7 +4026,7 @@ document.addEventListener('click',function(event){
               }
             }
             $(`hudChips${idx}`).innerHTML = chips.map((c) => {
-              const isBleed = c.startsWith('🩸출혈');
+              const isBleed = c.startsWith('🩸');
               const st = isBleed ? ' style="background:rgba(225,29,72,0.28);border-color:#f43f5e;color:#fecdd3;"' : '';
               return `<span class="chip"${st}>${c}</span>`;
             }).join('');
