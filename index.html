@@ -1166,7 +1166,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <p>6모듈 물리 오토배틀러 · 1:1 픽셀 림 글로우 · PC &amp; 모바일 반응형</p>
     </div>
     <div class="toolbar">
-      <button id="btnStartPause" class="btn btn-primary">▶ 시작</button>
+      <button id="btnStartPause" class="btn btn-primary">⏸ 일시정지</button>
       <button id="btnReset" class="btn">🔄 리셋</button>
       <div class="speed-box" id="speedBox">
         <button class="btn btn-spd" data-spd="0.75">0.75x</button>
@@ -1186,7 +1186,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <section class="side-panel">
       <div class="panel-header">
         <span class="badge badge-p1">PLAYER 1 (SKY)</span>
-        <span id="p1StateTxt" class="state-label">ENDED</span>
+        <span id="p1StateTxt" class="state-label">RUNNING</span>
       </div>
       <select id="selP1" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 100)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
       <div id="cardP1" class="info-card">
@@ -1211,7 +1211,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <button id="btnOverlayStart" class="btn btn-primary btn-cta">⚔️ 전투 시작 (START BATTLE)</button>
         </div>
 
-        <div id="endOverlay" class="overlay end-mask show">
+        <div id="endOverlay" class="overlay end-mask">
           <div id="winTitle" class="winner-text">🏆 🤥 이준명 승리!</div>
           <div id="winSub" class="winner-sub">전투 시간 32.4초 · 남은 체력 19 HP</div>
           <button id="btnOverlayRematch" class="btn btn-primary btn-cta">🔄 다시 싸우기</button>
@@ -1223,36 +1223,36 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="hud-card p1">
           <div class="hud-top">
             <span id="hudP1Name">🤥 이준명</span>
-            <span id="hudP1HpTxt" class="hud-hp-num">19 / 100</span>
+            <span id="hudP1HpTxt" class="hud-hp-num">84 / 100</span>
           </div>
-          <div class="bar-track"><div id="hudP1HpBar" class="bar-fill hp-fill low" style="width: 19%;"></div></div>
-          <div id="hudP1KiArea"><div class="bar-track"><div class="bar-fill ki-fill" style="width:9.368750000000093%"></div></div></div>
-          <div id="hudP1Chips" class="status-chips"><span class="chip">😈병신 ㅋㅋ</span></div>
+          <div class="bar-track"><div id="hudP1HpBar" class="bar-fill hp-fill" style="width: 84%;"></div></div>
+          <div id="hudP1KiArea"><div class="bar-track"><div class="bar-fill ki-fill" style="width:57.80312499999943%"></div></div></div>
+          <div id="hudP1Chips" class="status-chips"></div>
         </div>
 
         <div class="hud-card p2">
           <div class="hud-top">
             <span id="hudP2Name">🚚 최진영</span>
-            <span id="hudP2HpTxt" class="hud-hp-num">0 / 150</span>
+            <span id="hudP2HpTxt" class="hud-hp-num">146 / 150</span>
           </div>
-          <div class="bar-track"><div id="hudP2HpBar" class="bar-fill hp-fill low" style="width: 0%;"></div></div>
+          <div class="bar-track"><div id="hudP2HpBar" class="bar-fill hp-fill" style="width: 97.3333%;"></div></div>
           <div id="hudP2KiArea">
                 <div class="dual-bars">
-                  <div class="bar-track" title="물통 쿨타임"><div class="bar-fill jug-fill" style="width:66.66285714285696%"></div></div>
-                  <div class="bar-track" title="트럭 쿨타임"><div class="bar-fill truck-fill" style="width:36.11000000000006%"></div></div>
+                  <div class="bar-track" title="물통 쿨타임"><div class="bar-fill jug-fill" style="width:79.03999999999981%"></div></div>
+                  <div class="bar-track" title="트럭 쿨타임"><div class="bar-fill truck-fill" style="width:92.03333333333319%"></div></div>
                 </div></div>
-          <div id="hudP2Chips" class="status-chips"><span class="chip">💬잣지 1/9</span></div>
+          <div id="hudP2Chips" class="status-chips"><span class="chip">💬잣지 7/9</span></div>
         </div>
       </div>
 
-      <div id="combatLog" class="combat-log"><div class="log-row"><span class="log-ts">[0.0s]</span>⚔️ 전투 개시! 🤥 이준명 VS 🚚 최진영</div><div class="log-row"><span class="log-ts">[3.2s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[6.4s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[7.6s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[9.0s]</span>🚚 최진영 [생수 트럭] 탑승 고속 돌진!</div><div class="log-row"><span class="log-ts">[9.6s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[11.9s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[12.9s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[14.3s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[16.1s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[19.2s]</span>🚚 최진영 [생수 트럭] 탑승 고속 돌진!</div><div class="log-row"><span class="log-ts">[19.3s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[19.8s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[22.5s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[25.7s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[25.9s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[28.6s]</span>🚚 최진영 [생수 트럭] 탑승 고속 돌진!</div><div class="log-row"><span class="log-ts">[28.9s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[29.3s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[32.1s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[32.4s]</span>🏆 🤥 이준명 승리! (32.4초)</div></div>
+      <div id="combatLog" class="combat-log"><div class="log-row"><span class="log-ts">[0.0s]</span>⚔️ 전투 개시! 🤥 이준명 VS 🚚 최진영</div><div class="log-row"><span class="log-ts">[3.2s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[6.4s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[7.6s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[9.0s]</span>🚚 최진영 [생수 트럭] 탑승 고속 돌진!</div><div class="log-row"><span class="log-ts">[9.6s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[11.9s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[12.9s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[14.3s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[16.1s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[19.2s]</span>🚚 최진영 [생수 트럭] 탑승 고속 돌진!</div><div class="log-row"><span class="log-ts">[19.3s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[19.8s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[22.5s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[25.7s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[25.9s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[28.6s]</span>🚚 최진영 [생수 트럭] 탑승 고속 돌진!</div><div class="log-row"><span class="log-ts">[28.9s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[29.3s]</span>💥 이준명 거짓말 8스택 폭발! 최진영에게 16 피해!</div><div class="log-row"><span class="log-ts">[32.1s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[32.4s]</span>🏆 🤥 이준명 승리! (32.4초)</div><div class="log-row"><span class="log-ts">[0.0s]</span>⚔️ 전투 개시! 🤥 이준명 VS 🚚 최진영</div><div class="log-row"><span class="log-ts">[3.2s]</span>👥 이준명 [완전 위장 분신술] 소환!</div><div class="log-row"><span class="log-ts">[6.4s]</span>👥 이준명 [완전 위장 분신술] 소환!</div></div>
     </section>
 
     <!-- Right Column: Player 2 -->
     <section class="side-panel">
       <div class="panel-header">
         <span class="badge badge-p2">PLAYER 2 (ROSE)</span>
-        <span id="p2StateTxt" class="state-label">ENDED</span>
+        <span id="p2StateTxt" class="state-label">RUNNING</span>
       </div>
       <select id="selP2" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 100)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
       <div id="cardP2" class="info-card">
@@ -1268,7 +1268,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
   </main>
 
-  <div id="toast" class="toast">✅ 최진영 [🚚 생수 트럭 사진] 업로드 완료!</div>
+  <div id="toast" class="toast">✏️ 편집 모드로 복귀했습니다.</div>
 
   <!-- Safe Export Modal -->
   <div id="exportModal" class="modal-bg">
@@ -1283,7 +1283,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="modal-btns">
         <button id="btnModalOpenTab" class="btn btn-violet">🌐 새 탭에서 열어 저장 (Ctrl+S)</button>
         <button id="btnModalCopy" class="btn btn-emerald">📋 전체 코드 클립보드 복사</button>
-        <a id="linkDownload" class="btn btn-primary" download="index.html" href="#">💾 직접 다운로드</a>
+        <a id="linkDownload" class="btn btn-primary" download="index.html" href="blob:https://2rkgi6si2ut5rpilycozm77gofhtk0p6w9umvvc10lzemtwfwo-h1039199418.scf.usercontent.goog/3d2e3838-a82e-44ac-ba45-c6ddbc8a6498">💾 직접 다운로드</a>
       </div>
       <textarea id="exportCode" class="modal-code" readonly="" spellcheck="false"></textarea>
     </div>
