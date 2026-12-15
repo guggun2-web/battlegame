@@ -12,65 +12,72 @@
     }
   });
 </script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
 
- MIT License
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
 
- Copyright (c) 2017-2023 W.Y.
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
 
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
 
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
 
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
 
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
 })();</script><script data-bard-client-injected="true">
 let realOriginalGetUserMedia = null;
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -1386,41 +1393,41 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="hud-card p1" id="hudP1">
           <div class="hud-top">
             <span class="hud-name" id="hudName0">🎥 서용욱</span>
-            <span class="hud-hp-num" id="hudHp0">25 / 150</span>
+            <span class="hud-hp-num" id="hudHp0">150 / 150</span>
           </div>
-          <div class="bar-track"><div class="bar-fill hp-fill-p1" id="hudHpBar0" style="width: 16.6667%;"></div></div>
+          <div class="bar-track"><div class="bar-fill hp-fill-p1" id="hudHpBar0" style="width: 100%;"></div></div>
           <div class="sub-bar-wrap" id="hudSub0">
-                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:28.238888888888642%"></div></div></div>
+                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
                 
               </div>
-          <div class="chip-row" id="hudChips0"><span class="chip">💬잣지 4/9</span><span class="chip">🎬다음: 🎥카메라</span></div>
+          <div class="chip-row" id="hudChips0"><span class="chip">🎬다음: 🎥카메라</span></div>
         </div>
 
         <div class="hud-card p2" id="hudP2">
           <div class="hud-top">
-            <span class="hud-name" id="hudName1">🤥 이준명</span>
-            <span class="hud-hp-num" id="hudHp1">8 / 100</span>
+            <span class="hud-name" id="hudName1">🥋 임재민</span>
+            <span class="hud-hp-num" id="hudHp1">150 / 150</span>
           </div>
-          <div class="bar-track"><div class="bar-fill hp-fill-p2" id="hudHpBar1" style="width: 8%;"></div></div>
+          <div class="bar-track"><div class="bar-fill hp-fill-p2" id="hudHpBar1" style="width: 100%;"></div></div>
           <div class="sub-bar-wrap" id="hudSub1">
-                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:42.7062499999997%"></div></div></div>
-                
+                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
+                <div class="sub-bar-row" style="margin-top:2px;"><span>🦶피격</span><div style="display:flex;gap:5px;align-items:center;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#0b1120;border:1.5px solid #475569;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#0b1120;border:1.5px solid #475569;"></span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#0b1120;border:1.5px solid #475569;"></span></div></div>
               </div>
-          <div class="chip-row" id="hudChips1"><span class="chip">😈병신 ㅋㅋ</span><span class="chip">🎯포커스 2/3</span></div>
+          <div class="chip-row" id="hudChips1"></div>
         </div>
       </div>
 
       <div class="arena-wrap">
         <canvas id="arenaCanvas" width="600" height="600"></canvas>
 
-        <div id="readyOverlay" class="overlay">
-          <div id="readyMatchTxt" class="vs-pill">🎥 서용욱 VS 🤥 이준명</div>
+        <div id="readyOverlay" class="overlay show">
+          <div id="readyMatchTxt" class="vs-pill">🎥 서용욱 VS 🥋 임재민</div>
           <button id="btnOverlayStart" class="btn btn-primary btn-cta">⚔️ 전투 시작 (START BATTLE)</button>
         </div>
 
-        <div id="winOverlay" class="overlay show">
-          <div id="winTitle" class="win-title">🏆 🎥 서용욱 승리!</div>
-          <div id="winSub" class="win-sub">잔여 체력 25 / 150 · 전투 시간 33.5초</div>
+        <div id="winOverlay" class="overlay">
+          <div id="winTitle" class="win-title">🏆 승리!</div>
+          <div id="winSub" class="win-sub">전투 종료</div>
           <button id="btnRematch" class="btn btn-primary btn-cta">🔄 다시 싸우기</button>
         </div>
       </div>
@@ -1438,16 +1445,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       </div>
 
-      <div id="logBox" class="log-box"><div class="log-item">🏆 🎥 서용욱 승리! (잔여 HP 25/150)</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 15, 방향 고정)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 15, 방향 고정)</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 15, 방향 고정)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 15, 방향 고정)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 15, 방향 고정)</div><div class="log-item">🎯 서용욱 기본평타 3회 적중! 5초간 설치 카메라가 이준명 방향으로 유도됩니다!</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 15, 방향 고정)</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 15, 방향 고정)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 15, 방향 고정)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">💥 이준명 [잣지 9스택 폭발]! 서용욱에게 10 피해!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 15, 방향 고정)</div><div class="log-item">👥 이준명 [완전 위장 분신술] 2체 소환! (최대 5체)</div><div class="log-item">⚔️ 🎥 서용욱 VS 🤥 이준명 전투 개시!</div><div class="log-item">🚚 최진영 [생수 트럭] 1.15초 돌진! (피해 50% 감소 · 충돌 15)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 15, 방향 고정)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 15, 방향 고정)</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 15, 방향 고정)</div><div class="log-item">🚚 최진영 [생수 트럭] 1.15초 돌진! (피해 50% 감소 · 충돌 15)</div><div class="log-item">🎯 서용욱 기본평타 3회 적중! 5초간 설치 카메라가 최진영 방향으로 유도됩니다!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 15, 방향 고정)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 15, 방향 고정)</div><div class="log-item">🚚 최진영 [생수 트럭] 1.15초 돌진! (피해 50% 감소 · 충돌 15)</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 15, 방향 고정)</div></div>
+      <div id="logBox" class="log-box">
+        <div class="log-item">⚔️ 전투 준비 완료! 캐릭터를 선택하고 전투 시작을 눌러주세요.</div>
+      </div>
     </section>
 
     <section id="panelP2" class="side-panel p2"><div class="panel-head">
             <span class="badge badge-p2">PLAYER 2 (RED)</span>
-            <span style="font-size:0.75rem;color:#94a3b8;">HP 100 · SPD 195</span>
-          </div><select id="selP2" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">🤥</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">lee.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">🤥</div><div class="slot-meta"><div class="slot-title">😈 조롱/변신 사진</div><div class="slot-file">lee_taunt.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><div class="skill-box">
-            <div class="passive-tag">💥 잣지 9스택 &amp; 😈 조롱: 진짜 공격 적중·9스택 폭발 시 1.8초 조롱(분신 공유)</div>
-            <div class="skill-row"><strong>💬 거짓말 탄환 3발 (1.35s)</strong><p>꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 5 피해 + 가짜 2발 0 피해 "뻥!").</p></div>
-            <div class="skill-row"><strong>👥 완전 위장 분신술 (Ki 3.2s)</strong><p>1회 사용 시 분신 2체 소환(최대 5체 유지, 7초 지속). 분신 사망 시 6방향으로 가짜 투사체 발사!</p></div>
+            <span style="font-size:0.75rem;color:#94a3b8;">HP 150 · SPD 200</span>
+          </div><select id="selP2" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">🥋</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">lim.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">🥋</div><div class="slot-meta"><div class="slot-title">🥋 날라차기 사진</div><div class="slot-file">lim_kick.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">🥋</div><div class="slot-meta"><div class="slot-title">🔥 각성 사진</div><div class="slot-file">lim_awake.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">🥋</div><div class="slot-meta"><div class="slot-title">⚡ 각성 날라차기 사진</div><div class="slot-file">lim_awake_kick.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><label class="toggle-row"><input type="checkbox"> ↔️ 날라차기 사진 방향 반전</label><div class="skill-box">
+            <div class="passive-tag">🦶 3대 피격 날라차기: 피격 3회마다 날라차기(18 / 각성 22 피해)</div>
+            <div class="skill-row"><strong>🥋 반격 특화 (근접 평타 없음)</strong><p>근거리 접촉 시 일반 타격 피해 없음 — 피격 3회마다 날라차기 반격에 집중.</p></div>
+            <div class="skill-row"><strong>🛡️ 단기 막기(1.5s) &amp; 🔥 각성(HP≤30%)</strong><p>비각성 시 4.0초마다 1.5초간 1회성 막기(피해 30% 경감). HP 30% 이하 영구 각성 시 도트 포함 모든 피해 50% 감소(0.5→0) + 날라차기(22 피해, 속도 약간 하향).</p></div>
           </div></section>
   </main>
 
@@ -1608,11 +1617,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             kiCd: 8.0,
             truckDelay: 2.8,
             slots: [{ key: 'base', label: '기본 사진', file: 'shin' }],
-            passive: '🚚 대형 트럭 직선 돌진(10 피해 · 경로 오브젝트 관통 · 최진영 트럭 면역) & 🔧 고장 수리구역(피해 없음)',
+            passive: '🚚 대형 트럭 직선 돌진(10 피해 · 경로 오브젝트 관통 · 신지환 접촉 시 궤도 변경 · 최진영 트럭 면역) & ⚠️ 고장 위험구역(틱당 1 피해)',
             basicTitle: '🔧 공구 투척 (3.5s)',
             basicDesc: '고장 트럭 또는 적 방향으로 대형 공구(속도 310 · 큰 크기 · 3 피해) 투척 — 고장 트럭에 닿으면 수리.',
             specialTitle: '⚡ 출동 (Ki 8.0s)',
-            specialDesc: '8초마다 트럭 위치로 이동(출동)하며, 신지환이 위험구역에 닿거나 공구가 닿으면 트럭이 수리되어 다시 직선 돌진합니다.'
+            specialDesc: '8초마다 트럭 위치로 이동(출동)하며, 이동 중 접촉 시 적 방향으로 궤도를 변경하고 고장 시 즉시 수리합니다.'
           }
         }
       };
@@ -2477,6 +2486,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             dmg: 10,
             broken: false,
             alive: true,
+            redirectCd: 0.6,
             hitCooldowns: new Map()
           };
           shinTrucks.push(truck);
@@ -2498,6 +2508,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           truck.angle = ang;
           truck.vx = Math.cos(ang) * truck.speed;
           truck.vy = Math.sin(ang) * truck.speed;
+          truck.redirectCd = 0.6;
           truck.hitCooldowns.clear();
           addShockwave(truck.x, truck.y, '#4ade80', 85);
           addPopup(truck.x, truck.y - 34, reasonText || '🔧트럭 수리!', '#4ade80', 14);
@@ -2607,10 +2618,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               if (myTruck.broken) {
                 repairShinTruck(myTruck, '⚡출동 · 수리!');
               } else {
-                // 이동 중인 트럭과 접촉(출동)해도 트럭의 기존 진행 방향을 변경하지 않음
+                const ang = Math.atan2(enemy.y - myTruck.y, enemy.x - myTruck.x);
+                myTruck.angle = ang;
+                myTruck.vx = Math.cos(ang) * myTruck.speed;
+                myTruck.vy = Math.sin(ang) * myTruck.speed;
+                myTruck.redirectCd = 0.65;
+                myTruck.hitCooldowns.clear();
                 addShockwave(f.x, f.y, '#60a5fa', 90);
-                addPopup(f.x, f.y - 34, '⚡출동!', '#60a5fa', 15);
-                callbacks.onLog(`⚡ 신지환 [출동]! 트럭 위치로 이동했습니다.`);
+                addPopup(f.x, f.y - 34, '⚡출동 · 궤도 변경!', '#60a5fa', 15);
+                callbacks.onLog(`⚡ 신지환 [출동]! 트럭 위치로 이동하며 적 방향으로 궤도를 변경했습니다.`);
               }
             }
             AudioSystem.pop();
@@ -3074,8 +3090,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             const t = shinTrucks[i];
             if (!t.alive) { shinTrucks.splice(i, 1); continue; }
             if (!t.broken) {
+              if (t.redirectCd > 0) t.redirectCd -= dt;
               t.x += Math.cos(t.angle) * t.speed * dt;
               t.y += Math.sin(t.angle) * t.speed * dt;
+
+              // 차량이 달리다가 신지환에 닿으면 적 방향으로 궤도 변경
+              if (t.redirectCd <= 0 && t.owner && t.owner.alive && Math.hypot(t.owner.x - t.x, t.owner.y - t.y) < t.radius + t.owner.radius) {
+                const enemy = fighters[1 - t.side];
+                if (enemy && enemy.alive) {
+                  const newAng = Math.atan2(enemy.y - t.y, enemy.x - t.x);
+                  t.angle = newAng;
+                  t.vx = Math.cos(newAng) * t.speed;
+                  t.vy = Math.sin(newAng) * t.speed;
+                  t.redirectCd = 0.65;
+                  t.hitCooldowns.clear();
+                  addSparks(t.x, t.y, '#60a5fa', 10, 150);
+                  addPopup(t.x, t.y - 34, '🔄궤도 변경!', '#60a5fa', 13);
+                  AudioSystem.pop();
+                }
+              }
 
               let hitWall = false;
               if (t.x - t.radius < 0) { t.x = t.radius; hitWall = true; }
@@ -3088,8 +3121,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 t.vx = 0;
                 t.vy = 0;
                 addShockwave(t.x, t.y, '#f59e0b', 95);
-                addPopup(t.x, t.y - 36, '⚠️트럭 고장!', '#fbbf24', 14);
-                callbacks.onLog(`⚠️ 신지환 트럭 벽 충돌 고장! 수리 구역 생성`);
+                addPopup(t.x, t.y - 36, '⚠️트럭 고장! 위험구역!', '#fbbf24', 14);
+                callbacks.onLog(`⚠️ 신지환 트럭 벽 충돌 고장! 주위 위험구역(틱당 1 피해) 설치`);
                 AudioSystem.heavy();
                 hazardZones.push({
                   truck: t,
@@ -3098,12 +3131,43 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   x: t.x,
                   y: t.y,
                   r: 86,
-                  dmg: 0
+                  tick: 0.25,
+                  dmg: 1
                 });
               } else {
                 damageAlongShinTruckPath(t, dt);
                 if (state !== 'RUNNING') return;
               }
+            }
+          }
+
+          for (let i = hazardZones.length - 1; i >= 0; i--) {
+            const hz = hazardZones[i];
+            if (!hz.truck || !hz.truck.alive || !hz.truck.broken) {
+              hazardZones.splice(i, 1);
+              continue;
+            }
+            if (hz.owner && hz.owner.alive && Math.hypot(hz.owner.x - hz.x, hz.owner.y - hz.y) <= hz.r + hz.owner.radius) {
+              repairShinTruck(hz.truck, '🔧접촉 수리!');
+              hazardZones.splice(i, 1);
+              continue;
+            }
+            hz.tick -= dt;
+            if (hz.tick <= 0) {
+              hz.tick = 0.55;
+              const enemy = fighters[1 - hz.side];
+              const targets = [enemy, ...clones.filter((c) => c.alive && c.side !== hz.side)];
+              targets.forEach((en) => {
+                if (en && en.alive && Math.hypot(en.x - hz.x, en.y - hz.y) <= hz.r + en.radius) {
+                  applyDamage(hz.owner, en, hz.dmg, en.x, en.y, 0, {
+                    isDot: true,
+                    label: `⚠️-${hz.dmg}`,
+                    color: '#fbbf24',
+                    spark: '#f59e0b'
+                  });
+                }
+              });
+              if (state !== 'RUNNING') return;
             }
           }
 
