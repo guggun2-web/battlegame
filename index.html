@@ -1,776 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script id="embedded-photo-data">
-    window.__DEPLOY_MODE__ = true;
-    window.__EMBEDDED_OPTIONS__ = { limFlipKick: false };
-  </script><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
-  ]);
-  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
-
-  function isTextEntryTarget(target) {
-    if (!target) return false;
-    const tagName = target.tagName;
-    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' || target.isContentEditable === true;
-  }
-
-  // An element absorbs the key only if it both overflows on the axis being
-  // scrolled and is configured to scroll on that axis. The cheap dimension
-  // test runs first because getComputedStyle forces a style recalc, and this
-  // runs on every keypress. Each axis is read from its own longhand: the
-  // 'overflow' shorthand serializes as two values when the axes differ, which
-  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
-  function canScroll(node, horizontal) {
-    const overflows = horizontal ? node.scrollWidth > node.clientWidth
-                                 : node.scrollHeight > node.clientHeight;
-    if (!overflows) return false;
-    const style = window.getComputedStyle(node);
-    const overflow = horizontal ? style.overflowX : style.overflowY;
-    return overflow === 'auto' || overflow === 'scroll';
-  }
-
-  // Walks up from the event target so nested scrollers keep their behavior.
-  // <body> is included because pages that pin the root height make it the
-  // scroll container.
-  function hasScrollableAncestor(target, horizontal) {
-    let node = target;
-    while (node && node !== document.documentElement) {
-      if (canScroll(node, horizontal)) return true;
-      node = node.parentElement;
-    }
-    return false;
-  }
-
-  function rootCanScroll(horizontal) {
-    const scroller = document.scrollingElement || document.documentElement;
-    if (!scroller) return false;
-    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
-    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
-                      : scroller.scrollHeight > window.innerHeight + 1;
-  }
-
-  window.addEventListener('keydown', function(event) {
-    if (!SCROLL_KEYS.has(event.key)) return;
-    if (event.defaultPrevented) return;
-    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
-    // reserved for shortcuts, so none of them are scroll intent.
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-
-    const target = event.target;
-    if (isTextEntryTarget(target)) return;
-
-    // Anything that can still absorb the scroll gets to keep it.
-    const horizontal = HORIZONTAL_KEYS.has(event.key);
-    if (rootCanScroll(horizontal)) return;
-    if (hasScrollableAncestor(target, horizontal)) return;
-
-    event.preventDefault();
-  }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>웨폰 볼 배틀 - 5인 커스텀 에디션</title>
-  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;⚔️&lt;/text&gt;&lt;/svg&gt;">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>" />
   <style>
     :root {
       --bg-dark: #070b14;
@@ -881,17 +115,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       background: linear-gradient(135deg, #f97316, #ea580c);
       border-color: rgba(251, 146, 60, 0.65);
     }
-    .btn-emerald {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border-color: rgba(16, 185, 129, 0.55);
-    }
     .btn-violet {
       background: linear-gradient(135deg, #7c3aed, #9333ea);
       border-color: rgba(192, 132, 252, 0.55);
     }
     .btn-sm { padding: 5px 9px; min-height: 30px; font-size: 0.71rem; border-radius: 8px; }
 
-    /* Classic 3-Column Grid */
+    /* Responsive 3-Column Grid */
     .layout-grid {
       width: 100%;
       max-width: 1280px;
@@ -1118,63 +348,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Export Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.84);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 120;
-    }
-    .modal-bg.show { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 620px;
-      background: var(--panel-bg);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .modal-title { font-size: 0.96rem; font-weight: 900; color: #38bdf8; }
-    .modal-note {
-      background: rgba(7, 11, 20, 0.9);
-      border: 1px solid rgba(251, 146, 60, 0.35);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.76rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .modal-btns { display: flex; flex-wrap: wrap; gap: 7px; }
-    .modal-code {
-      width: 100%;
-      height: 150px;
-      background: #070b14;
-      color: #93c5fd;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      padding: 9px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.71rem;
-      resize: vertical;
-    }
   </style>
 </head>
-<body class="deploy-mode">
+<body>
   <header class="top-bar">
     <div class="title-area">
       <h1>⚔️ 웨폰 볼 배틀 - 5인 커스텀 에디션</h1>
-      <p>6모듈 물리 오토배틀러 · 1:1 픽셀 림 글로우 · PC &amp; 모바일 반응형</p>
+      <p>GitHub Pages 자동 이미지 로드 · 1:1 픽셀 림 글로우 · PC &amp; 모바일 반응형</p>
     </div>
     <div class="toolbar">
       <button id="btnStartPause" class="btn btn-primary">▶ 시작</button>
@@ -1187,8 +367,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
       <button id="btnSound" class="btn">🔊</button>
       <button id="btnDeployPreview" class="btn btn-violet editor-only keep-preview">👁️ 배포 미리보기</button>
-      <button id="btnExportDeploy" class="btn btn-deploy editor-only">🚀 GitHub 배포용 index.html 복사</button>
-      <button id="btnExportEditor" class="btn btn-emerald editor-only">⬇️ 편집용 HTML</button>
     </div>
   </header>
 
@@ -1199,17 +377,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span class="badge badge-p1">PLAYER 1 (SKY)</span>
         <span id="p1StateTxt" class="state-label">READY</span>
       </div>
-      <select id="selP1" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 100)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
-      <div id="cardP1" class="info-card">
-            <div class="info-head">
-              <span>🤥 이준명</span>
-              <span class="stat-pill">HP 100 · SPD 195</span>
-            </div>
-            <div class="info-desc"><strong>패시브:</strong> 💥 잣지 9스택 &amp; 😈 조롱: 진짜 공격 적중·9스택 폭발 시 1.8초 조롱(분신 공유)</div>
-            <div><strong>💬 거짓말 탄환 3발 (1.35s)</strong><div class="info-desc">꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 4 피해 + 가짜 2발 0 피해 "뻥!").</div></div>
-            <div><strong>👥 완전 위장 분신술 (Ki 3.2s)</strong><div class="info-desc">본체와 100% 동일한 위장 분신 소환(최대 2체, 7초 지속). 분신 공격도 잣지 9스택(10 피해) 누적, 1타에 소멸.</div></div>
-          </div>
-      <div id="photosP1" class="photo-list editor-only"><div class="photo-row"><div class="photo-meta"><img class="thumb"><span class="slot-title">기본 사진 <span style="font-size:0.66rem;color:#facc15;font-weight:700;">(lee.png)</span><br><span style="font-size:0.65rem;color:#94a3b8;">미등록(실루엣)</span></span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb"><span class="slot-title">😈 조롱/변신 사진 <span style="font-size:0.66rem;color:#facc15;font-weight:700;">(lee_taunt.png)</span><br><span style="font-size:0.65rem;color:#94a3b8;">미등록(실루엣)</span></span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div></div>
+      <select id="selP1" class="char-select"></select>
+      <div id="cardP1" class="info-card"></div>
+      <div id="photosP1" class="photo-list editor-only"></div>
     </section>
 
     <!-- Center Column: 600x600 Arena + Compact HUD + Combat Log -->
@@ -1236,8 +406,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span id="hudP1Name">🤥 이준명</span>
             <span id="hudP1HpTxt" class="hud-hp-num">100 / 100</span>
           </div>
-          <div class="bar-track"><div id="hudP1HpBar" class="bar-fill hp-fill" style="width: 100%;"></div></div>
-          <div id="hudP1KiArea"><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
+          <div class="bar-track"><div id="hudP1HpBar" class="bar-fill hp-fill"></div></div>
+          <div id="hudP1KiArea"></div>
           <div id="hudP1Chips" class="status-chips"></div>
         </div>
 
@@ -1246,9 +416,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span id="hudP2Name">🥋 임재민</span>
             <span id="hudP2HpTxt" class="hud-hp-num">150 / 150</span>
           </div>
-          <div class="bar-track"><div id="hudP2HpBar" class="bar-fill hp-fill" style="width: 100%;"></div></div>
-          <div id="hudP2KiArea"><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
-          <div id="hudP2Chips" class="status-chips"><span class="chip">🦶피격 0/3</span></div>
+          <div class="bar-track"><div id="hudP2HpBar" class="bar-fill hp-fill"></div></div>
+          <div id="hudP2KiArea"></div>
+          <div id="hudP2Chips" class="status-chips"></div>
         </div>
       </div>
 
@@ -1261,42 +431,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span class="badge badge-p2">PLAYER 2 (ROSE)</span>
         <span id="p2StateTxt" class="state-label">READY</span>
       </div>
-      <select id="selP2" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 100)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
-      <div id="cardP2" class="info-card">
-            <div class="info-head">
-              <span>🥋 임재민</span>
-              <span class="stat-pill">HP 150 · SPD 200</span>
-            </div>
-            <div class="info-desc"><strong>패시브:</strong> 🦶 3대 피격 날라차기: 피격 3회마다 고속 유도 날라차기(20 / 각성 25 피해)</div>
-            <div><strong>🥋 반격 특화 (근접 평타 없음)</strong><div class="info-desc">근거리 접촉 시 일반 타격 피해 없음 — 피격 3회마다 날라차기 반격에 집중.</div></div>
-            <div><strong>🛡️ 1회성 막기(4.0s) &amp; 🔥 각성(HP≤30%)</strong><div class="info-desc">비각성 시 4.0초마다 1회성 막기(피해 30% 경감 후 해제). HP 30% 이하 영구 각성 시 주기적 막기 대신 상시 피해 30% 감소 + 날라차기(25 피해 · 고속) 강화.</div></div>
-          </div>
-      <div id="photosP2" class="photo-list editor-only"><div class="photo-row"><div class="photo-meta"><img class="thumb"><span class="slot-title">기본 사진 <span style="font-size:0.66rem;color:#facc15;font-weight:700;">(lim.png)</span><br><span style="font-size:0.65rem;color:#94a3b8;">미등록(실루엣)</span></span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb"><span class="slot-title">🥋 날라차기 사진 <span style="font-size:0.66rem;color:#facc15;font-weight:700;">(lim_kick.png)</span><br><span style="font-size:0.65rem;color:#94a3b8;">미등록(실루엣)</span></span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb"><span class="slot-title">🔥 각성 사진 <span style="font-size:0.66rem;color:#facc15;font-weight:700;">(lim_awake.png)</span><br><span style="font-size:0.65rem;color:#94a3b8;">미등록(실루엣)</span></span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb"><span class="slot-title">⚡ 각성 날라차기 사진 <span style="font-size:0.66rem;color:#facc15;font-weight:700;">(lim_awake_kick.png)</span><br><span style="font-size:0.65rem;color:#94a3b8;">미등록(실루엣)</span></span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><label class="photo-row" style="cursor: pointer; justify-content: flex-start;"><input type="checkbox"><span class="slot-title">↔️ 날라차기 방향 반전</span></label></div>
+      <select id="selP2" class="char-select"></select>
+      <div id="cardP2" class="info-card"></div>
+      <div id="photosP2" class="photo-list editor-only"></div>
     </section>
   </main>
 
   <div id="toast" class="toast"></div>
-
-  <!-- Safe Export Modal -->
-  <div id="exportModal" class="modal-bg">
-    <div class="modal-box">
-      <div class="modal-top">
-        <span id="exportTitle" class="modal-title">🚀 GitHub 배포용 index.html 내보내기</span>
-        <button id="btnCloseModal" class="btn btn-sm">✕ 닫기</button>
-      </div>
-      <div class="modal-note">
-        <div id="exportPhotoSummary" style="margin-bottom:6px;font-weight:800;color:#38bdf8;">📁 GitHub 저장소 이미지 자동 로드 방식 (초경량 HTML)</div>
-        아래 <strong>10개 파일명</strong>(<code>.png</code> / <code>.jpg</code> / <code>.webp</code>)으로 GitHub 저장소 최상단(또는 <code>images/</code> 폴더)에 올리면 자동으로 불러옵니다:<br>
-        <code style="display:block;margin-top:5px;color:#fde047;line-height:1.6;">kim.png · lee.png · lee_taunt.png · lim.png · lim_kick.png · lim_awake.png · lim_awake_kick.png · sungjun.png · choi.png · choi_truck.png</code>
-      </div>
-      <div class="modal-btns">
-        <button id="btnModalCopy" class="btn btn-emerald">📋 전체 코드 클립보드 복사</button>
-        <a id="linkDownload" class="btn btn-primary" download="index.html" href="#">💾 index.html 다운로드</a>
-        <button id="btnModalOpenTab" class="btn btn-violet">🌐 새 탭에서 열기</button>
-      </div>
-      <textarea id="exportCode" class="modal-code" readonly="" spellcheck="false"></textarea>
-    </div>
-  </div>
 
   <script>
     (() => {
@@ -1305,6 +446,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       /* =========================================================================
        * MODULE 1: CONFIG & 5-CHARACTER REGISTRY
        * ========================================================================= */
+      const IS_GITHUB_PAGES = /\.github\.io$/i.test(window.location.hostname);
+      const IS_DEPLOY = Boolean(window.__DEPLOY_MODE__ || window.DEPLOY_MODE || IS_GITHUB_PAGES);
+
       const CONFIG = {
         ARENA: 600,
         FLOOR_Y: 572,
@@ -1473,14 +617,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       })();
 
       /* =========================================================================
-       * MODULE 3: PHOTO MANAGER (GITHUB REPO AUTO-LOAD + INDEXEDDB PREVIEW)
+       * MODULE 3: PHOTO MANAGER (GITHUB REPO AUTO-LOAD + EDITOR PREVIEW)
        * ========================================================================= */
       const PhotoManager = (() => {
         const DB_NAME = 'wbb_5char_photos_db';
         const STORE_NAME = 'photos';
         const EXTS = ['png', 'jpg', 'jpeg', 'webp'];
         const cache = {};
-        const isDeploy = Boolean(window.__DEPLOY_MODE__ || window.DEPLOY_MODE);
 
         function keyOf(charId, slot) { return `${charId}:${slot}`; }
 
@@ -1493,7 +636,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
 
         function saveDB() {
-          if (isDeploy) return;
+          if (IS_DEPLOY) return;
           const raw = serializeUploads();
           try {
             if (!window.indexedDB) return;
@@ -1558,7 +701,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
             return { dataUrl: cvs.toDataURL('image/png'), isOpaque: false };
           }
-
           return { dataUrl: cvs.toDataURL('image/png'), isOpaque: true };
         }
 
@@ -1605,10 +747,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           function tryNext() {
             if (idx >= candidates.length) return;
             const k = keyOf(charId, slotKey);
-            // If user already manually uploaded a photo for this slot, keep it
             if (cache[k] && cache[k].source === 'upload') return;
             const url = candidates[idx++];
             const img = new Image();
+            img.decoding = 'async';
             img.onload = () => {
               if (cache[k] && cache[k].source === 'upload') return;
               cache[k] = {
@@ -1650,11 +792,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
 
         function init(onReady) {
-          // 1. Always probe GitHub repository files first
           loadAllRepoPhotos(onReady);
-
-          // 2. In Editor Mode, also restore any local IndexedDB preview uploads
-          if (isDeploy) return;
+          if (IS_DEPLOY) return;
           try {
             if (!window.indexedDB) return;
             const req = indexedDB.open(DB_NAME, 1);
@@ -1673,10 +812,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 const getReq = tx.objectStore(STORE_NAME).get('all');
                 getReq.onsuccess = () => {
                   if (getReq.result) {
-                    try {
-                      const parsed = JSON.parse(getReq.result);
-                      loadBundle(parsed, onReady);
-                    } catch (e) {}
+                    try { loadBundle(JSON.parse(getReq.result), onReady); } catch (e) {}
                   }
                 };
               } catch (e) {}
@@ -1687,8 +823,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return {
           init,
           get(charId, slot) { return cache[keyOf(charId, slot)] || null; },
-          count() { return Object.keys(cache).length; },
-          keys() { return Object.keys(cache); },
           upload(charId, slot, rawDataUrl, onOk, onErr) {
             const img = new Image();
             img.onload = () => {
@@ -1716,7 +850,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       })();
 
       /* =========================================================================
-       * MODULE 4: COMBAT ENGINE (PHYSICS, COOLDOWNS, EXACT 5-CHAR SKILLS)
+       * MODULE 4: COMBAT ENGINE (PHYSICS, COOLDOWNS, 5-CHAR SKILLS)
        * ========================================================================= */
       const CombatEngine = (() => {
         let state = 'READY';
@@ -2170,7 +1304,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               addPopup(f.x, f.y - 32, '💳기어2: 매점 카드!', '#fde047', 14);
               callbacks.onLog(`💳 몽키 D 성준 [기어2: 매점 카드 부메랑] 발사!`);
             } else {
-              // Gear 3: Strictly throw ONLY ONE of the 3 sports items
               const pick = Math.floor(Math.random() * 3);
               if (pick === 0) {
                 capPush(projectiles, {
@@ -2303,7 +1436,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             const enemy = fighters[1 - idx];
             if (!f.alive) continue;
 
-            // Non-stacking Burn DoT
             if (f.burnTimer > 0) {
               f.burnTimer -= dt;
               f.burnTick -= dt;
@@ -2333,7 +1465,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             regulateSpeed(f, moveSpd);
             stepBounce(f, dt);
 
-            // Moving Secondhand-Smoke Aura
             if (f.auraTimer > 0) {
               f.auraTimer -= dt;
               f.auraTick -= dt;
@@ -2357,7 +1488,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             }
 
-            // Special Gauge Charging
             if (f.charId === 'choi_jinyoung') {
               f.jugCdTimer += dt;
               if (f.jugCdTimer >= f.def.jugCd) {
@@ -2390,7 +1520,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             }
 
-            // Monkey D Sungjun Gatling Barrage
             if (f.gatlingLeft > 0) {
               f.gatlingTick -= dt;
               if (f.gatlingTick <= 0) {
@@ -2414,7 +1543,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             }
 
-            // Basic Attacks
             f.basicCd -= dt;
             if (f.basicCd <= 0) {
               const toEnemy = Math.atan2(enemy.y - f.y, enemy.x - f.x);
@@ -2596,7 +1724,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             }
 
-            // Fighter & Clone Hit Check First
             const enemy = fighters[1 - p.owner.side];
             const targets = [enemy, ...clones.filter((c) => c.alive && c.side !== p.owner.side)];
             let hitBody = false;
@@ -2642,7 +1769,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
             if (hitBody) continue;
 
-            // Water Jug Check (1-hit instant detonation on Choi Jinyoung's own attacks)
             for (let j = 0; j < jugs.length; j++) {
               const jug = jugs[j];
               if (!jug.alive || p.originJug === jug) continue;
@@ -2852,7 +1978,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           const r = ent.radius;
           const rim = sideColor(ent.side);
 
-          // Kim Dongwoo Moving Smoke Aura
           if (!ent.isClone && ent.auraTimer > 0) {
             ctx.save();
             const g = ctx.createRadialGradient(x, y, 22, x, y, 130);
@@ -2868,7 +1993,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             ctx.restore();
           }
 
-          // Im Jaemin Awakened Aura
           if (!ent.isClone && ent.awakened) {
             ctx.save();
             const pulse = 1 + Math.sin(sec * 12) * 0.08;
@@ -2881,7 +2005,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             ctx.restore();
           }
 
-          // Lee Junmyeong Transformed Aura (Shared by Main & Clones)
           const leeTransformed = ent.charId === 'lee_junmyeong' && refOwner.transformTimer > 0;
           if (leeTransformed) {
             ctx.save();
@@ -2973,7 +2096,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             drawHexShield(x, y, r, ent.facing);
           }
 
-          // Identical Mini Bars (100% Indistinguishable for Clones)
           const bw = 76, bx = x - bw / 2, by = y + r + 8;
           ctx.fillStyle = 'rgba(7, 11, 20, 0.92)';
           ctx.fillRect(bx - 1, by - 1, bw + 2, 9);
@@ -3239,14 +2361,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       })();
 
       /* =========================================================================
-       * MODULE 6: UI CONTROLLER (PANELS, HUD SYNC, SAFE DEPLOYMENT MODAL)
+       * MODULE 6: UI CONTROLLER (PANELS, HUD SYNC, AUTO GITHUB DEPLOY MODE)
        * ========================================================================= */
       const UIController = (() => {
-        const isDeploy = Boolean(window.__DEPLOY_MODE__ || window.DEPLOY_MODE);
-        if (window.__EMBEDDED_OPTIONS__ && typeof window.__EMBEDDED_OPTIONS__.limFlipKick === 'boolean') {
-          window.IM_KICK_FLIP_INVERT = window.__EMBEDDED_OPTIONS__.limFlipKick;
-        }
-        let exportState = { content: '', filename: 'index.html', url: null };
         let toastTimer = null;
         let rafId = null;
 
@@ -3364,7 +2481,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div><strong>${c.specialTitle}</strong><div class="info-desc">${c.specialDesc}</div></div>
           `;
 
-          if (!list || isDeploy) return;
+          if (!list || IS_DEPLOY) return;
           list.innerHTML = '';
           c.slots.forEach((slot) => {
             const entry = PhotoManager.get(c.id, slot.key);
@@ -3425,6 +2542,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             upBtn.addEventListener('click', () => input.click());
             acts.appendChild(input);
             acts.appendChild(upBtn);
+
             if (entry && entry.source === 'upload') {
               const delBtn = document.createElement('button');
               delBtn.className = 'btn btn-sm';
@@ -3468,97 +2586,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
         }
 
-        function exportHtml(deploy) {
-          try {
-            const clone = document.documentElement.cloneNode(true);
-            const body = clone.querySelector('body');
-            if (body) {
-              body.classList.remove('deploy-preview');
-              if (deploy) body.classList.add('deploy-mode');
-              else body.classList.remove('deploy-mode');
-            }
-            const modal = clone.querySelector('#exportModal');
-            if (modal) modal.classList.remove('show');
-            const toast = clone.querySelector('#toast');
-            if (toast) toast.classList.remove('show');
-
-            // Strip preview thumbnails so exported HTML stays super lightweight (~40KB)
-            clone.querySelectorAll('img.thumb').forEach((img) => img.removeAttribute('src'));
-
-            // Remove any previous embedded config scripts
-            clone.querySelectorAll('#embedded-photo-data, #embeddedPhotosScript').forEach((el) => {
-              if (el.parentNode) el.parentNode.removeChild(el);
-            });
-
-            // Inject lightweight deploy config ONLY (no Base64 images!)
-            const head = clone.querySelector('head');
-            const newScript = document.createElement('script');
-            newScript.id = 'embedded-photo-data';
-            newScript.textContent =
-              '\n    window.__DEPLOY_MODE__ = ' + (deploy ? 'true' : 'false') + ';\n' +
-              '    window.__EMBEDDED_OPTIONS__ = { limFlipKick: ' + (window.IM_KICK_FLIP_INVERT ? 'true' : 'false') + ' };\n  ';
-            if (head) {
-              head.insertBefore(newScript, head.firstChild);
-            }
-
-            const htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
-            const filename = deploy ? 'index.html' : 'weapon_ball_battle_editor.html';
-
-            if (exportState.url) {
-              try { URL.revokeObjectURL(exportState.url); } catch (e) {}
-            }
-            const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            exportState = { content: htmlText, filename, url };
-
-            if ($('exportPhotoSummary')) {
-              $('exportPhotoSummary').textContent = deploy
-                ? '📁 GitHub 저장소 이미지 자동 로드 방식 (초경량 index.html)'
-                : '✏️ 편집용 HTML 백업 (GitHub 저장소 이미지 + 로컬 업로드 지원)';
-            }
-            if ($('exportTitle')) {
-              $('exportTitle').textContent = deploy
-                ? '🚀 GitHub 배포용 index.html 내보내기'
-                : '⬇️ 편집용 HTML 백업 내보내기';
-            }
-            if ($('exportCode')) $('exportCode').value = htmlText;
-            if ($('linkDownload')) {
-              $('linkDownload').href = url;
-              $('linkDownload').download = filename;
-            }
-            if ($('exportModal')) $('exportModal').classList.add('show');
-          } catch (err) {
-            showToast('⚠️ 내보내기 중 오류가 발생했습니다.');
-          }
-        }
-
-        function copyExportCode() {
-          const ta = $('exportCode');
-          const txt = exportState.content;
-          if (ta) {
-            ta.focus();
-            ta.select();
-            ta.setSelectionRange(0, txt.length);
-          }
-          let copied = false;
-          try { copied = document.execCommand('copy'); } catch (e) {}
-          if (copied) {
-            showToast('📋 전체 코드 클립보드 복사 완료!');
-            return;
-          }
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(txt)
-                .then(() => showToast('📋 전체 코드 클립보드 복사 완료!'))
-                .catch(() => showToast('⚠️ 코드창을 클릭 후 Ctrl+A → Ctrl+C 로 복사하세요.'));
-              return;
-            }
-          } catch (e) {}
-          showToast('⚠️ 코드창을 클릭 후 Ctrl+A → Ctrl+C 로 복사하세요.');
-        }
-
         function init() {
-          if (isDeploy && document.body) document.body.classList.add('deploy-mode');
+          if (IS_DEPLOY && document.body) document.body.classList.add('deploy-mode');
 
           const chars = Object.values(CONFIG.CHARS);
           ['selP1', 'selP2'].forEach((id, idx) => {
@@ -3610,31 +2639,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             });
           }
 
-          if (!isDeploy) {
-            if ($('btnDeployPreview')) {
-              $('btnDeployPreview').addEventListener('click', () => {
-                const on = document.body.classList.toggle('deploy-preview');
-                $('btnDeployPreview').textContent = on ? '✏️ 편집 복귀' : '👁️ 배포 미리보기';
-                showToast(on ? '👁️ 플레이어 전용 화면 미리보기 중' : '✏️ 편집 모드로 복귀했습니다.');
-              });
-            }
-            if ($('btnExportDeploy')) $('btnExportDeploy').addEventListener('click', () => exportHtml(true));
-            if ($('btnExportEditor')) $('btnExportEditor').addEventListener('click', () => exportHtml(false));
-            if ($('btnCloseModal') && $('exportModal')) {
-              $('btnCloseModal').addEventListener('click', () => $('exportModal').classList.remove('show'));
-              $('exportModal').addEventListener('click', (e) => {
-                if (e.target === $('exportModal')) $('exportModal').classList.remove('show');
-              });
-            }
-            if ($('btnModalOpenTab')) {
-              $('btnModalOpenTab').addEventListener('click', () => {
-                if (exportState.url) {
-                  const w = window.open(exportState.url, '_blank');
-                  if (!w) showToast('⚠️ 팝업이 차단되었습니다. 클립보드 복사 버튼을 이용해 주세요.');
-                }
-              });
-            }
-            if ($('btnModalCopy')) $('btnModalCopy').addEventListener('click', copyExportCode);
+          if (!IS_DEPLOY && $('btnDeployPreview')) {
+            $('btnDeployPreview').addEventListener('click', () => {
+              const on = document.body.classList.toggle('deploy-preview');
+              $('btnDeployPreview').textContent = on ? '✏️ 편집 복귀' : '👁️ 배포 미리보기';
+              showToast(on ? '👁️ 플레이어 전용 화면 미리보기 중' : '✏️ 편집 모드로 복귀했습니다.');
+            });
           }
 
           renderSidePanel(0);
@@ -3662,12 +2672,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return { init };
       })();
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', UIController.init);
-      } else {
-        UIController.init();
-      }
+      window.addEventListener('load', UIController.init);
     })();
   </script>
-
-</body></html>
+</body>
+</html>
