@@ -56,6 +56,20 @@ function configureAllAnchors(){
   var anchors=document.querySelectorAll('a[href]');
   for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
 }
+function postOpenLink(rawUrl){
+  if(typeof rawUrl!=='string'||!rawUrl)return false;
+  try{
+    var u=new URL(rawUrl,document.baseURI);
+    if(u.protocol!=='http:'&&u.protocol!=='https:')return false;
+    window.parent.postMessage({'type':'robinCanvasOpenLink','url':u.href},'*');
+    return true;
+  }catch(e){return false;}
+}
+var nativeOpen=window.open;
+window.open=function(url){
+  if(url!==undefined&&url!==null&&postOpenLink(String(url)))return null;
+  return nativeOpen.apply(window,arguments);
+};
 if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
 }else{
@@ -72,7 +86,10 @@ document.addEventListener('click',function(event){
   var href=a.getAttribute('href');
   if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
   var hash=getInPageHash(a,href);
-  if(hash===null)return;
+  if(hash===null){
+    if(postOpenLink(a.href))event.preventDefault();
+    return;
+  }
   event.preventDefault();
   if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
   var targetEl=findHashTarget(hash);
@@ -109,6 +126,7 @@ document.addEventListener('click',function(event){
       line-height: 1.4;
     }
 
+    /* Top Bar */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -145,6 +163,7 @@ document.addEventListener('click',function(event){
       align-items: center;
     }
 
+    /* Buttons */
     .btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -195,6 +214,7 @@ document.addEventListener('click',function(event){
       border-radius: 14px;
     }
 
+    /* Main 3-Column Layout */
     .layout {
       max-width: 1340px;
       margin: 0 auto;
@@ -232,6 +252,7 @@ document.addEventListener('click',function(event){
       display: grid;
     }
 
+    /* Side Panels */
     .side-panel {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
@@ -279,6 +300,7 @@ document.addEventListener('click',function(event){
 
     select.char-select:focus { border-color: var(--accent); }
 
+    /* Photo Slots */
     .slot-list {
       display: flex;
       flex-direction: column;
@@ -351,6 +373,7 @@ document.addEventListener('click',function(event){
       user-select: none;
     }
 
+    /* Skill Info Cards */
     .skill-box {
       background: rgba(11, 17, 32, 0.75);
       border: 1px solid #1e2d48;
@@ -385,6 +408,7 @@ document.addEventListener('click',function(event){
       font-weight: 600;
     }
 
+    /* Center Stage */
     .center-stage {
       display: flex;
       flex-direction: column;
@@ -411,6 +435,7 @@ document.addEventListener('click',function(event){
       height: 100%;
     }
 
+    /* Overlays */
     .overlay {
       position: absolute;
       inset: 0;
@@ -450,6 +475,7 @@ document.addEventListener('click',function(event){
       color: #cbd5e1;
     }
 
+    /* Compact HUD Cards */
     .hud-grid {
       width: 100%;
       max-width: 600px;
@@ -531,7 +557,7 @@ document.addEventListener('click',function(event){
     .ki-fill { background: linear-gradient(90deg, #eab308, #fde047); }
     .jug-fill { background: linear-gradient(90deg, #06b6d4, #67e8f9); }
     .truck-fill { background: linear-gradient(90deg, #f97316, #fb923c); }
-    .chain-fill { background: linear-gradient(90deg, #ef4444, #fb923c); }
+    .juldam-fill { background: linear-gradient(90deg, #ef4444, #fb923c); }
 
     .chip-row {
       display: flex;
@@ -550,6 +576,7 @@ document.addEventListener('click',function(event){
       color: #e2e8f0;
     }
 
+    /* Controls Bar */
     .controls-bar {
       width: 100%;
       max-width: 600px;
@@ -577,6 +604,7 @@ document.addEventListener('click',function(event){
       color: #fff;
     }
 
+    /* Battle Log */
     .log-box {
       width: 100%;
       max-width: 600px;
@@ -598,6 +626,7 @@ document.addEventListener('click',function(event){
       padding-bottom: 2px;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -689,50 +718,55 @@ document.addEventListener('click',function(event){
   </header>
 
   <main class="layout">
+    <!-- Left Panel: P1 -->
     <section id="panelP1" class="side-panel p1"><div class="panel-head">
             <span class="badge badge-p1">PLAYER 1 (BLUE)</span>
             <span style="font-size:0.75rem;color:#94a3b8;">HP 150 · SPD 185</span>
           </div><select id="selP1" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">🎥</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">seo.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><div class="skill-box">
-            <div class="passive-tag">🎬 장비 연동 &amp; 🎯 포커스: 기본평타 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도</div>
-            <div class="skill-row"><strong>📸 카메라 촬영 (1.55s)</strong><p>짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치된 모든 촬영장비 동시 작동. 3회 적중 시 5초간 카메라·반사판 적 조준.</p></div>
-            <div class="skill-row"><strong>🎥 촬영장비 랜덤 설치 (Ki 3.6s)</strong><p>장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(긴 좁은 부채꼴 빔 7) · 대형 반사판(연쇄 반사 직선 빔 10, 포커스 시 적 조준) · 조명(원형 빔 7).</p></div>
+            <div class="passive-tag">🎬 장비 연동 &amp; 🎯 포커스: 기본평타(7타 직선 빔 포함) 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도</div>
+            <div class="skill-row"><strong>📸 카메라 촬영 &amp; 7타 직선 빔 (1.55s)</strong><p>짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치장비 동시 작동. 7번째 기본공격마다 긴 직선 빔(피해 5 · 포커스 스택 · 반사판/조명 연동) 발사.</p></div>
+            <div class="skill-row"><strong>🎥 촬영장비 랜덤 설치 (Ki 3.6s)</strong><p>장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(부채꼴 빔 7) · 대형 반사판(연쇄 반사 직선 빔 10, 포커스 시 적 조준) · 조명(원형 빔 5, 직선 빔 적중 시 범위 증폭).</p></div>
           </div></section>
 
+    <!-- Center Stage -->
     <section class="center-stage">
+      <!-- Deploy Mode Compact Picker -->
       <div class="deploy-picker">
         <select id="deploySelP1" class="char-select" aria-label="P1 캐릭터 선택"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select>
         <span style="font-weight:900;color:#facc15;">VS</span>
         <select id="deploySelP2" class="char-select" aria-label="P2 캐릭터 선택"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select>
       </div>
 
+      <!-- HUD -->
       <div class="hud-grid">
         <div class="hud-card p1" id="hudP1">
           <div class="hud-top">
             <span class="hud-name" id="hudName0">🎥 서용욱</span>
-            <span class="hud-hp-num" id="hudHp0">138 / 150</span>
+            <span class="hud-hp-num" id="hudHp0">86 / 150</span>
           </div>
-          <div class="bar-track"><div class="bar-fill hp-fill-p1" id="hudHpBar0" style="width: 92%;"></div></div>
+          <div class="bar-track"><div class="bar-fill hp-fill-p1" id="hudHpBar0" style="width: 57.3333%;"></div></div>
           <div class="sub-bar-wrap" id="hudSub0">
-                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:75.69166666666652%"></div></div></div>
+                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:58.09999999999968%"></div></div></div>
                 
               </div>
-          <div class="chip-row" id="hudChips0"><span class="chip">🎬장비 랜덤 설치</span></div>
+          <div class="chip-row" id="hudChips0"><span class="chip" style="background:rgba(225,29,72,0.28);border-color:#f43f5e;color:#fecdd3;">🩸출혈 1/3 ●○○</span><span class="chip">🎬장비 랜덤 · 7타 1/7</span></div>
         </div>
 
         <div class="hud-card p2" id="hudP2">
           <div class="hud-top">
             <span class="hud-name" id="hudName1">👒 몽키 D 성준</span>
-            <span class="hud-hp-num" id="hudHp1">144 / 150</span>
+            <span class="hud-hp-num" id="hudHp1">87 / 150</span>
           </div>
-          <div class="bar-track"><div class="bar-fill hp-fill-p2" id="hudHpBar1" style="width: 96%;"></div></div>
+          <div class="bar-track"><div class="bar-fill hp-fill-p2" id="hudHpBar1" style="width: 58%;"></div></div>
           <div class="sub-bar-wrap" id="hudSub1">
-                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:56.7687499999999%"></div></div></div>
+                <div class="sub-bar-row"><span>⚡Ki</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:93.9229166666666%"></div></div></div>
                 
               </div>
-          <div class="chip-row" id="hudChips1"><span class="chip">⚙️다음 기어 1</span><span class="chip">🎯포커스 1/3</span></div>
+          <div class="chip-row" id="hudChips1"><span class="chip">⚙️다음 기어 2</span><span class="chip">🎯유도 2.2s</span></div>
         </div>
       </div>
 
+      <!-- Arena Canvas -->
       <div class="arena-wrap">
         <canvas id="arenaCanvas" width="600" height="600"></canvas>
 
@@ -742,12 +776,13 @@ document.addEventListener('click',function(event){
         </div>
 
         <div id="winOverlay" class="overlay">
-          <div id="winTitle" class="win-title">🏆 🎥 서용욱 승리!</div>
-          <div id="winSub" class="win-sub">잔여 체력 34 / 150 · 전투 시간 48.7초</div>
+          <div id="winTitle" class="win-title">🏆 👒 몽키 D 성준 승리!</div>
+          <div id="winSub" class="win-sub">잔여 체력 21 / 150 · 전투 시간 58.6초</div>
           <button id="btnRematch" class="btn btn-primary btn-cta">🔄 다시 싸우기</button>
         </div>
       </div>
 
+      <!-- Controls -->
       <div class="controls-bar">
         <div class="ctrl-group">
           <button id="btnStartPause" class="btn btn-primary">⏸️ 일시정지</button>
@@ -761,21 +796,23 @@ document.addEventListener('click',function(event){
         </div>
       </div>
 
-      <div id="logBox" class="log-box"><div class="log-item">⚔️ 🎥 서용욱 VS 👒 몽키 D 성준 전투 개시!</div><div class="log-item">🏆 🎥 서용욱 승리! (잔여 HP 34/150)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 10, 랜덤 설치)</div><div class="log-item">🎯 서용욱 기본평타 3회 적중! 5초간 카메라·반사판이 몽키 D 성준을(를) 조준합니다!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 무한반사 축구공] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 관통 부메랑!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 10, 랜덤 설치)</div><div class="log-item">🎯 서용욱 기본평타 3회 적중! 5초간 카메라·반사판이 몽키 D 성준을(를) 조준합니다!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 달리기] 발동! 이동속도 대폭 증가!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 관통 부메랑!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 달리기] 발동! 이동속도 대폭 증가!</div><div class="log-item">🎯 서용욱 기본평타 3회 적중! 5초간 카메라·반사판이 몽키 D 성준을(를) 조준합니다!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 관통 부메랑!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (HP 10, 랜덤 설치)</div><div class="log-item">⚔️ 🎥 서용욱 VS 👒 몽키 D 성준 전투 개시!</div>
-        <div class="log-item">⚔️ 전투 준비 완료! 캐릭터를 선택하고 전투 시작을 눌러주세요.</div>
-      </div>
+      <!-- Battle Log -->
+      <div id="logBox" class="log-box"><div class="log-item">🎬 서용욱 [🪞반사판 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 고속 야구공] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🪞반사판 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚔️ 🎥 서용욱 VS 👒 몽키 D 성준 전투 개시!</div><div class="log-item">🏆 👒 몽키 D 성준 승리! (잔여 HP 21/150)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 달리기] 발동! 이동속도 대폭 증가!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 대형 무한 축구공] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 대형 무한 축구공] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎯 서용욱 3회 적중! 5초간 카메라·반사판이 몽키 D 성준 방향으로 유도됩니다!</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 3: 고속 야구공] 투척!</div><div class="log-item">🎬 서용욱 [🎥카메라 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!</div><div class="log-item">🎬 서용욱 [💡조명 설치] (랜덤 설치 · HP 10)</div><div class="log-item">⚔️ 🎥 서용욱 VS 👒 몽키 D 성준 전투 개시!</div>
+        </div>
     </section>
 
+    <!-- Right Panel: P2 -->
     <section id="panelP2" class="side-panel p2"><div class="panel-head">
             <span class="badge badge-p2">PLAYER 2 (RED)</span>
             <span style="font-size:0.75rem;color:#94a3b8;">HP 150 · SPD 220</span>
           </div><select id="selP2" class="char-select"><option value="seo_yongwook">🎥 서용욱</option><option value="choi_jinyoung">🚚 최진영</option><option value="kim_dongwoo">🚬 김동우</option><option value="lee_junmyeong">🤥 이준명</option><option value="im_jaemin">🥋 임재민</option><option value="monkey_sungjun">👒 몽키 D 성준</option><option value="shin_jihwan">🔧 신지환</option></select><div class="slot-list"><div class="slot-item"><div class="slot-thumb">👒</div><div class="slot-meta"><div class="slot-title">기본 사진</div><div class="slot-file">sungjun.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">👒</div><div class="slot-meta"><div class="slot-title">🔪 식칼 공격 사진</div><div class="slot-file">knife.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div><div class="slot-item"><div class="slot-thumb">👒</div><div class="slot-meta"><div class="slot-title">🚽 양변기 사진</div><div class="slot-file">toilet.png (미등록)</div></div><div class="slot-actions"><button class="btn btn-sm">업로드</button></div><input type="file" accept="image/*" style="display: none;"></div></div><div class="skill-box">
             <div class="passive-tag">🔄 기어 순환: Ki 충전마다 광명기어 1 → 2 → 3 순서로 발동</div>
-            <div class="skill-row"><strong>👊 고무고무 난타 &amp; 🔪 식칼 찌르기 (0.95s)</strong><p>고무 주먹 7연타(사거리 90px, 타당 3 피해) 또는 35% 확률로 식칼 찌르기(사거리 118px, 너비 확대, 12 피해 + 강넉백)!</p></div>
-            <div class="skill-row"><strong>⚙️ 광명기어 1 · 2 · 3 (Ki 4.8s)</strong><p>기어1: 양변기(5 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 시 끌어당김) → 기어3: 야구공(7)·무한 축구공(7)·달리기 중 택1!</p></div>
+            <div class="skill-row"><strong>👊 고무고무 난타 &amp; 🔪 식칼 찌르기 (0.95s)</strong><p>고무 주먹 7연타(사거리 90px, 타당 3 피해) 또는 35% 확률로 식칼 찌르기(사거리 118px, 12 피해 + 4초간 최대 3중첩 약한 출혈·이속감소)!</p></div>
+            <div class="skill-row"><strong>⚙️ 광명기어 1 · 2 · 3 (Ki 4.8s)</strong><p>기어1: 양변기(3 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 끌어당김) → 기어3: 야구공(7)·대형 무한 축구공(5 피해 · 오브젝트 즉파)·달리기 중 택1!</p></div>
           </div></section>
   </main>
 
+  <!-- Export Modal -->
   <div id="exportModal" class="modal-backdrop">
     <div class="modal-card">
       <h2>🚀 GitHub Pages 배포용 index.html</h2>
@@ -799,6 +836,9 @@ document.addEventListener('click',function(event){
     (() => {
       'use strict';
 
+      /* =========================================================================
+       * MODULE 1: CONFIG & 7-CHARACTER REGISTRY
+       * ========================================================================= */
       const IS_GITHUB_PAGES = /\.github\.io$/i.test(window.location.hostname);
       const IS_DEPLOY = Boolean(window.__DEPLOY_MODE__ || window.DEPLOY_MODE || IS_GITHUB_PAGES);
 
@@ -806,7 +846,7 @@ document.addEventListener('click',function(event){
         ARENA: 600,
         FLOOR_Y: 572,
         MAX_PHOTO_DIM: 320,
-        CAPS: { particles: 160, popups: 48, projectiles: 120, shockwaves: 24, puddles: 36, logs: 45, trails: 24, beams: 32 },
+        CAPS: { particles: 160, popups: 48, projectiles: 120, shockwaves: 20, puddles: 34, logs: 45, trails: 24, beams: 36 },
         LIE_TEXTS: ['진짜임', 'ㄹㅇ', '팩트', '믿어'],
         CHARS: {
           seo_yongwook: {
@@ -819,11 +859,11 @@ document.addEventListener('click',function(event){
             radius: 34,
             kiCd: 3.6,
             slots: [{ key: 'base', label: '기본 사진', file: 'seo' }],
-            passive: '🎬 장비 연동 & 🎯 포커스: 기본평타 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도',
-            basicTitle: '📸 카메라 촬영 (1.55s)',
-            basicDesc: '짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치된 모든 촬영장비 동시 작동. 3회 적중 시 5초간 카메라·반사판 적 조준.',
+            passive: '🎬 장비 연동 & 🎯 포커스: 기본평타(7타 직선 빔 포함) 3회 적중 시 5초간 설치 카메라·반사판이 적 방향으로 유도',
+            basicTitle: '📸 카메라 촬영 & 7타 직선 빔 (1.55s)',
+            basicDesc: '짧은 부채꼴 빔(사거리 135px, 피해 6) 발사 + 설치장비 동시 작동. 7번째 기본공격마다 긴 직선 빔(피해 5 · 포커스 스택 · 반사판/조명 연동) 발사.',
             specialTitle: '🎥 촬영장비 랜덤 설치 (Ki 3.6s)',
-            specialDesc: '장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(긴 좁은 부채꼴 빔 7) · 대형 반사판(연쇄 반사 직선 빔 10, 포커스 시 적 조준) · 조명(원형 빔 7).'
+            specialDesc: '장비(HP 10, 최대 6개) 랜덤 설치 — 카메라(부채꼴 빔 7) · 대형 반사판(연쇄 반사 직선 빔 10, 포커스 시 적 조준) · 조명(원형 빔 5, 직선 빔 적중 시 범위 증폭).'
           },
           choi_jinyoung: {
             id: 'choi_jinyoung',
@@ -839,11 +879,11 @@ document.addEventListener('click',function(event){
               { key: 'base', label: '기본 사진', file: 'choi' },
               { key: 'truck', label: '🚚 생수 트럭 사진', file: 'choi_truck' }
             ],
-            passive: '💧 대형물통(최대 3개 · 5s 폭발) & 🚚 생수 배달 트럭(피해 50% 감소 · 적 오브젝트만 파괴)',
+            passive: '💧 대형물통(3s 설치 · 5s 자동 폭발 · 최대 3개) & 🚚 트럭(피해 50% 감소 · 오브젝트만 타격)',
             basicTitle: '💧 500ml 생수통 투척 (1.25s)',
-            basicDesc: '무반사 500ml 생수통 투척(속도 430, 피해 6). 벽 충돌 시 물방울 3갈래(각 3 피해) 폭발.',
-            specialTitle: '🫧 대형물통(3.0s) & 🚚 트럭 배달(10.0s)',
-            specialDesc: '3.0초마다 대형물통(HP 10, 최대 3개 유지, 5초 후 자동 폭발 시 물방울 5갈래 각 4 피해) 설치. 10초마다 가장 먼 벽까지 이동하며 대형물통 3개 배달(적 캐릭터 무피해).'
+            basicDesc: '무반사 500ml 생수통 투척(피해 6). 벽 충돌 시 물방울 3갈래(각 3 피해, 사거리 증가) 폭발.',
+            specialTitle: '🫧 대형물통(3.0s) & 🚚 생수 트럭 배달(10.0s)',
+            specialDesc: '3.0초마다 대형물통(HP 10, 5초 후 5갈래 물방울 각 4 피해) 설치. 10초마다 가장 먼 벽까지 빠르게 이동하며 대형물통 3개 배달(캐릭터 무피해 · 적 오브젝트 15 피해).'
           },
           kim_dongwoo: {
             id: 'kim_dongwoo',
@@ -854,13 +894,13 @@ document.addEventListener('click',function(event){
             speed: 170,
             radius: 34,
             kiCd: 5.5,
-            chainCd: 9.0,
+            juldamCd: 9.0,
             slots: [{ key: 'base', label: '기본 사진', file: 'kim' }],
-            passive: '🚬 흡연 자해: 기본 투척 시 -4 HP / 줄담 발동 시 -15 HP (최소 1 HP 유지)',
+            passive: '🚬 흡연 자해: 기본 투척 -4 HP / 줄담 -10 HP (최소 1 HP 유지)',
             basicTitle: '🚬 담배꽁초 투척 (1.9s)',
-            basicDesc: '단발 가드(≥0.28s) 담배꽁초(속도 470, 직접 7 피해) + 비중첩 3.0초 화상(0.75초마다 2 피해).',
-            specialTitle: '💨 간접흡연(5.5s) & 🚬 줄담(9.0s)',
-            specialDesc: '5.5초마다 3.5초간 반경 130px 연기 오라(0.25s마다 1 틱뎀) + 꽁초 1발. 9.0초마다 [줄담] 발동(HP 15 소비) 후 고속 담배 5발 연사!'
+            basicDesc: '단발 가드 담배꽁초(직접 7 피해, 1회 반사) + 비중첩 3.0초 화상(0.75초마다 2 피해).',
+            specialTitle: '💨 간접흡연 오라(5.5s) & 🔥 줄담(9.0s)',
+            specialDesc: '5.5초마다 3.5초 이동형 연기 오라(0.25s마다 1 피해) + 꽁초 1발. 9초마다 줄담 발동(HP -10 소모 후 고속 담배 3발 연사).'
           },
           lee_junmyeong: {
             id: 'lee_junmyeong',
@@ -875,7 +915,7 @@ document.addEventListener('click',function(event){
               { key: 'base', label: '기본 사진', file: 'lee' },
               { key: 'alt', label: '😈 조롱/변신 사진', file: 'lee_taunt' }
             ],
-            passive: '💥 잣지 9스택(10 피해) & 😈 1회 부활(HP 20 · 일시 무적 & 고속 이동 "빨았어 ㅋㅋ")',
+            passive: '💥 잣지 9스택(9 피해) & 😈 1회 부활(HP 20 · 일시 무적 & 고속 이동 "빨았어 ㅋㅋ")',
             basicTitle: '💬 거짓말 탄환 3발 (1.35s)',
             basicDesc: '꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 5 피해 + 가짜 2발 0 피해 "뻥!").',
             specialTitle: '👥 완전 위장 분신술 (Ki 3.2s)',
@@ -897,10 +937,10 @@ document.addEventListener('click',function(event){
               { key: 'awakenKick', label: '⚡ 각성 날라차기 사진', file: 'lim_awake_kick' }
             ],
             passive: '🦶 3대 피격 날라차기: 피격 3회마다 날라차기(16 / 각성 20 피해)',
-            basicTitle: '👊 기본 근접 공격 (0.95s)',
-            basicDesc: '근거리의 적 캐릭터와 오브젝트(촬영장비·물통 등)에게 4 피해를 입힙니다.',
+            basicTitle: '👊 기본 근접공격 (0.9s)',
+            basicDesc: '근거리의 적 캐릭터 및 모든 오브젝트(물통·촬영장비·분신)에 4 피해를 입힙니다.',
             specialTitle: '🛡️ 단기 막기(1.5s) & 🔥 각성(HP≤30%)',
-            specialDesc: '비각성 시 4.0초마다 1.5초간 1회성 막기(피해 30% 경감). HP 30% 이하 영구 각성 시 도트 포함 모든 피해 50% 감소(0.5→0) + 날라차기(20 피해) 강화.'
+            specialDesc: '비각성 시 4.0초마다 1.5초간 1회성 막기(30% 경감). HP 30% 이하 영구 각성 시 도트 포함 모든 피해 50% 반내림(0.5→0) + 날라차기(20 피해) 강화.'
           },
           monkey_sungjun: {
             id: 'monkey_sungjun',
@@ -918,9 +958,9 @@ document.addEventListener('click',function(event){
             ],
             passive: '🔄 기어 순환: Ki 충전마다 광명기어 1 → 2 → 3 순서로 발동',
             basicTitle: '👊 고무고무 난타 & 🔪 식칼 찌르기 (0.95s)',
-            basicDesc: '고무 주먹 7연타(사거리 90px, 타당 3 피해) 또는 35% 확률로 식칼 찌르기(사거리 118px, 너비 확대, 12 피해 + 강넉백)!',
+            basicDesc: '고무 주먹 7연타(사거리 90px, 타당 3 피해) 또는 35% 확률로 식칼 찌르기(사거리 118px, 12 피해 + 4초간 최대 3중첩 약한 출혈·이속감소)!',
             specialTitle: '⚙️ 광명기어 1 · 2 · 3 (Ki 4.8s)',
-            specialDesc: '기어1: 양변기(5 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 시 끌어당김) → 기어3: 야구공(7)·무한 축구공(7)·달리기 중 택1!'
+            specialDesc: '기어1: 양변기(3 피해, 적 감속 / 성준 가속) → 기어2: 카드 3장 부채꼴 부메랑(관통 1 피해 · 복귀 끌어당김) → 기어3: 야구공(7)·대형 무한 축구공(5 피해 · 오브젝트 즉파)·달리기 중 택1!'
           },
           shin_jihwan: {
             id: 'shin_jihwan',
@@ -933,22 +973,21 @@ document.addEventListener('click',function(event){
             kiCd: 8.0,
             truckDelay: 2.8,
             slots: [{ key: 'base', label: '기본 사진', file: 'shin' }],
-            passive: '🚚 대형 트럭 2대 직선 돌진(각 8 피해 · 경로 오브젝트 관통 · 최진영 트럭 면역) & ⚠️ 고장 위험구역(1 피해)',
+            passive: '🚚 화물 트럭 2대 직선 돌진(8 피해 · 경로 오브젝트 관통 · 최진영 트럭 면역) & ⚠️ 고장 위험구역(1 틱뎀)',
             basicTitle: '🔧 공구 투척 (3.5s)',
-            basicDesc: '가장 근접한 트럭(고장 우선) 또는 적 방향으로 대형 공구(3 피해) 투척 — 고장 트럭에 닿으면 수리.',
+            basicDesc: '가장 근접한 트럭(고장 우선) 방향으로 대형 공구(3 피해 · 고장 트럭 수리) 투척. 3번째 평타마다 각 트럭을 향해 2개 동시 투척.',
             specialTitle: '⚡ 출동 (Ki 8.0s)',
-            specialDesc: '8초마다 가장 멀리 있는 트럭으로 이동(출동)하여 수리하거나 궤도를 재조정합니다.'
+            specialDesc: '8초마다 가장 멀리 있는 트럭 위치로 출동! 주행 중 신지환 접촉 시 적 방향으로 궤도 변경, 고장 시 즉시 수리.'
           }
         }
       };
 
       const CHAR_LIST = Object.values(CONFIG.CHARS);
+      const SETTINGS = { flipKick: false, flipTruck: false };
 
-      const SETTINGS = {
-        flipKick: false,
-        flipTruck: false
-      };
-
+      /* =========================================================================
+       * MODULE 2: AUDIO SYSTEM (WEB AUDIO SYNTH)
+       * ========================================================================= */
       const AudioSystem = (() => {
         let enabled = true;
         let ctx = null;
@@ -992,6 +1031,9 @@ document.addEventListener('click',function(event){
         };
       })();
 
+      /* =========================================================================
+       * MODULE 3: PHOTO MANAGER (GITHUB REPO AUTO-LOAD + INDEXEDDB + 1:1 TRIM)
+       * ========================================================================= */
       const PhotoManager = (() => {
         const DB_NAME = 'WeaponBallBattlePhotosV3';
         const STORE = 'photos';
@@ -1189,6 +1231,9 @@ document.addEventListener('click',function(event){
         return { init, uploadFile, removePhoto, get };
       })();
 
+      /* =========================================================================
+       * MODULE 4: COMBAT ENGINE (STRAIGHT-BOUNCE AI + 7-CHARACTER SKILLS)
+       * ========================================================================= */
       const CombatEngine = (() => {
         let state = 'READY';
         let speedMult = 1.0;
@@ -1196,7 +1241,7 @@ document.addEventListener('click',function(event){
         let hitStop = 0;
         let shake = 0;
         let p1Id = 'seo_yongwook';
-        let p2Id = 'im_jaemin';
+        let p2Id = 'shin_jihwan';
 
         let fighters = [];
         let clones = [];
@@ -1244,9 +1289,9 @@ document.addEventListener('click',function(event){
           }
         }
 
-        function addPopup(x, y, text, color = '#ffffff', size = 14, dur = 0.85) {
+        function addPopup(x, y, text, color = '#ffffff', size = 14, duration = 0.85) {
           if (!text) return;
-          capPush(popups, { x, y, text, color, size, vy: -46, life: dur, maxLife: dur }, CONFIG.CAPS.popups);
+          capPush(popups, { x, y, text, color, size, vy: -46, life: duration, maxLife: duration }, CONFIG.CAPS.popups);
         }
 
         function addShockwave(x, y, color, maxR = 90, dur = 0.28) {
@@ -1256,8 +1301,9 @@ document.addEventListener('click',function(event){
         function makeFighter(charId, side) {
           const spec = CONFIG.CHARS[charId];
           const x = side === 0 ? 150 : CONFIG.ARENA - 150;
-          const y = CONFIG.ARENA * 0.5 + (Math.random() - 0.5) * 80;
-          const ang = side === 0 ? (Math.random() - 0.5) * 1.1 : Math.PI + (Math.random() - 0.5) * 1.1;
+          const y = CONFIG.ARENA * 0.5 + (Math.random() - 0.5) * 90;
+          // 무작위 직선 출발 각도
+          const ang = Math.random() * Math.PI * 2;
           return {
             side,
             charId,
@@ -1278,17 +1324,16 @@ document.addEventListener('click',function(event){
             burnTimer: 0,
             burnTick: 0,
             burnSource: null,
+            bleeds: [],
             slowTimer: 0,
             hasteTimer: 0,
             invulnTimer: 0,
-            // Kim Dongwoo
             smokeTimer: 0,
             smokeTick: 0,
             cigGuard: 0,
-            chainTimer: 0,
-            chainLeft: 0,
-            chainTick: 0,
-            // Lee Junmyeong
+            juldamTimer: 0,
+            juldamBurstLeft: 0,
+            juldamBurstTick: 0,
             lieStacks: 0,
             transformTimer: 0,
             revived: false,
@@ -1307,19 +1352,19 @@ document.addEventListener('click',function(event){
             // Choi Jinyoung
             jugCdTimer: 1.5,
             truckCdTimer: 0,
-            truckActive: 0,
-            truckTargetX: 0,
-            truckTargetY: 0,
-            truckStartX: 0,
-            truckStartY: 0,
-            truckTotalDist: 1,
-            truckJugsDropped: 0,
+            truckActive: false,
+            truckDirX: 0,
+            truckDirY: 0,
+            truckDropsLeft: 0,
+            truckDropTick: 0,
             // Seo Yongwook
+            seoBasicCount: 0,
             seoFocusStacks: 0,
             seoFocusTimer: 0,
             // Shin Jihwan
             shinTruckTimer: spec.truckDelay || 2.8,
-            shinTruckSpawned: false
+            shinTruckSpawned: false,
+            shinBasicCount: 0
           };
         }
 
@@ -1368,6 +1413,30 @@ document.addEventListener('click',function(event){
           speedMult = mult;
         }
 
+        function spawnCloneDeathShots(clone) {
+          if (!clone || !clone.owner) return;
+          for (let i = 0; i < 6; i++) {
+            const a = (Math.PI * 2 * i) / 6;
+            capPush(projectiles, {
+              kind: 'lie',
+              owner: clone.owner,
+              isReal: false,
+              word: '뻥!',
+              x: clone.x + Math.cos(a) * 14,
+              y: clone.y + Math.sin(a) * 14,
+              vx: Math.cos(a) * 320,
+              vy: Math.sin(a) * 320,
+              rot: 0,
+              rotSpd: 0,
+              radius: 13,
+              bounces: 0,
+              dmg: 0,
+              kb: 0,
+              life: 2.0
+            }, CONFIG.CAPS.projectiles);
+          }
+        }
+
         function triggerLeeTransform(leeFighter) {
           if (!leeFighter || leeFighter.charId !== 'lee_junmyeong') return;
           leeFighter.transformTimer = 1.8;
@@ -1382,28 +1451,25 @@ document.addEventListener('click',function(event){
             target.lieStacks = 0;
             addShockwave(target.x, target.y, '#c084fc', 110);
             addSparks(target.x, target.y, '#e879f9', 18, 220);
-            applyDamage(leeFighter, target, 10, target.x, target.y, 175, {
+            applyDamage(leeFighter, target, 9, target.x, target.y, 175, {
               heavy: true,
-              label: '💥잣지 폭발 -10!',
+              label: '💥잣지 폭발 -9!',
               color: '#e879f9',
               spark: '#c084fc'
             });
             triggerLeeTransform(leeFighter);
-            callbacks.onLog(`💥 이준명 [잣지 9스택 폭발]! ${target.spec.name}에게 10 피해!`);
+            callbacks.onLog(`💥 이준명 [잣지 9스택 폭발]! ${target.spec.name}에게 9 피해!`);
           }
         }
 
         function applyDamage(attacker, target, amount, hx, hy, kb = 0, opts = {}) {
           if (!target || !target.alive || state !== 'RUNNING') return;
 
-          // 일시 무적 상태 체크 (이준명 부활 무적 등)
           if (!target.isClone && target.invulnTimer > 0) {
-            addPopup(target.x, target.y - target.radius - 14, '🛡️무적!', '#fde047', 12, 0.55);
-            addSparks(hx, hy, '#fde047', 5, 110);
+            addPopup(target.x, target.y - target.radius - 14, '🛡️무적!', '#facc15', 13, 0.55);
             return;
           }
 
-          // 신지환은 최진영의 트럭 공격에 면역
           if (opts.isChoiTruck && target.charId === 'shin_jihwan' && !target.isClone) {
             addPopup(target.x, target.y - target.radius - 16, '🛡️트럭 면역!', '#60a5fa', 13);
             addSparks(hx, hy, '#60a5fa', 8, 120);
@@ -1414,29 +1480,8 @@ document.addEventListener('click',function(event){
             target.alive = false;
             addSparks(target.x, target.y, '#c084fc', 12, 160);
             addPopup(target.x, target.y - 16, '💨분신 소멸', '#c084fc', 12);
+            spawnCloneDeathShots(target);
             AudioSystem.pop();
-            if (target.owner) {
-              for (let i = 0; i < 6; i++) {
-                const a = (Math.PI * 2 * i) / 6;
-                capPush(projectiles, {
-                  kind: 'lie',
-                  owner: target.owner,
-                  isReal: false,
-                  word: '뻥!',
-                  x: target.x + Math.cos(a) * 14,
-                  y: target.y + Math.sin(a) * 14,
-                  vx: Math.cos(a) * 320,
-                  vy: Math.sin(a) * 320,
-                  rot: 0,
-                  rotSpd: 0,
-                  radius: 13,
-                  bounces: 0,
-                  dmg: 0,
-                  kb: 0,
-                  life: 2.0
-                }, CONFIG.CAPS.projectiles);
-              }
-            }
             return;
           }
 
@@ -1451,7 +1496,7 @@ document.addEventListener('click',function(event){
               target.guardTimer = 0;
               addSparks(target.x, target.y, '#38bdf8', 10, 160);
             }
-          } else if (target.charId === 'choi_jinyoung' && target.truckActive > 0) {
+          } else if (target.charId === 'choi_jinyoung' && target.truckActive) {
             dmg = Math.floor(dmg * 0.5);
           }
 
@@ -1486,6 +1531,29 @@ document.addEventListener('click',function(event){
             AudioSystem.hit();
           }
 
+          // 이준명 1회 부활 (HP 20 + 일시 무적 1.8s + 고속 이동 2.4s + 대형 이펙트)
+          if (target.charId === 'lee_junmyeong' && target.hp <= 0 && !target.revived) {
+            target.revived = true;
+            target.hp = 20;
+            target.invulnTimer = 1.8;
+            target.hasteTimer = 2.4;
+            target.transformTimer = 2.2;
+            target.burnTimer = 0;
+            target.bleeds = [];
+            shake = 14;
+            hitStop = 0.06;
+            addShockwave(target.x, target.y, '#e879f9', 180, 0.5);
+            addShockwave(target.x, target.y, '#facc15', 135, 0.42);
+            addShockwave(target.x, target.y, '#ffffff', 95, 0.34);
+            addSparks(target.x, target.y, '#e879f9', 36, 300);
+            addSparks(target.x, target.y, '#facc15', 24, 240);
+            addPopup(target.x, target.y - target.radius - 26, '빨았어 ㅋㅋ', '#facc15', 34, 1.45);
+            callbacks.onLog(`😈 이준명 부활! "빨았어 ㅋㅋ" (HP 20 · 일시 무적 & 고속 이동)`);
+            AudioSystem.heavy();
+            return;
+          }
+
+          // 임재민 각성 (HP <= 30%)
           if (target.charId === 'im_jaemin' && !target.awakened && target.hp > 0 && target.hp <= target.maxHp * 0.30) {
             target.awakened = true;
             target.guardActive = false;
@@ -1497,6 +1565,7 @@ document.addEventListener('click',function(event){
             AudioSystem.heavy();
           }
 
+          // 임재민 3대 피격 날라차기
           if (target.charId === 'im_jaemin' && !opts.isDot && target.hp > 0) {
             target.hitCount++;
             if (target.hitCount >= 3 && target.kickTimer <= 0) {
@@ -1515,27 +1584,6 @@ document.addEventListener('click',function(event){
             }
           }
 
-          // 이준명 1회 부활 (HP 20 + 일시 무적 1.8s + 빠른 이동속도 2.4s + 대형 "빨았어 ㅋㅋ" 이펙트)
-          if (target.hp <= 0 && target.charId === 'lee_junmyeong' && !target.revived) {
-            target.revived = true;
-            target.hp = 20;
-            target.flash = 0.35;
-            target.transformTimer = 2.4;
-            target.invulnTimer = 1.8;
-            target.hasteTimer = Math.max(target.hasteTimer, 2.4);
-            hitStop = 0.09;
-            shake = 14;
-            addShockwave(target.x, target.y, '#e879f9', 165, 0.55);
-            addShockwave(target.x, target.y, '#facc15', 120, 0.42);
-            addShockwave(target.x, target.y, '#ffffff', 80, 0.30);
-            addSparks(target.x, target.y, '#e879f9', 32, 290);
-            addSparks(target.x, target.y, '#fde047', 22, 240);
-            addPopup(target.x, target.y - target.radius - 26, '빨았어 ㅋㅋ', '#fde047', 34, 1.45);
-            callbacks.onLog(`😈 이준명 부활! HP 20 + 일시 무적(1.8s) & 고속 이동! "빨았어 ㅋㅋ"`);
-            AudioSystem.heavy();
-            return;
-          }
-
           if (target.hp <= 0) {
             target.alive = false;
             state = 'ENDED';
@@ -1550,14 +1598,12 @@ document.addEventListener('click',function(event){
           }
         }
 
-        function shootCigarette(owner, angle, selfHarm, isChain = false) {
-          if (!isChain) owner.cigGuard = 0.28;
-          if (selfHarm && owner.hp > 1) {
-            owner.hp = Math.max(1, owner.hp - 4);
-            addPopup(owner.x, owner.y - owner.radius - 10, '🚬-4', '#fb923c', 12);
+        function shootCigarette(owner, angle, selfHarmAmount, spd = 470) {
+          owner.cigGuard = 0.28;
+          if (selfHarmAmount > 0 && owner.hp > 1) {
+            owner.hp = Math.max(1, owner.hp - selfHarmAmount);
+            addPopup(owner.x, owner.y - owner.radius - 10, `🚬-${selfHarmAmount}`, '#fb923c', 12);
           }
-          // 줄담 투사체 속도 약간 증가 (540 -> 610)
-          const spd = isChain ? 610 : 470;
           capPush(projectiles, {
             kind: 'cigarette',
             owner,
@@ -1566,19 +1612,19 @@ document.addEventListener('click',function(event){
             vx: Math.cos(angle) * spd,
             vy: Math.sin(angle) * spd,
             rot: angle,
-            rotSpd: 14,
+            rotSpd: 12,
             radius: 11,
-            bounces: isChain ? 0 : 1,
-            dmg: isChain ? 6 : 7,
-            kb: 120,
-            life: 3.2
+            bounces: 1,
+            dmg: 7,
+            kb: 135,
+            life: 3.5
           }, CONFIG.CAPS.projectiles);
         }
 
         function shootLieSpread(realOwner, source, angle, allFake) {
-          const realIndex = allFake ? -1 : Math.floor(Math.random() * 3);
-          const offsets = [-0.30, 0, 0.30];
-          for (let i = 0; i < 3; i++) {
+          const offsets = [-0.28, 0, 0.28];
+          const realIndex = allFake ? -1 : Math.floor(Math.random() * offsets.length);
+          for (let i = 0; i < offsets.length; i++) {
             const a = angle + offsets[i];
             const isReal = i === realIndex;
             capPush(projectiles, {
@@ -1601,14 +1647,15 @@ document.addEventListener('click',function(event){
           }
         }
 
-        function spawnWaterJug(owner, x, y) {
-          // 대형물통 최대 3개 유지
+        function spawnChoiJug(owner, x, y) {
           const mine = jugs.filter((j) => j.alive && j.owner === owner);
           if (mine.length >= 3) mine[0].alive = false;
+          const jx = Math.max(40, Math.min(CONFIG.ARENA - 40, x));
+          const jy = Math.max(40, Math.min(CONFIG.FLOOR_Y - 36, y));
           jugs.push({
             owner,
-            x: Math.max(40, Math.min(CONFIG.ARENA - 40, x)),
-            y: Math.max(40, Math.min(CONFIG.FLOOR_Y - 36, y)),
+            x: jx,
+            y: jy,
             radius: 23,
             hp: 10,
             maxHp: 10,
@@ -1616,7 +1663,7 @@ document.addEventListener('click',function(event){
             flash: 0,
             alive: true
           });
-          addSparks(x, y, '#67e8f9', 8, 120);
+          addSparks(jx, jy, '#67e8f9', 8, 120);
           AudioSystem.pop();
         }
 
@@ -1628,7 +1675,6 @@ document.addEventListener('click',function(event){
           if (label) addPopup(jug.x, jug.y - 24, label, '#67e8f9', 14);
           AudioSystem.heavy();
 
-          // 폭발 시 나오는 물방울 개수 5개로 감소
           const baseAngle = Math.random() * Math.PI * 2;
           for (let i = 0; i < 5; i++) {
             const a = baseAngle + (Math.PI * 2 * i) / 5;
@@ -1677,7 +1723,7 @@ document.addEventListener('click',function(event){
           const names = { camera: '🎥카메라 설치!', reflector: '🪞반사판 설치!', light: '💡조명 설치!' };
           addSparks(ex, ey, '#facc15', 10, 140);
           addPopup(ex, ey - 26, names[type], '#fde047', 13);
-          callbacks.onLog(`🎬 서용욱 [${names[type].replace('!', '')}] (HP 10, 랜덤 설치)`);
+          callbacks.onLog(`🎬 서용욱 [${names[type].replace('!', '')}] (랜덤 설치 · HP 10)`);
           AudioSystem.pop();
         }
 
@@ -1716,21 +1762,43 @@ document.addEventListener('click',function(event){
           const toEnemy = Math.atan2(enemy.y - owner.y, enemy.x - owner.x);
           const emittedBeams = [];
           const triggeredReflectors = new Set();
+          const boostedLights = new Set();
 
-          emittedBeams.push({
-            kind: 'cone',
-            isBasic: true,
-            x: owner.x,
-            y: owner.y,
-            angle: toEnemy,
-            halfArc: 0.56,
-            range: 135,
-            dmg: 6,
-            kb: 110,
-            color: '#fef08a',
-            life: 0.24,
-            maxLife: 0.24
-          });
+          // 7번째 기본공격마다 긴 직선 빔(피해 5, 포커스 스택, 반사판/조명 연동)
+          owner.seoBasicCount = (owner.seoBasicCount || 0) + 1;
+          if (owner.seoBasicCount % 7 === 0) {
+            const bLen = 460;
+            emittedBeams.push({
+              kind: 'line',
+              isBasic: true,
+              x1: owner.x,
+              y1: owner.y,
+              x2: owner.x + Math.cos(toEnemy) * bLen,
+              y2: owner.y + Math.sin(toEnemy) * bLen,
+              width: 14,
+              dmg: 5,
+              kb: 110,
+              color: '#38bdf8',
+              life: 0.28,
+              maxLife: 0.28
+            });
+            addPopup(owner.x, owner.y - owner.radius - 14, '⚡7타 직선 빔!', '#38bdf8', 13);
+          } else {
+            emittedBeams.push({
+              kind: 'cone',
+              isBasic: true,
+              x: owner.x,
+              y: owner.y,
+              angle: toEnemy,
+              halfArc: 0.56,
+              range: 135,
+              dmg: 6,
+              kb: 110,
+              color: '#fef08a',
+              life: 0.24,
+              maxLife: 0.24
+            });
+          }
 
           const myEquips = equipment.filter((e) => e.owner === owner && e.alive);
           const focusActive = enemy.seoFocusTimer > 0;
@@ -1753,10 +1821,11 @@ document.addEventListener('click',function(event){
             } else if (eq.type === 'light') {
               emittedBeams.push({
                 kind: 'circle',
+                sourceLight: eq,
                 x: eq.x,
                 y: eq.y,
                 radius: 72,
-                dmg: 7,
+                dmg: 5,
                 kb: 95,
                 color: '#fde047',
                 life: 0.28,
@@ -1766,8 +1835,8 @@ document.addEventListener('click',function(event){
           });
 
           const reflectors = myEquips.filter((e) => e.type === 'reflector');
-          for (let i = 0; i < emittedBeams.length; i++) {
-            const b = emittedBeams[i];
+          const lights = myEquips.filter((e) => e.type === 'light');
+          const tryTriggerReflectors = (b) => {
             reflectors.forEach((ref) => {
               if (triggeredReflectors.has(ref) || b.sourceRef === ref) return;
               let touched = false;
@@ -1800,6 +1869,27 @@ document.addEventListener('click',function(event){
                 addPopup(ref.x, ref.y - 24, '✨반사 빔!', '#fde047', 13);
               }
             });
+          };
+
+          for (let i = 0; i < emittedBeams.length; i++) {
+            const b = emittedBeams[i];
+            tryTriggerReflectors(b);
+            if (b.kind === 'line') {
+              lights.forEach((lt) => {
+                if (boostedLights.has(lt)) return;
+                if (hitSegment(b.x1, b.y1, b.x2, b.y2, (b.width || 14) * 0.5, lt.x, lt.y, lt.radius + 6)) {
+                  boostedLights.add(lt);
+                  const ltBeam = emittedBeams.find((eb) => eb.sourceLight === lt);
+                  if (ltBeam) {
+                    ltBeam.radius = 96;
+                    ltBeam.color = '#fef08a';
+                    addSparks(lt.x, lt.y, '#fef08a', 10, 150);
+                    addPopup(lt.x, lt.y - 24, '💡범위 증폭!', '#fef08a', 12);
+                    tryTriggerReflectors(ltBeam);
+                  }
+                }
+              });
+            }
           }
 
           const targets = [enemy, ...clones.filter((c) => c.alive && c.side !== owner.side)];
@@ -1829,8 +1919,8 @@ document.addEventListener('click',function(event){
                       t.seoFocusStacks = 0;
                       t.seoFocusTimer = 5.0;
                       addShockwave(t.x, t.y, '#38bdf8', 95);
-                      addPopup(t.x, t.y - t.radius - 22, '🎯장비 유도 5s!', '#38bdf8', 14);
-                      callbacks.onLog(`🎯 서용욱 기본평타 3회 적중! 5초간 카메라·반사판이 ${t.spec.name}을(를) 조준합니다!`);
+                      addPopup(t.x, t.y - t.radius - 22, '🎯카메라·반사판 유도 5s!', '#38bdf8', 14);
+                      callbacks.onLog(`🎯 서용욱 3회 적중! 5초간 카메라·반사판이 ${t.spec.name} 방향으로 유도됩니다!`);
                     }
                   }
                 }
@@ -1854,16 +1944,11 @@ document.addEventListener('click',function(event){
 
         function spawnShinTrucks(owner, enemy) {
           const baseAng = enemy ? Math.atan2(enemy.y - owner.y, enemy.x - owner.x) : (owner.side === 0 ? 0 : Math.PI);
-          const offsets = [-0.26, 0.26];
-          const spd = 440;
-
-          offsets.forEach((off, idx) => {
-            const perp = baseAng + Math.PI * 0.5;
-            const shift = idx === 0 ? -24 : 24;
-            const sx = Math.max(46, Math.min(CONFIG.ARENA - 46, owner.x + Math.cos(perp) * shift));
-            const sy = Math.max(46, Math.min(CONFIG.FLOOR_Y - 40, owner.y + Math.sin(perp) * shift));
+          [-0.36, 0.36].forEach((off) => {
             const ang = baseAng + off;
-
+            const sx = Math.max(46, Math.min(CONFIG.ARENA - 46, owner.x + Math.cos(ang) * 32));
+            const sy = Math.max(46, Math.min(CONFIG.FLOOR_Y - 40, owner.y + Math.sin(ang) * 32));
+            const spd = 440;
             shinTrucks.push({
               owner,
               side: owner.side,
@@ -1877,15 +1962,14 @@ document.addEventListener('click',function(event){
               dmg: 8,
               broken: false,
               alive: true,
-              redirectCd: 0.8,
+              redirectCd: 0.75,
               hitCooldowns: new Map()
             });
           });
-
           owner.shinTruckSpawned = true;
           addShockwave(owner.x, owner.y, '#60a5fa', 105);
           addPopup(owner.x, owner.y - 38, '🚚트럭 2대 출격!', '#60a5fa', 15);
-          callbacks.onLog(`🚚 신지환 대형 트럭 2대 직선 돌진 시작! (각 피해 8)`);
+          callbacks.onLog(`🚚 신지환 화물 트럭 2대 직선 돌진 시작! (충돌 피해 8)`);
           AudioSystem.heavy();
         }
 
@@ -1902,23 +1986,10 @@ document.addEventListener('click',function(event){
           truck.vy = Math.sin(ang) * truck.speed;
           truck.redirectCd = 0.65;
           truck.hitCooldowns.clear();
-          addShockwave(truck.x, truck.y, '#4ade80', 85);
-          addPopup(truck.x, truck.y - 34, reasonText || '🔧트럭 수리!', '#4ade80', 14);
+          addShockwave(truck.x, truck.y, '#4ade80', 80);
+          addPopup(truck.x, truck.y - 32, reasonText || '🔧트럭 수리!', '#4ade80', 14);
           callbacks.onLog(`🔧 신지환 트럭 수리 완료! 다시 직선 돌진합니다.`);
           AudioSystem.pop();
-        }
-
-        function redirectShinTruck(truck, label) {
-          if (!truck || !truck.alive || truck.broken) return;
-          const enemy = fighters[1 - truck.side];
-          const ang = enemy && enemy.alive ? Math.atan2(enemy.y - truck.y, enemy.x - truck.x) : truck.angle;
-          truck.angle = ang;
-          truck.vx = Math.cos(ang) * truck.speed;
-          truck.vy = Math.sin(ang) * truck.speed;
-          truck.redirectCd = 0.65;
-          truck.hitCooldowns.clear();
-          addShockwave(truck.x, truck.y, '#60a5fa', 70);
-          if (label) addPopup(truck.x, truck.y - 32, label, '#60a5fa', 13);
         }
 
         function damageAlongShinTruckPath(truck, dt) {
@@ -1935,7 +2006,7 @@ document.addEventListener('click',function(event){
             if (truck.hitCooldowns.has(key)) return;
             if (Math.hypot(t.x - truck.x, t.y - truck.y) < truck.radius + t.radius) {
               truck.hitCooldowns.set(key, 0.45);
-              applyDamage(truck.owner, t, truck.dmg, t.x, t.y, 220, {
+              applyDamage(truck.owner, t, truck.dmg, t.x, t.y, 230, {
                 heavy: true,
                 label: `🚚-${truck.dmg}!`,
                 color: '#60a5fa',
@@ -1967,45 +2038,6 @@ document.addEventListener('click',function(event){
           });
         }
 
-        function startChoiTruckDelivery(f) {
-          const pad = f.radius + 6;
-          const candidates = [
-            { x: pad, y: f.y },
-            { x: CONFIG.ARENA - pad, y: f.y },
-            { x: f.x, y: pad },
-            { x: f.x, y: CONFIG.FLOOR_Y - pad }
-          ];
-          let best = candidates[0];
-          let bestDist = -1;
-          candidates.forEach((pt) => {
-            const d = Math.hypot(pt.x - f.x, pt.y - f.y);
-            if (d > bestDist) {
-              bestDist = d;
-              best = pt;
-            }
-          });
-          const tx = best.x === f.x ? Math.max(pad, Math.min(CONFIG.ARENA - pad, f.x + (Math.random() - 0.5) * 140)) : best.x;
-          const ty = best.y === f.y ? Math.max(pad, Math.min(CONFIG.FLOOR_Y - pad, f.y + (Math.random() - 0.5) * 140)) : best.y;
-
-          f.truckActive = 2.6;
-          f.truckStartX = f.x;
-          f.truckStartY = f.y;
-          f.truckTargetX = tx;
-          f.truckTargetY = ty;
-          f.truckTotalDist = Math.max(1, Math.hypot(tx - f.x, ty - f.y));
-          f.truckJugsDropped = 0;
-
-          const ang = Math.atan2(ty - f.y, tx - f.x);
-          const spd = f.spec.speed * 2.5;
-          f.vx = Math.cos(ang) * spd;
-          f.vy = Math.sin(ang) * spd;
-
-          addShockwave(f.x, f.y, '#38bdf8', 100);
-          addPopup(f.x, f.y - 36, '🚚생수 배달 출격!', '#38bdf8', 15);
-          callbacks.onLog(`🚚 최진영 [생수 배달 트럭] 가장 먼 벽까지 이동하며 대형물통 3개 설치! (최대 3개 유지)`);
-          AudioSystem.heavy();
-        }
-
         function fireSpecial(f, enemy) {
           const toEnemy = Math.atan2(enemy.y - f.y, enemy.x - f.x);
 
@@ -2015,12 +2047,12 @@ document.addEventListener('click',function(event){
             addShockwave(f.x, f.y, '#94a3b8', 130);
             addPopup(f.x, f.y - 34, '💨간접흡연 오라!', '#cbd5e1', 14);
             callbacks.onLog(`💨 김동우 [이동형 간접흡연 오라] + 담배꽁초 발사!`);
-            if (f.cigGuard <= 0) shootCigarette(f, toEnemy, false, false);
+            if (f.cigGuard <= 0) shootCigarette(f, toEnemy, 0);
           } else if (f.charId === 'lee_junmyeong') {
             const mine = clones.filter((c) => c.alive && c.owner === f);
             const canSpawn = Math.max(0, Math.min(2, 5 - mine.length));
             for (let k = 0; k < canSpawn; k++) {
-              const ang = toEnemy + (k === 0 ? -0.55 : 0.55);
+              const ang = Math.random() * Math.PI * 2;
               clones.push({
                 owner: f,
                 side: f.side,
@@ -2054,25 +2086,30 @@ document.addEventListener('click',function(event){
             spawnSeoEquipment(f, enemy);
           } else if (f.charId === 'shin_jihwan') {
             const myTrucks = shinTrucks.filter((t) => t.alive && t.owner === f);
-            if (!myTrucks.length) {
+            if (myTrucks.length === 0) {
               spawnShinTrucks(f, enemy);
             } else {
+              // 가장 멀리 있는 트럭으로 출동
               let farthest = myTrucks[0];
-              let maxDist = -1;
+              let maxD = -1;
               myTrucks.forEach((t) => {
                 const d = Math.hypot(t.x - f.x, t.y - f.y);
-                if (d > maxDist) {
-                  maxDist = d;
-                  farthest = t;
-                }
+                if (d > maxD) { maxD = d; farthest = t; }
               });
               f.x = farthest.x;
               f.y = farthest.y;
               if (farthest.broken) {
                 repairShinTruck(farthest, '⚡출동 · 수리!');
               } else {
-                redirectShinTruck(farthest, '⚡출동!');
-                callbacks.onLog(`⚡ 신지환 [출동]! 가장 멀리 있는 트럭으로 이동했습니다.`);
+                const ang = Math.atan2(enemy.y - farthest.y, enemy.x - farthest.x);
+                farthest.angle = ang;
+                farthest.vx = Math.cos(ang) * farthest.speed;
+                farthest.vy = Math.sin(ang) * farthest.speed;
+                farthest.redirectCd = 0.65;
+                farthest.hitCooldowns.clear();
+                addShockwave(f.x, f.y, '#60a5fa', 90);
+                addPopup(f.x, f.y - 34, '⚡출동!', '#60a5fa', 15);
+                callbacks.onLog(`⚡ 신지환 [출동]! 가장 먼 트럭으로 이동해 궤도를 조준했습니다.`);
               }
             }
             AudioSystem.pop();
@@ -2091,7 +2128,7 @@ document.addEventListener('click',function(event){
                 rotSpd: 6,
                 radius: 20,
                 bounces: 0,
-                dmg: 5,
+                dmg: 3,
                 kb: 130,
                 life: 3.0,
                 puddleTick: 0
@@ -2099,32 +2136,31 @@ document.addEventListener('click',function(event){
               addPopup(f.x, f.y - 34, '🚽기어1: 양변기!', '#38bdf8', 14);
               callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 1: 양변기] 투척!`);
             } else if (gear === 2) {
-              // 기어 2: 카드 크기(radius 17), 사거리·부채꼴 범위 소폭 축소(outTime 0.50, spd 430, ±0.19rad), 피해 1, 3장 부채꼴 관통 부메랑 + 복귀 끌어당김
-              const cardOffsets = [-0.19, 0, 0.19];
-              cardOffsets.forEach((off) => {
-                const ang = toEnemy + off;
+              // 3장 부채꼴 부메랑 (사거리/각도 조정, 피해 1, 관통 & 복귀 끌어당김)
+              [-0.19, 0, 0.19].forEach((off) => {
+                const a = toEnemy + off;
                 capPush(projectiles, {
                   kind: 'card',
                   owner: f,
-                  x: f.x + Math.cos(ang) * (f.radius + 10),
-                  y: f.y + Math.sin(ang) * (f.radius + 10),
-                  vx: Math.cos(ang) * 430,
-                  vy: Math.sin(ang) * 430,
-                  rot: ang,
+                  x: f.x + Math.cos(a) * (f.radius + 10),
+                  y: f.y + Math.sin(a) * (f.radius + 10),
+                  vx: Math.cos(a) * 430,
+                  vy: Math.sin(a) * 430,
+                  rot: 0,
                   rotSpd: 18,
                   radius: 17,
                   bounces: 0,
                   dmg: 1,
-                  kb: 35,
-                  life: 2.1,
+                  kb: 0,
+                  life: 2.3,
                   returning: false,
                   outTime: 0.50,
                   hitOut: false,
                   hitBack: false
                 }, CONFIG.CAPS.projectiles);
               });
-              addPopup(f.x, f.y - 34, '💳기어2: 카드 3연타!', '#facc15', 14);
-              callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 관통 부메랑!`);
+              addPopup(f.x, f.y - 34, '💳기어2: 카드 사용!', '#facc15', 14);
+              callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 2: 카드 사용] 3장 부채꼴 투척!`);
             } else {
               const pick = Math.floor(Math.random() * 3);
               if (pick === 0) {
@@ -2155,15 +2191,15 @@ document.addEventListener('click',function(event){
                   vy: Math.sin(toEnemy) * 410,
                   rot: 0,
                   rotSpd: 14,
-                  radius: 14,
+                  radius: 21,
                   bounces: 99,
-                  dmg: 7,
+                  dmg: 5,
                   kb: 130,
-                  life: 4.5,
+                  life: 7.0,
                   hitCd: 0
                 }, CONFIG.CAPS.projectiles);
-                addPopup(f.x, f.y - 34, '⚽기어3: 무한 축구공!', '#4ade80', 14);
-                callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 3: 무한반사 축구공] 투척!`);
+                addPopup(f.x, f.y - 34, '⚽기어3: 대형 무한 축구공!', '#4ade80', 14);
+                callbacks.onLog(`⚙️ 몽키 D 성준 [광명기어 3: 대형 무한 축구공] 투척!`);
               } else {
                 f.hasteTimer = 2.4;
                 addShockwave(f.x, f.y, '#fde047', 85);
@@ -2175,11 +2211,22 @@ document.addEventListener('click',function(event){
           }
         }
 
-        function bounceStraightFighter(f, baseSpd) {
-          const spd = Math.hypot(f.vx, f.vy) || baseSpd;
-          const ang = Math.atan2(f.vy, f.vx);
-          f.vx = Math.cos(ang) * spd;
-          f.vy = Math.sin(ang) * spd;
+        function fireShinWrench(owner, targetAngle) {
+          capPush(projectiles, {
+            kind: 'wrench',
+            owner,
+            x: owner.x + Math.cos(targetAngle) * (owner.radius + 10),
+            y: owner.y + Math.sin(targetAngle) * (owner.radius + 10),
+            vx: Math.cos(targetAngle) * 310,
+            vy: Math.sin(targetAngle) * 310,
+            rot: targetAngle,
+            rotSpd: 14,
+            radius: 18,
+            bounces: 0,
+            dmg: 3,
+            kb: 120,
+            life: 3.2
+          }, CONFIG.CAPS.projectiles);
         }
 
         function step(rawDt) {
@@ -2224,7 +2271,7 @@ document.addEventListener('click',function(event){
           if (hitStop > 0) { hitStop -= rawDt; return; }
           elapsed += dt;
 
-          // 1. Update Fighters
+          // 1. Update Fighters (순수 직선 이동 + 벽 반사)
           for (let idx = 0; idx < 2; idx++) {
             const f = fighters[idx];
             const enemy = fighters[1 - idx];
@@ -2246,6 +2293,7 @@ document.addEventListener('click',function(event){
               }
             }
 
+            // 화상 DoT
             if (f.burnTimer > 0) {
               f.burnTimer -= dt;
               f.burnTick -= dt;
@@ -2256,6 +2304,22 @@ document.addEventListener('click',function(event){
               }
             }
 
+            // 중첩 출혈 DoT (틱 주기를 늘려 초당 출혈딜 감소, 지속시간 연장)
+            if (f.bleeds && f.bleeds.length > 0) {
+              for (let bIdx = f.bleeds.length - 1; bIdx >= 0; bIdx--) {
+                const bl = f.bleeds[bIdx];
+                bl.timer -= dt;
+                bl.tick -= dt;
+                if (bl.tick <= 0) {
+                  bl.tick = 1.25;
+                  applyDamage(bl.source, f, 1, f.x, f.y - 10, 0, { isDot: true, label: '🩸-1', color: '#f43f5e', spark: '#e11d48' });
+                  if (state !== 'RUNNING') return;
+                }
+                if (bl.timer <= 0) f.bleeds.splice(bIdx, 1);
+              }
+            }
+
+            // 김동우 간접흡연 오라
             if (f.smokeTimer > 0) {
               f.smokeTimer -= dt;
               f.smokeTick -= dt;
@@ -2271,36 +2335,34 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // 김동우 줄담 연사 (체력 소비 15, 고속 투사체)
+            // 김동우 줄담 연사 처리 (3발 고속 투척)
             if (f.charId === 'kim_dongwoo') {
-              f.chainTimer += dt;
-              if (f.chainTimer >= f.spec.chainCd) {
-                f.chainTimer = 0;
+              f.juldamTimer += dt;
+              if (f.juldamTimer >= f.spec.juldamCd) {
+                f.juldamTimer = 0;
                 if (f.hp > 1) {
-                  f.hp = Math.max(1, f.hp - 15);
-                  addPopup(f.x, f.y - f.radius - 14, '🚬줄담 -15!', '#f97316', 15);
+                  f.hp = Math.max(1, f.hp - 10);
+                  addPopup(f.x, f.y - f.radius - 18, '🔥줄담 (-10 HP)!', '#fb923c', 15);
                 }
-                f.chainLeft = 5;
-                f.chainTick = 0;
-                addShockwave(f.x, f.y, '#fb923c', 85);
-                callbacks.onLog(`🚬 김동우 [줄담] 발동! (HP 15 소비 · 고속 담배 5연사)`);
-                AudioSystem.heavy();
+                f.juldamBurstLeft = 3;
+                f.juldamBurstTick = 0;
+                callbacks.onLog(`🔥 김동우 [줄담] 발동! 고속 담배 3발 연사!`);
               }
-              if (f.chainLeft > 0) {
-                f.chainTick -= dt;
-                if (f.chainTick <= 0) {
-                  f.chainTick = 0.11;
-                  const ang = Math.atan2(enemy.y - f.y, enemy.x - f.x) + (Math.random() - 0.5) * 0.14;
-                  shootCigarette(f, ang, false, true);
-                  f.chainLeft--;
-                  AudioSystem.pop();
+              if (f.juldamBurstLeft > 0) {
+                f.juldamBurstTick -= dt;
+                if (f.juldamBurstTick <= 0) {
+                  f.juldamBurstTick = 0.14;
+                  const toEn = Math.atan2(enemy.y - f.y, enemy.x - f.x) + (Math.random() - 0.5) * 0.12;
+                  shootCigarette(f, toEn, 0, 610);
+                  f.juldamBurstLeft--;
                 }
               }
             }
 
+            // 물웅덩이 판정 (성준 본인 가속 / 적 감속)
             for (let p = 0; p < puddles.length; p++) {
               const pd = puddles[p];
-              if (Math.hypot(f.x - pd.x, f.y - pd.y) < pd.r + f.radius * 0.65) {
+              if (Math.hypot(f.x - pd.x, f.y - pd.y) < pd.r + f.radius * 0.6) {
                 if (pd.owner === f && f.charId === 'monkey_sungjun') {
                   f.hasteTimer = Math.max(f.hasteTimer, 0.55);
                 } else if (pd.owner !== f) {
@@ -2309,6 +2371,7 @@ document.addEventListener('click',function(event){
               }
             }
 
+            // 신지환 트럭 2대 첫 소환
             if (f.charId === 'shin_jihwan' && !f.shinTruckSpawned) {
               f.shinTruckTimer -= dt;
               if (f.shinTruckTimer <= 0) {
@@ -2316,7 +2379,9 @@ document.addEventListener('click',function(event){
               }
             }
 
-            const speedMod = (f.slowTimer > 0 ? 0.55 : 1.0) * (f.hasteTimer > 0 ? 1.85 : 1.0);
+            // 이동 처리
+            const bleedSlow = f.bleeds && f.bleeds.length > 0 ? Math.max(0.55, 1 - f.bleeds.length * 0.12) : 1.0;
+            const speedMod = (f.slowTimer > 0 ? 0.55 : 1.0) * bleedSlow * (f.hasteTimer > 0 ? 1.85 : 1.0);
             const baseSpd = f.spec.speed * speedMod;
 
             if (f.kickTimer > 0) {
@@ -2326,50 +2391,51 @@ document.addEventListener('click',function(event){
               f.vx = Math.cos(ang) * kSpd;
               f.vy = Math.sin(ang) * kSpd;
               capPush(trails, { x: f.x, y: f.y, color: f.awakened ? '#facc15' : '#38bdf8', life: 0.16, maxLife: 0.16 }, CONFIG.CAPS.trails);
-            } else if (f.truckActive > 0) {
-              f.truckActive -= dt;
-              const dxT = f.truckTargetX - f.x;
-              const dyT = f.truckTargetY - f.y;
-              const remDist = Math.hypot(dxT, dyT);
-              const tSpd = f.spec.speed * 2.5;
-              const ang = Math.atan2(dyT, dxT);
-              f.vx = Math.cos(ang) * tSpd;
-              f.vy = Math.sin(ang) * tSpd;
+            } else if (f.charId === 'choi_jinyoung' && f.truckActive) {
+              const tSpd = 490;
+              f.vx = f.truckDirX * tSpd;
+              f.vy = f.truckDirY * tSpd;
               capPush(trails, { x: f.x, y: f.y, color: '#38bdf8', life: 0.16, maxLife: 0.16 }, CONFIG.CAPS.trails);
 
-              const traveled = Math.hypot(f.x - f.truckStartX, f.y - f.truckStartY);
-              const progress = traveled / f.truckTotalDist;
-              const thresholds = [0.25, 0.55, 0.85];
-              while (f.truckJugsDropped < 3 && progress >= thresholds[f.truckJugsDropped]) {
-                spawnWaterJug(f, f.x, f.y);
-                f.truckJugsDropped++;
-              }
-
-              if (remDist <= 18 || f.truckActive <= 0) {
-                while (f.truckJugsDropped < 3) {
-                  spawnWaterJug(f, f.x, f.y);
-                  f.truckJugsDropped++;
+              if (f.truckDropsLeft > 0) {
+                f.truckDropTick -= dt;
+                if (f.truckDropTick <= 0) {
+                  f.truckDropTick = 0.24;
+                  spawnChoiJug(f, f.x, f.y);
+                  f.truckDropsLeft--;
                 }
-                f.truckActive = 0;
               }
             } else {
-              bounceStraightFighter(f, baseSpd);
-              const curSpd = Math.hypot(f.vx, f.vy) || 1;
+              const curSpd = Math.hypot(f.vx, f.vy) || baseSpd;
               const nextSpd = curSpd + (baseSpd - curSpd) * Math.min(1, dt * 8);
-              f.vx = (f.vx / curSpd) * nextSpd;
-              f.vy = (f.vy / curSpd) * nextSpd;
+              const ang = Math.atan2(f.vy, f.vx);
+              f.vx = Math.cos(ang) * nextSpd;
+              f.vy = Math.sin(ang) * nextSpd;
             }
 
             f.x += f.vx * dt;
             f.y += f.vy * dt;
             if (Math.abs(f.vx) > 5) f.facing = f.vx > 0 ? 1 : -1;
 
-            if (f.x - f.radius < 0) { f.x = f.radius; f.vx = Math.abs(f.vx); }
-            else if (f.x + f.radius > CONFIG.ARENA) { f.x = CONFIG.ARENA - f.radius; f.vx = -Math.abs(f.vx); }
-            if (f.y - f.radius < 0) { f.y = f.radius; f.vy = Math.abs(f.vy); }
-            else if (f.y + f.radius > CONFIG.FLOOR_Y) { f.y = CONFIG.FLOOR_Y - f.radius; f.vy = -Math.abs(f.vy); }
+            // 벽 반사 (최진영 트럭은 가장 먼 벽에 닿으면 종료)
+            let hitWall = false;
+            if (f.x - f.radius < 0) { f.x = f.radius; f.vx = Math.abs(f.vx); hitWall = true; }
+            else if (f.x + f.radius > CONFIG.ARENA) { f.x = CONFIG.ARENA - f.radius; f.vx = -Math.abs(f.vx); hitWall = true; }
+            if (f.y - f.radius < 0) { f.y = f.radius; f.vy = Math.abs(f.vy); hitWall = true; }
+            else if (f.y + f.radius > CONFIG.FLOOR_Y) { f.y = CONFIG.FLOOR_Y - f.radius; f.vy = -Math.abs(f.vy); hitWall = true; }
 
-            // Gatling Punches (Monkey D Sungjun - 사거리 90)
+            if (hitWall && f.charId === 'choi_jinyoung' && f.truckActive) {
+              f.truckActive = false;
+              while (f.truckDropsLeft > 0) {
+                spawnChoiJug(f, f.x, f.y);
+                f.truckDropsLeft--;
+              }
+              const rAng = Math.atan2(f.vy, f.vx);
+              f.vx = Math.cos(rAng) * f.spec.speed;
+              f.vy = Math.sin(rAng) * f.spec.speed;
+            }
+
+            // 몽키 D 성준 고무고무 7연타 (사거리 90)
             if (f.gatlingLeft > 0) {
               f.gatlingTick -= dt;
               if (f.gatlingTick <= 0) {
@@ -2413,7 +2479,7 @@ document.addEventListener('click',function(event){
               }
             }
 
-            // Basic Attack Cooldown
+            // 기본공격 쿨타임
             f.basicCd -= dt;
             if (f.basicCd <= 0) {
               const toEnemy = Math.atan2(enemy.y - f.y, enemy.x - f.x);
@@ -2423,46 +2489,46 @@ document.addEventListener('click',function(event){
               } else if (f.charId === 'kim_dongwoo') {
                 if (f.cigGuard <= 0) {
                   f.basicCd = 1.9;
-                  shootCigarette(f, toEnemy, true, false);
+                  shootCigarette(f, toEnemy, 4);
                 }
               } else if (f.charId === 'lee_junmyeong') {
                 f.basicCd = 1.35;
                 shootLieSpread(f, f, toEnemy, false);
               } else if (f.charId === 'im_jaemin') {
-                f.basicCd = 0.95;
-                const reach = 78;
+                // 임재민 기본 근접공격 (캐릭터 & 오브젝트 모두 4 피해)
+                f.basicCd = 0.9;
+                const reach = 76;
                 const tx = f.x + Math.cos(toEnemy) * reach;
                 const ty = f.y + Math.sin(toEnemy) * reach;
-                let hitSomething = false;
-
                 const targets = [enemy, ...clones.filter((c) => c.alive && c.side !== f.side)];
+                let swung = false;
                 targets.forEach((t) => {
                   if (t.alive && Math.hypot(t.x - f.x, t.y - f.y) <= reach + t.radius) {
-                    applyDamage(f, t, 4, t.x, t.y, 90, { spark: '#38bdf8' });
-                    hitSomething = true;
+                    swung = true;
+                    applyDamage(f, t, 4, t.x, t.y, 95, { spark: '#38bdf8' });
                   }
                 });
                 equipment.forEach((eq) => {
                   if (eq.alive && eq.owner !== f && Math.hypot(eq.x - f.x, eq.y - f.y) <= reach + eq.radius) {
+                    swung = true;
                     damageEquipment(eq, 4, eq.x, eq.y);
-                    hitSomething = true;
                   }
                 });
                 jugs.forEach((j) => {
                   if (j.alive && j.owner !== f && Math.hypot(j.x - f.x, j.y - f.y) <= reach + j.radius) {
+                    swung = true;
                     j.hp -= 4;
                     j.flash = 0.1;
-                    addSparks(j.x, j.y, '#67e8f9', 6, 110);
                     if (j.hp <= 0) detonateJug(j, '🫧💥물통 폭발!');
-                    hitSomething = true;
                   }
                 });
-                if (hitSomething) {
-                  punches.push({ kind: 'fist', x: f.x, y: f.y, tx, ty, angle: toEnemy, life: 0.14, maxLife: 0.14 });
+                if (swung) {
+                  punches.push({ kind: 'fist', x: f.x, y: f.y, tx, ty, angle: toEnemy, life: 0.12, maxLife: 0.12 });
                 }
               } else if (f.charId === 'monkey_sungjun') {
                 f.basicCd = 0.95;
                 if (Math.random() < 0.35) {
+                  // 35% 확률 식칼 찌르기 (사거리 118, 너비 확대, 12 피해 + 중첩 출혈)
                   const reach = 118;
                   const tx = f.x + Math.cos(toEnemy) * reach;
                   const ty = f.y + Math.sin(toEnemy) * reach;
@@ -2472,6 +2538,15 @@ document.addEventListener('click',function(event){
                   targets.forEach((t) => {
                     if (hitSegment(f.x, f.y, tx, ty, 34, t.x, t.y, t.radius)) {
                       applyDamage(f, t, 12, t.x, t.y, 230, { heavy: true, label: '🔪-12!', color: '#f87171', spark: '#e2e8f0' });
+                      if (!t.isClone && t.alive && t.invulnTimer <= 0) {
+                        if (t.bleeds.length < 3) {
+                          t.bleeds.push({ timer: 4.0, tick: 1.25, source: f });
+                        } else {
+                          t.bleeds.sort((a, b) => a.timer - b.timer);
+                          t.bleeds[0].timer = 4.0;
+                        }
+                        addPopup(t.x, t.y - t.radius - 16, `🩸출혈 ${t.bleeds.length}/3`, '#fb7185', 13, 0.75);
+                      }
                     }
                   });
                   equipment.forEach((eq) => {
@@ -2509,49 +2584,58 @@ document.addEventListener('click',function(event){
                 }, CONFIG.CAPS.projectiles);
               } else if (f.charId === 'shin_jihwan') {
                 f.basicCd = 3.5;
+                f.shinBasicCount = (f.shinBasicCount || 0) + 1;
                 const myTrucks = shinTrucks.filter((t) => t.alive && t.owner === f);
-                const brokenTrucks = myTrucks.filter((t) => t.broken);
-                const pool = brokenTrucks.length ? brokenTrucks : myTrucks;
-                let aimAng = toEnemy;
-                if (pool.length) {
+                if (f.shinBasicCount % 3 === 0 && myTrucks.length >= 2) {
+                  // 3번째 기본공격마다 각각 다른 트럭을 향해 2개 동시 투척
+                  myTrucks.slice(0, 2).forEach((tr) => {
+                    fireShinWrench(f, Math.atan2(tr.y - f.y, tr.x - f.x));
+                  });
+                  addPopup(f.x, f.y - f.radius - 14, '🔧더블 공구!', '#60a5fa', 13);
+                } else if (myTrucks.length > 0) {
+                  const pool = myTrucks.some((t) => t.broken) ? myTrucks.filter((t) => t.broken) : myTrucks;
                   let nearest = pool[0];
                   let minD = Infinity;
-                  pool.forEach((t) => {
-                    const d = Math.hypot(t.x - f.x, t.y - f.y);
-                    if (d < minD) { minD = d; nearest = t; }
+                  pool.forEach((tr) => {
+                    const d = Math.hypot(tr.x - f.x, tr.y - f.y);
+                    if (d < minD) { minD = d; nearest = tr; }
                   });
-                  aimAng = Math.atan2(nearest.y - f.y, nearest.x - f.x);
+                  fireShinWrench(f, Math.atan2(nearest.y - f.y, nearest.x - f.x));
+                } else {
+                  fireShinWrench(f, toEnemy);
                 }
-                capPush(projectiles, {
-                  kind: 'wrench',
-                  owner: f,
-                  x: f.x + Math.cos(aimAng) * (f.radius + 10),
-                  y: f.y + Math.sin(aimAng) * (f.radius + 10),
-                  vx: Math.cos(aimAng) * 300,
-                  vy: Math.sin(aimAng) * 300,
-                  rot: aimAng,
-                  rotSpd: 14,
-                  radius: 18,
-                  bounces: 0,
-                  dmg: 3,
-                  kb: 130,
-                  life: 3.2
-                }, CONFIG.CAPS.projectiles);
               }
               if (state !== 'RUNNING') return;
             }
 
+            // 특수능력 게이지
             if (f.charId === 'choi_jinyoung') {
               f.jugCdTimer += dt;
               if (f.jugCdTimer >= f.spec.jugCd) {
                 f.jugCdTimer = 0;
-                spawnWaterJug(f, f.x, f.y);
+                spawnChoiJug(f, f.x, f.y);
               }
-              if (f.truckActive <= 0) {
+              if (!f.truckActive) {
                 f.truckCdTimer += dt;
                 if (f.truckCdTimer >= f.spec.truckCd) {
                   f.truckCdTimer = 0;
-                  startChoiTruckDelivery(f);
+                  f.truckActive = true;
+                  // 가장 멀리 있는 벽 방향으로 직선 이동
+                  const dists = [
+                    { d: f.x, dx: -1, dy: 0 },
+                    { d: CONFIG.ARENA - f.x, dx: 1, dy: 0 },
+                    { d: f.y, dx: 0, dy: -1 },
+                    { d: CONFIG.FLOOR_Y - f.y, dx: 0, dy: 1 }
+                  ];
+                  dists.sort((a, b) => b.d - a.d);
+                  f.truckDirX = dists[0].dx;
+                  f.truckDirY = dists[0].dy;
+                  f.truckDropsLeft = 3;
+                  f.truckDropTick = 0.12;
+                  addShockwave(f.x, f.y, '#38bdf8', 100);
+                  addPopup(f.x, f.y - 36, '🚚생수 트럭 배달!', '#38bdf8', 15);
+                  callbacks.onLog(`🚚 최진영 [생수 트럭 배달] 가장 먼 벽까지 돌진하며 물통 3개 설치!`);
+                  AudioSystem.heavy();
                 }
               }
             } else {
@@ -2582,7 +2666,6 @@ document.addEventListener('click',function(event){
               f1.vx += nx * imp; f1.vy += ny * imp;
             }
 
-            // 임재민 날라차기 충돌 판정 (16 / 각성 20)
             [[f0, f1], [f1, f0]].forEach(([atk, def]) => {
               if (state !== 'RUNNING') return;
               if (atk.kickTimer > 0 && !atk.kickConnected) {
@@ -2596,6 +2679,7 @@ document.addEventListener('click',function(event){
                   spark: atk.awakened ? '#facc15' : '#38bdf8'
                 });
               }
+              // 최진영 트럭은 상대 캐릭터에게 무피해 (적 오브젝트만 타격)
             });
           }
 
@@ -2606,9 +2690,19 @@ document.addEventListener('click',function(event){
             if (t.redirectCd > 0) t.redirectCd -= dt;
 
             if (!t.broken) {
-              if (t.owner && t.owner.alive && t.redirectCd <= 0) {
+              // 주행 중 신지환과 접촉 시 적 방향으로 궤도 변경
+              if (t.redirectCd <= 0 && t.owner && t.owner.alive) {
                 if (Math.hypot(t.owner.x - t.x, t.owner.y - t.y) < t.radius + t.owner.radius) {
-                  redirectShinTruck(t, '🔄궤도 변경!');
+                  const enemy = fighters[1 - t.side];
+                  if (enemy && enemy.alive) {
+                    const ang = Math.atan2(enemy.y - t.y, enemy.x - t.x);
+                    t.angle = ang;
+                    t.vx = Math.cos(ang) * t.speed;
+                    t.vy = Math.sin(ang) * t.speed;
+                    t.redirectCd = 0.65;
+                    addSparks(t.x, t.y, '#60a5fa', 10, 140);
+                    addPopup(t.x, t.y - 28, '🔄궤도 조준!', '#93c5fd', 12, 0.65);
+                  }
                 }
               }
 
@@ -2625,9 +2719,9 @@ document.addEventListener('click',function(event){
                 t.broken = true;
                 t.vx = 0;
                 t.vy = 0;
-                addShockwave(t.x, t.y, '#f59e0b', 88);
-                addPopup(t.x, t.y - 34, '⚠️트럭 고장! 위험구역!', '#fbbf24', 13);
-                callbacks.onLog(`⚠️ 신지환 트럭 벽 충돌 고장! 주위 위험구역(1 피해) 설치`);
+                addShockwave(t.x, t.y, '#f59e0b', 85);
+                addPopup(t.x, t.y - 34, '⚠️트럭 고장! 위험구역', '#fbbf24', 13);
+                callbacks.onLog(`⚠️ 신지환 트럭 벽 충돌 고장! 주위 위험구역 설치`);
                 AudioSystem.heavy();
                 hazardZones.push({
                   truck: t,
@@ -2635,8 +2729,8 @@ document.addEventListener('click',function(event){
                   side: t.side,
                   x: t.x,
                   y: t.y,
-                  r: 82,
-                  tick: 0.25,
+                  r: 78,
+                  tick: 0.3,
                   dmg: 1
                 });
               } else {
@@ -2676,46 +2770,32 @@ document.addEventListener('click',function(event){
             }
           }
 
-          // 4. Update Clones (Lee Junmyeong)
+          // 4. Update Clones (이준명 분신: 직선 반사 이동 + 소멸 시 6방향 가짜 투사체)
           for (let i = clones.length - 1; i >= 0; i--) {
             const c = clones[i];
             c.life -= dt;
             if (!c.alive || c.life <= 0) {
               if (c.alive) {
                 c.alive = false;
-                for (let k = 0; k < 6; k++) {
-                  const a = (Math.PI * 2 * k) / 6;
-                  capPush(projectiles, {
-                    kind: 'lie',
-                    owner: c.owner,
-                    isReal: false,
-                    word: '뻥!',
-                    x: c.x + Math.cos(a) * 14,
-                    y: c.y + Math.sin(a) * 14,
-                    vx: Math.cos(a) * 320,
-                    vy: Math.sin(a) * 320,
-                    rot: 0,
-                    rotSpd: 0,
-                    radius: 13,
-                    bounces: 0,
-                    dmg: 0,
-                    kb: 0,
-                    life: 2.0
-                  }, CONFIG.CAPS.projectiles);
-                }
+                spawnCloneDeathShots(c);
               }
               clones.splice(i, 1);
               continue;
             }
 
+            // 최진영 트럭은 적 분신 파괴
             fighters.forEach((f) => {
-              if (f.truckActive > 0 && f.side !== c.side && c.alive && Math.hypot(f.x - c.x, f.y - c.y) < f.radius + c.radius + 4) {
-                applyDamage(f, c, 15, c.x, c.y, 0, { isChoiTruck: true });
+              if (f.charId === 'choi_jinyoung' && f.truckActive && f.side !== c.side) {
+                if (Math.hypot(f.x - c.x, f.y - c.y) < f.radius + c.radius + 6) {
+                  applyDamage(f, c, 15, c.x, c.y, 0, { isChoiTruck: true });
+                }
               }
             });
             if (!c.alive) { clones.splice(i, 1); continue; }
 
-            bounceStraightFighter(c, c.spec.speed);
+            const cSpd = Math.hypot(c.vx, c.vy) || c.spec.speed;
+            c.vx = (c.vx / cSpd) * c.spec.speed;
+            c.vy = (c.vy / cSpd) * c.spec.speed;
             c.x += c.vx * dt;
             c.y += c.vy * dt;
             if (Math.abs(c.vx) > 5) c.facing = c.vx > 0 ? 1 : -1;
@@ -2734,7 +2814,7 @@ document.addEventListener('click',function(event){
             }
           }
 
-          // 5. Update Water Jugs, Seo Equipment & Puddles
+          // 5. Update Water Jugs (5초 후 자동 폭발, 텍스트 미표시), Seo Equipment & Puddles
           for (let i = jugs.length - 1; i >= 0; i--) {
             const j = jugs[i];
             if (!j.alive) { jugs.splice(i, 1); continue; }
@@ -2745,10 +2825,10 @@ document.addEventListener('click',function(event){
               jugs.splice(i, 1);
               continue;
             }
+            // 최진영 트럭은 적의 물통만 타격 (본인 물통 폭발 효과 없음)
             fighters.forEach((f) => {
-              if (f.truckActive > 0 && f !== j.owner && Math.hypot(f.x - j.x, f.y - j.y) < f.radius + j.radius + 6) {
-                j.hp -= 15;
-                if (j.hp <= 0) detonateJug(j, '🚚💥물통 강타!');
+              if (f.charId === 'choi_jinyoung' && f.truckActive && f !== j.owner && Math.hypot(f.x - j.x, f.y - j.y) < f.radius + j.radius + 6) {
+                detonateJug(j, '🚚💥물통 파괴!');
               }
             });
           }
@@ -2758,7 +2838,7 @@ document.addEventListener('click',function(event){
             if (!eq.alive) { equipment.splice(i, 1); continue; }
             if (eq.flash > 0) eq.flash -= dt;
             fighters.forEach((f) => {
-              if (f.truckActive > 0 && f !== eq.owner && Math.hypot(f.x - eq.x, f.y - eq.y) < f.radius + eq.radius + 4) {
+              if (f.charId === 'choi_jinyoung' && f.truckActive && f !== eq.owner && Math.hypot(f.x - eq.x, f.y - eq.y) < f.radius + eq.radius + 6) {
                 damageEquipment(eq, 15, eq.x, eq.y);
               }
             });
@@ -2781,9 +2861,9 @@ document.addEventListener('click',function(event){
               if (p.outTime <= 0) p.returning = true;
               if (p.returning) {
                 const a = Math.atan2(p.owner.y - p.y, p.owner.x - p.x);
-                p.vx = Math.cos(a) * 490;
-                p.vy = Math.sin(a) * 490;
-                if (Math.hypot(p.owner.x - p.x, p.owner.y - p.y) < p.owner.radius + 14) {
+                p.vx = Math.cos(a) * 480;
+                p.vy = Math.sin(a) * 480;
+                if (Math.hypot(p.owner.x - p.x, p.owner.y - p.y) < p.owner.radius + 12) {
                   p.life = 0;
                   continue;
                 }
@@ -2794,7 +2874,7 @@ document.addEventListener('click',function(event){
               p.puddleTick -= dt;
               if (p.puddleTick <= 0) {
                 p.puddleTick = 0.08;
-                capPush(puddles, { owner: p.owner, x: p.x, y: p.y, r: 25, life: 3.2, maxLife: 3.2 }, CONFIG.CAPS.puddles);
+                capPush(puddles, { owner: p.owner, x: p.x, y: p.y, r: 25, life: 3.0, maxLife: 3.0 }, CONFIG.CAPS.puddles);
               }
             }
 
@@ -2802,6 +2882,7 @@ document.addEventListener('click',function(event){
             p.y += p.vy * dt;
             p.rot += (p.rotSpd || 0) * dt;
 
+            // 신지환 공구가 고장 난 트럭에 닿으면 수리
             if (p.kind === 'wrench') {
               const brokenTruck = shinTrucks.find((t) => t.alive && t.owner === p.owner && t.broken && Math.hypot(p.x - t.x, p.y - t.y) < p.radius + t.radius + 8);
               if (brokenTruck) {
@@ -2860,7 +2941,7 @@ document.addEventListener('click',function(event){
               if (Math.hypot(p.x - target.x, p.y - target.y) < p.radius + target.radius) {
                 if (p.kind === 'cigarette') {
                   applyDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#f97316', color: '#fb923c' });
-                  if (!target.isClone && target.alive) {
+                  if (!target.isClone && target.alive && target.invulnTimer <= 0) {
                     target.burnTimer = 3.0;
                     if (target.burnTick <= 0) target.burnTick = 0.75;
                     target.burnSource = p.owner;
@@ -2879,19 +2960,18 @@ document.addEventListener('click',function(event){
                   p.life = 0;
                   hitBody = true;
                 } else if (p.kind === 'card') {
-                  // 처음 공격은 관통(1 피해), 복귀 시 적중하면 끌어당김(1 피해)
                   const flag = p.returning ? 'hitBack' : 'hitOut';
                   if (!p[flag]) {
                     p[flag] = true;
-                    applyDamage(p.owner, target, p.dmg, p.x, p.y, p.returning ? 0 : p.kb, { spark: '#facc15', color: '#fde047' });
+                    applyDamage(p.owner, target, p.dmg, p.x, p.y, 0, { spark: '#facc15', color: '#fde047' });
+                    // 복귀 시 상대를 성준 쪽으로 끌어당김
                     if (p.returning && !target.isClone && target.alive && target.invulnTimer <= 0) {
                       const pullAng = Math.atan2(p.owner.y - target.y, p.owner.x - target.x);
-                      const pullDist = Math.min(54, Math.hypot(p.owner.x - target.x, p.owner.y - target.y) * 0.35);
-                      target.x = Math.max(target.radius, Math.min(CONFIG.ARENA - target.radius, target.x + Math.cos(pullAng) * pullDist));
-                      target.y = Math.max(target.radius, Math.min(CONFIG.FLOOR_Y - target.radius, target.y + Math.sin(pullAng) * pullDist));
-                      target.vx = Math.cos(pullAng) * 300;
-                      target.vy = Math.sin(pullAng) * 300;
-                      addPopup(target.x, target.y - target.radius - 16, '🧲끌어당김!', '#fde047', 12);
+                      target.x = Math.max(target.radius, Math.min(CONFIG.ARENA - target.radius, target.x + Math.cos(pullAng) * 34));
+                      target.y = Math.max(target.radius, Math.min(CONFIG.FLOOR_Y - target.radius, target.y + Math.sin(pullAng) * 34));
+                      target.vx += Math.cos(pullAng) * 210;
+                      target.vy += Math.sin(pullAng) * 210;
+                      addPopup(target.x, target.y - target.radius - 12, '🧲끌어당김!', '#fde047', 12, 0.6);
                     }
                   }
                 } else if (p.kind === 'soccer') {
@@ -2916,10 +2996,16 @@ document.addEventListener('click',function(event){
             }
             if (hitBody) continue;
 
+            // 물통 피격 (무한 축구공은 적 물통 즉시 파괴 & 관통)
             for (let j = 0; j < jugs.length; j++) {
               const jug = jugs[j];
               if (!jug.alive || p.originJug === jug) continue;
               if (Math.hypot(p.x - jug.x, p.y - jug.y) < p.radius + jug.radius) {
+                if (p.kind === 'soccer' && p.owner !== jug.owner) {
+                  jug.hp = 0;
+                  detonateJug(jug, '⚽💥물통 즉파!');
+                  break;
+                }
                 if (p.owner === jug.owner) {
                   detonateJug(jug, '');
                 } else {
@@ -2935,10 +3021,15 @@ document.addEventListener('click',function(event){
             }
             if (hitBody) continue;
 
+            // 촬영장비 피격 (무한 축구공은 적 장비 즉시 파괴 & 관통)
             for (let e = 0; e < equipment.length; e++) {
               const eq = equipment[e];
               if (!eq.alive || p.owner === eq.owner) continue;
               if (Math.hypot(p.x - eq.x, p.y - eq.y) < p.radius + eq.radius) {
+                if (p.kind === 'soccer') {
+                  damageEquipment(eq, eq.hp, p.x, p.y);
+                  break;
+                }
                 if (p.dmg > 0) damageEquipment(eq, p.dmg, p.x, p.y);
                 if (p.kind !== 'card') p.life = 0;
                 break;
@@ -2976,6 +3067,9 @@ document.addEventListener('click',function(event){
         };
       })();
 
+      /* =========================================================================
+       * MODULE 5: CANVAS RENDERER (1:1 PIXEL RIM GLOW + CUSTOM WEAPON GRAPHICS)
+       * ========================================================================= */
       const Renderer = (() => {
         const canvas = document.getElementById('arenaCanvas');
         const ctx = canvas.getContext('2d');
@@ -3001,7 +3095,7 @@ document.addEventListener('click',function(event){
         }
 
         function resolveFighterPhoto(f) {
-          if (f.charId === 'choi_jinyoung' && f.truckActive > 0) {
+          if (f.charId === 'choi_jinyoung' && f.truckActive) {
             return { photo: PhotoManager.get('choi_jinyoung', 'truck'), mode: 'truck' };
           }
           if (f.charId === 'lee_junmyeong') {
@@ -3030,7 +3124,7 @@ document.addEventListener('click',function(event){
 
         function drawFighter(f, sec) {
           if (!f.alive) return;
-          const rimColor = f.invulnTimer > 0 ? '#ffffff' : (f.awakened ? '#facc15' : (f.side === 0 ? '#38bdf8' : '#fb7185'));
+          const rimColor = f.awakened ? '#facc15' : (f.side === 0 ? '#38bdf8' : '#fb7185');
           const { photo, mode } = resolveFighterPhoto(f);
 
           if (f.smokeTimer > 0) {
@@ -3058,16 +3152,14 @@ document.addEventListener('click',function(event){
             ctx.restore();
           }
 
-          // 일시 무적 보호막 이펙트
+          // 이준명 부활 일시 무적 보호막
           if (!f.isClone && f.invulnTimer > 0) {
             ctx.save();
-            const invPulse = f.radius + 12 + Math.sin(sec * 24) * 3;
-            ctx.strokeStyle = '#fde047';
-            ctx.fillStyle = 'rgba(253, 224, 71, 0.16)';
-            ctx.lineWidth = 3.5;
-            ctx.shadowColor = '#fde047';
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 4;
+            ctx.shadowColor = '#facc15';
             ctx.shadowBlur = 14;
-            ctx.beginPath(); ctx.arc(f.x, f.y, invPulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.radius + 11 + Math.sin(sec * 20) * 2, 0, Math.PI * 2); ctx.stroke();
             ctx.restore();
           }
 
@@ -3082,7 +3174,7 @@ document.addEventListener('click',function(event){
             ctx.restore();
           }
 
-          if (f.kickTimer > 0 || f.truckActive > 0) {
+          if (f.kickTimer > 0 || f.truckActive) {
             ctx.save();
             ctx.strokeStyle = f.awakened ? '#fde047' : '#38bdf8';
             ctx.lineWidth = 2.5;
@@ -3131,7 +3223,7 @@ document.addEventListener('click',function(event){
               ctx.filter = 'brightness(2.2)';
             } else {
               ctx.shadowColor = rimColor;
-              ctx.shadowBlur = f.awakened || f.invulnTimer > 0 ? 16 : 10;
+              ctx.shadowBlur = f.awakened ? 16 : 10;
             }
             ctx.drawImage(img, -dw * 0.5, -dh * 0.5, dw, dh);
           } else {
@@ -3154,6 +3246,7 @@ document.addEventListener('click',function(event){
 
           ctx.restore();
 
+          // 머리 위 상태 텍스트
           if (!f.isClone) {
             let overY = f.y - f.radius - 12;
             if (f.lieStacks > 0) {
@@ -3180,6 +3273,20 @@ document.addEventListener('click',function(event){
               ctx.strokeText(txt, f.x, overY);
               ctx.fillText(txt, f.x, overY);
               ctx.restore();
+              overY -= 15;
+            }
+            if (f.bleeds && f.bleeds.length > 0) {
+              ctx.save();
+              ctx.font = '900 13px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#fb7185';
+              ctx.strokeStyle = '#070b14';
+              ctx.lineWidth = 3.5;
+              const bTxt = `🩸출혈 ${f.bleeds.length}/3`;
+              ctx.strokeText(bTxt, f.x, overY);
+              ctx.fillText(bTxt, f.x, overY);
+              ctx.restore();
+              overY -= 16;
             }
             if (f.burnTimer > 0) {
               ctx.save();
@@ -3190,6 +3297,7 @@ document.addEventListener('click',function(event){
             }
           }
 
+          // 하단 HP & 특수능력 게이지
           {
             const ref = f.isClone ? f.owner : f;
             const bw = 60;
@@ -3207,7 +3315,7 @@ document.addEventListener('click',function(event){
 
             if (ref.charId === 'choi_jinyoung') {
               const jugRatio = Math.max(0, Math.min(1, ref.jugCdTimer / ref.spec.jugCd));
-              const truckRatio = ref.truckActive > 0 ? 1 : Math.max(0, Math.min(1, ref.truckCdTimer / ref.spec.truckCd));
+              const truckRatio = ref.truckActive ? 1 : Math.max(0, Math.min(1, ref.truckCdTimer / ref.spec.truckCd));
               const halfW = (bw - 2) * 0.5;
               ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
               ctx.beginPath(); ctx.roundRect(bx - 1, by + 8, bw + 2, 6, 2); ctx.fill();
@@ -3215,16 +3323,6 @@ document.addEventListener('click',function(event){
               if (jugRatio > 0) ctx.fillRect(bx, by + 9, halfW * jugRatio, 4);
               ctx.fillStyle = '#fb923c';
               if (truckRatio > 0) ctx.fillRect(bx + halfW + 2, by + 9, halfW * truckRatio, 4);
-            } else if (ref.charId === 'kim_dongwoo') {
-              const kiRatio = Math.max(0, Math.min(1, ref.kiTimer / ref.spec.kiCd));
-              const chainRatio = Math.max(0, Math.min(1, ref.chainTimer / ref.spec.chainCd));
-              const halfW = (bw - 2) * 0.5;
-              ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
-              ctx.beginPath(); ctx.roundRect(bx - 1, by + 8, bw + 2, 6, 2); ctx.fill();
-              ctx.fillStyle = '#facc15';
-              if (kiRatio > 0) ctx.fillRect(bx, by + 9, halfW * kiRatio, 4);
-              ctx.fillStyle = '#ef4444';
-              if (chainRatio > 0) ctx.fillRect(bx + halfW + 2, by + 9, halfW * chainRatio, 4);
             } else {
               const kiRatio = Math.max(0, Math.min(1, ref.kiTimer / ref.spec.kiCd));
               ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
@@ -3267,57 +3365,68 @@ document.addEventListener('click',function(event){
           ctx.save();
           ctx.translate(t.x, t.y);
           ctx.rotate(t.angle);
-          ctx.scale(0.8, 0.8);
+          ctx.scale(0.82, 0.82);
 
+          // 전조등 빛 원뿔
           if (!t.broken) {
-            ctx.fillStyle = 'rgba(254, 240, 138, 0.16)';
+            const beamG = ctx.createLinearGradient(34, 0, 82, 0);
+            beamG.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+            beamG.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = beamG;
             ctx.beginPath();
-            ctx.moveTo(38, -11); ctx.lineTo(74, -22); ctx.lineTo(74, -2); ctx.closePath();
-            ctx.moveTo(38, 11); ctx.lineTo(74, 2); ctx.lineTo(74, 22); ctx.closePath();
+            ctx.moveTo(34, -14);
+            ctx.lineTo(80, -26);
+            ctx.lineTo(80, 26);
+            ctx.lineTo(34, 14);
+            ctx.closePath();
             ctx.fill();
           }
 
+          // 타이어 4개
           ctx.fillStyle = '#0f172a';
-          ctx.fillRect(-26, -24, 15, 6);
-          ctx.fillRect(-26, 18, 15, 6);
-          ctx.fillRect(14, -24, 14, 6);
-          ctx.fillRect(14, 18, 14, 6);
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.5;
+          [[-24, -24], [14, -24], [-24, 17], [14, 17]].forEach(([wx, wy]) => {
+            ctx.beginPath(); ctx.roundRect(wx, wy, 14, 7, 2); ctx.fill(); ctx.stroke();
+          });
 
-          ctx.fillStyle = t.broken ? '#57534e' : '#e2e8f0';
+          // 화물 적재함
+          ctx.fillStyle = t.broken ? '#451a03' : '#e2e8f0';
           ctx.strokeStyle = t.broken ? '#f59e0b' : '#475569';
           ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.roundRect(-38, -20, 46, 40, 4); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(-36, -20, 44, 40, 4); ctx.fill(); ctx.stroke();
 
-          ctx.strokeStyle = t.broken ? 'rgba(245,158,11,0.35)' : 'rgba(100,116,139,0.45)';
+          // 적재함 주름 라인
+          ctx.strokeStyle = t.broken ? 'rgba(245,158,11,0.4)' : 'rgba(100,116,139,0.45)';
           ctx.lineWidth = 1.5;
-          for (let rx = -30; rx <= -2; rx += 9) {
+          for (let rx = -28; rx <= 0; rx += 9) {
             ctx.beginPath(); ctx.moveTo(rx, -17); ctx.lineTo(rx, 17); ctx.stroke();
           }
 
-          ctx.fillStyle = t.broken ? '#9a3412' : '#2563eb';
+          // 운전석 캐빈
+          ctx.fillStyle = t.broken ? '#78350f' : '#2563eb';
           ctx.strokeStyle = t.broken ? '#fbbf24' : '#93c5fd';
           ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.roundRect(10, -18, 28, 36, 7); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(9, -18, 26, 36, 6); ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.roundRect(22, -14, 11, 28, 3); ctx.fill();
-          ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';
-          ctx.fillRect(24, -12, 4, 24);
+          // 앞유리창
+          ctx.fillStyle = '#bae6fd';
+          ctx.beginPath(); ctx.roundRect(21, -14, 9, 28, 3); ctx.fill();
 
-          ctx.fillStyle = t.broken && Math.sin(sec * 16) > 0 ? '#f59e0b' : '#fef08a';
-          ctx.fillRect(36, -14, 3, 6);
-          ctx.fillRect(36, 8, 3, 6);
-          ctx.fillStyle = '#ef4444';
-          ctx.fillRect(-40, -16, 3, 7);
-          ctx.fillRect(-40, 9, 3, 7);
+          // 후면 테일라이트 / 고장 비상등
+          const blink = Math.floor(sec * 8) % 2 === 0;
+          ctx.fillStyle = t.broken ? (blink ? '#facc15' : '#78350f') : '#ef4444';
+          ctx.fillRect(-38, -16, 3, 7);
+          ctx.fillRect(-38, 9, 3, 7);
 
           if (t.broken) {
             ctx.rotate(-t.angle);
-            ctx.font = '18px sans-serif';
+            ctx.font = 'bold 18px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('🔧', 0, -2);
+            ctx.fillText('🔧', 0, 0);
           }
+
           ctx.restore();
         }
 
@@ -3507,18 +3616,24 @@ document.addEventListener('click',function(event){
               ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(2, 0, 7, 0, Math.PI * 2); ctx.fill();
             }
           } else if (p.kind === 'card') {
-            // 축소된 카드 3장 (34x22)
             ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.8;
             ctx.beginPath(); ctx.roundRect(-17, -11, 34, 22, 4); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#1e293b'; ctx.fillRect(-12, -5, 8, 6);
-            ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(-14, 5, 28, 3);
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(-11, -4, 9, 7);
           } else if (p.kind === 'baseball') {
             ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           } else if (p.kind === 'soccer') {
-            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+            for (let k = 0; k < 5; k++) {
+              const a = (Math.PI * 2 * k) / 5;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a) * 7, Math.sin(a) * 7);
+              ctx.lineTo(Math.cos(a) * 19, Math.sin(a) * 19);
+              ctx.stroke();
+            }
           }
           ctx.restore();
         }
@@ -3555,6 +3670,7 @@ document.addEventListener('click',function(event){
             ctx.restore();
           });
 
+          // 펀치 & 식칼 (빨간 선 제거, 식칼 자체만 크게 뻗어나감)
           CombatEngine.punches.forEach((pn) => {
             ctx.save();
             if (pn.kind === 'knife') {
@@ -3566,18 +3682,17 @@ document.addEventListener('click',function(event){
               if (knifePhoto && knifePhoto.img) {
                 const kImg = knifePhoto.img;
                 const kw = 122;
-                const kh = Math.max(30, (kImg.height / (kImg.width || 1)) * kw * 1.45);
-                ctx.scale(-1, 1);
+                const kh = Math.max(32, (kImg.height / (kImg.width || 1)) * kw);
+                ctx.scale(-1, 1); // 칼날이 적 방향을 향하도록 반전
                 ctx.drawImage(kImg, -kw * 0.5, -kh * 0.5, kw, kh);
               } else {
-                ctx.scale(2.2, 2.2);
                 ctx.fillStyle = '#1e293b';
-                ctx.fillRect(-26, -3.5, 13, 7);
+                ctx.fillRect(-58, -7, 30, 14);
                 ctx.fillStyle = '#e2e8f0';
                 ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = 1.4;
+                ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(-13, -5.5); ctx.lineTo(18, -5.5); ctx.lineTo(26, 0); ctx.lineTo(18, 6.5); ctx.lineTo(-13, 6.5);
+                ctx.moveTo(-28, -14); ctx.lineTo(40, -14); ctx.lineTo(60, 0); ctx.lineTo(40, 15); ctx.lineTo(-28, 15);
                 ctx.closePath();
                 ctx.fill(); ctx.stroke();
               }
@@ -3621,7 +3736,7 @@ document.addEventListener('click',function(event){
             ctx.font = `900 ${pp.size}px sans-serif`;
             ctx.textAlign = 'center';
             ctx.strokeStyle = '#070b14';
-            ctx.lineWidth = Math.max(3.5, pp.size * 0.22);
+            ctx.lineWidth = pp.size >= 24 ? 5 : 3.5;
             ctx.strokeText(pp.text, pp.x, pp.y);
             ctx.fillStyle = pp.color;
             ctx.fillText(pp.text, pp.x, pp.y);
@@ -3634,6 +3749,9 @@ document.addEventListener('click',function(event){
         return { render };
       })();
 
+      /* =========================================================================
+       * MODULE 6: UI CONTROLLER & MAIN LOOP
+       * ========================================================================= */
       const UIController = (() => {
         const $ = (id) => document.getElementById(id);
         let rafId = null;
@@ -3660,7 +3778,7 @@ document.addEventListener('click',function(event){
         function renderSidePanel(side) {
           const panel = $(side === 0 ? 'panelP1' : 'panelP2');
           const selId = side === 0 ? 'selP1' : 'selP2';
-          const currentCharId = $(selId) ? $(selId).value : (side === 0 ? 'seo_yongwook' : 'im_jaemin');
+          const currentCharId = $(selId) ? $(selId).value : (side === 0 ? 'seo_yongwook' : 'shin_jihwan');
           const spec = CONFIG.CHARS[currentCharId];
 
           panel.innerHTML = '';
@@ -3790,7 +3908,7 @@ document.addEventListener('click',function(event){
 
         function syncDeploySelects() {
           const p1Val = $('selP1') ? $('selP1').value : 'seo_yongwook';
-          const p2Val = $('selP2') ? $('selP2').value : 'im_jaemin';
+          const p2Val = $('selP2') ? $('selP2').value : 'shin_jihwan';
           ['deploySelP1', 'deploySelP2'].forEach((id, idx) => {
             const sel = $(id);
             if (!sel) return;
@@ -3815,17 +3933,17 @@ document.addEventListener('click',function(event){
             const sub = $(`hudSub${idx}`);
             if (f.charId === 'choi_jinyoung') {
               const jugPct = Math.min(100, (f.jugCdTimer / f.spec.jugCd) * 100);
-              const truckPct = f.truckActive > 0 ? 100 : Math.min(100, (f.truckCdTimer / f.spec.truckCd) * 100);
+              const truckPct = f.truckActive ? 100 : Math.min(100, (f.truckCdTimer / f.spec.truckCd) * 100);
               sub.innerHTML = `
                 <div class="sub-bar-row"><span>🫧물통</span><div class="bar-track"><div class="bar-fill jug-fill" style="width:${jugPct}%"></div></div></div>
-                <div class="sub-bar-row"><span>🚚트럭</span><div class="bar-track"><div class="bar-fill truck-fill" style="width:${truckPct}%"></div></div></div>
+                <div class="sub-bar-row"><span>🚚배달</span><div class="bar-track"><div class="bar-fill truck-fill" style="width:${truckPct}%"></div></div></div>
               `;
             } else if (f.charId === 'kim_dongwoo') {
               const kiPct = Math.min(100, (f.kiTimer / f.spec.kiCd) * 100);
-              const chainPct = Math.min(100, (f.chainTimer / f.spec.chainCd) * 100);
+              const julPct = Math.min(100, (f.juldamTimer / f.spec.juldamCd) * 100);
               sub.innerHTML = `
-                <div class="sub-bar-row"><span>💨연기</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:${kiPct}%"></div></div></div>
-                <div class="sub-bar-row"><span>🚬줄담</span><div class="bar-track"><div class="bar-fill chain-fill" style="width:${chainPct}%"></div></div></div>
+                <div class="sub-bar-row"><span>💨오라</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:${kiPct}%"></div></div></div>
+                <div class="sub-bar-row"><span>🔥줄담</span><div class="bar-track"><div class="bar-fill juldam-fill" style="width:${julPct}%"></div></div></div>
               `;
             } else {
               const kiPct = Math.min(100, (f.kiTimer / f.spec.kiCd) * 100);
@@ -3851,26 +3969,34 @@ document.addEventListener('click',function(event){
             const chips = [];
             if (f.invulnTimer > 0) chips.push(`🛡️무적 ${f.invulnTimer.toFixed(1)}s`);
             if (f.burnTimer > 0) chips.push(`🔥화상`);
+            if (f.bleeds && f.bleeds.length > 0) {
+              const dots = [0, 1, 2].map((i) => (i < f.bleeds.length ? '●' : '○')).join('');
+              chips.push(`🩸출혈 ${f.bleeds.length}/3 ${dots}`);
+            }
             if (f.slowTimer > 0) chips.push(`💧감속`);
             if (f.hasteTimer > 0) chips.push(`🏃가속`);
             if (f.guardActive) chips.push(`🛡️막기 ${f.guardTimer.toFixed(1)}s`);
             if (f.awakened) chips.push(`🔥각성(-50%)`);
             if (f.transformTimer > 0) chips.push(`😈병신 ㅋㅋ`);
-            if (f.charId === 'lee_junmyeong' && !f.revived) chips.push(`✨부활 대기`);
             if (f.lieStacks > 0) chips.push(`💬잣지 ${f.lieStacks}/9`);
             if (f.charId === 'monkey_sungjun') chips.push(`⚙️다음 기어 ${(f.gearIndex % 3) + 1}`);
-            if (f.charId === 'seo_yongwook') chips.push(`🎬장비 랜덤 설치`);
-            if (f.seoFocusTimer > 0) chips.push(`🎯장비유도 ${f.seoFocusTimer.toFixed(1)}s`);
+            if (f.charId === 'seo_yongwook') chips.push(`🎬장비 랜덤 · 7타 ${f.seoBasicCount % 7}/7`);
+            if (f.seoFocusTimer > 0) chips.push(`🎯유도 ${f.seoFocusTimer.toFixed(1)}s`);
             else if (f.seoFocusStacks > 0) chips.push(`🎯포커스 ${f.seoFocusStacks}/3`);
-            if (f.truckActive > 0) chips.push(`🚚배달중(-50%)`);
+            if (f.truckActive) chips.push(`🚚배달중(-50%)`);
             if (f.charId === 'shin_jihwan') {
-              if (!f.shinTruckSpawned) chips.push(`🚚출격 ${Math.max(0, f.shinTruckTimer).toFixed(1)}s`);
-              else {
+              if (!f.shinTruckSpawned) {
+                chips.push(`🚚출격 ${Math.max(0, f.shinTruckTimer).toFixed(1)}s`);
+              } else {
                 const brokenCnt = CombatEngine.shinTrucks.filter((t) => t.alive && t.owner === f && t.broken).length;
-                if (brokenCnt > 0) chips.push(`⚠️고장 트럭 ${brokenCnt}대`);
+                if (brokenCnt > 0) chips.push(`⚠️트럭 고장 ${brokenCnt}대`);
               }
             }
-            $(`hudChips${idx}`).innerHTML = chips.map((c) => `<span class="chip">${c}</span>`).join('');
+            $(`hudChips${idx}`).innerHTML = chips.map((c) => {
+              const isBleed = c.startsWith('🩸출혈');
+              const st = isBleed ? ' style="background:rgba(225,29,72,0.28);border-color:#f43f5e;color:#fecdd3;"' : '';
+              return `<span class="chip"${st}>${c}</span>`;
+            }).join('');
           });
         }
 
@@ -3989,7 +4115,7 @@ document.addEventListener('click',function(event){
             }
           });
 
-          CombatEngine.setupMatch('seo_yongwook', 'im_jaemin');
+          CombatEngine.setupMatch('seo_yongwook', 'shin_jihwan');
 
           PhotoManager.init(() => {
             renderSidePanel(0);
