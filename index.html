@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMTAyMzk1NTMzMTE5NjYyNjMxOCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzhmMmRkZWU4YWUyMGJkY2Ffd2VhcG9uX2JhbGxfYmF0dGxlLmh0bWwtMjgzIn0sImV4cCI6MTc5NzI1OTM0OSwiaWF0IjoxNzk3MjU1NzQ5LCJhbGciOiJSUzI1NiJ9.aubSnGI8sBy8APwGBPyM4TxQXRoq30P9VyMXiV49gm2uxKbrUOWsTt1oIwT9stbF7TQUdvnzdiBz-mZxGQqYwF6LLuWjOq92BBpi8mfwkaln5nuxIt_zFphqb60EuhHGO754T6acwjGax-AzQVj9yhfnOHlJsU0OQ7EPrHMk34RBwbAgiwxFU5eQOKjAGMotzBPe0D8kJAZGnCya35c_ZxVTZBJ0ShOwATLZHhKEm7Y-UZtBNQdw9vBAvd54nE7VBfGngEOPGxjW4szH6Fvruv279pK6ypMG4Qy_j7SXnWTU9XyL2jdRtcUsDI3duAac9rVRZhYafsb7TDcWbttlsw","c_8f2ddee8ae20bdca_weapon_ball_battle.html-283")</script><script data-bard-client-injected="true">
+<html lang="ko"><head><script data-bard-client-injected="true">
   document.addEventListener('input', (event) => {
     if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
       const clonedDoc = document.cloneNode(true);
@@ -82,53 +78,6 @@
 
     event.preventDefault();
   }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
 })();</script><script data-bard-client-injected="true">
 let realOriginalGetUserMedia = null;
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -823,7 +772,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       --bg-dark: #070b14;
       --panel-bg: #101726;
       --card-bg: #172136;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
       --text-main: #f8fafc;
       --text-sub: #94a3b8;
       --p1: #38bdf8;
@@ -905,6 +854,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       gap: 4px;
       transition: transform 0.12s, background 0.15s;
       user-select: none;
+      text-decoration: none;
     }
     .btn:hover { background: #2c3b55; transform: translateY(-1px); }
     .btn:active { transform: translateY(0); }
@@ -1100,7 +1050,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     .hud-card.p1 { border-color: rgba(56, 189, 248, 0.4); }
     .hud-card.p2 { border-color: rgba(251, 113, 133, 0.4); }
-    .hud-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; }
+    .hud-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; }
+    .hud-hp-num { font-size: 1.08rem; font-weight: 900; color: #f8fafc; letter-spacing: 0.02em; }
     .bar-track {
       width: 100%;
       height: 8px;
@@ -1219,7 +1170,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <header class="top-bar">
     <div class="title-area">
       <h1>⚔️ 웨폰 볼 배틀 - 5인 커스텀 에디션</h1>
-      <p>모듈화 물리 오토배틀러 · 1:1 픽셀 림 글로우 · PC &amp; 모바일 반응형</p>
+      <p>6모듈 물리 오토배틀러 · 1:1 픽셀 림 글로우 · PC &amp; 모바일 반응형</p>
     </div>
     <div class="toolbar">
       <button id="btnStartPause" class="btn btn-primary">▶ 시작</button>
@@ -1244,17 +1195,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span class="badge badge-p1">PLAYER 1 (SKY)</span>
         <span id="p1StateTxt" class="state-label">READY</span>
       </div>
-      <select id="selP1" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 125)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
+      <select id="selP1" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 100)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
       <div id="cardP1" class="info-card">
             <div class="info-head">
-              <span>🚚 최진영</span>
-              <span class="stat-pill">HP 150 · SPD 185</span>
+              <span>🤥 이준명</span>
+              <span class="stat-pill">HP 100 · SPD 195</span>
             </div>
-            <div class="info-desc"><strong>패시브:</strong> 💧 18.9L 물통 1타 즉폭: 본인 공격 적중 시 대형 물통 즉시 폭발</div>
-            <div><strong>💧 500ml 생수통 투척 (1.25s)</strong><div class="info-desc">무반사 500ml 생수통 투척(속도 430, 피해 5). 벽 충돌 시 물보라 파쇄.</div></div>
-            <div><strong>🫧 물통 설치(3.5s) &amp; 🚚 생수 트럭(9.0s)</strong><div class="info-desc">3.5초마다 18.9L 물통(HP 10, 최대 3개, 75px 이격) 설치 — 파괴 시 10방향 물방울(각 3 피해) 연쇄 폭발. 9초마다 1.15초간 트럭 2.3배 돌진(적 충돌 시 13 피해 후 즉시 종료).</div></div>
+            <div class="info-desc"><strong>패시브:</strong> 💥 잣지 9스택 &amp; 😈 조롱: 진짜 공격 적중·9스택 폭발 시 1.8초 조롱(분신 공유)</div>
+            <div><strong>💬 거짓말 탄환 3발 (1.35s)</strong><div class="info-desc">꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 4 피해 + 가짜 2발 0 피해 "뻥!").</div></div>
+            <div><strong>👥 완전 위장 분신술 (Ki 3.2s)</strong><div class="info-desc">본체와 100% 동일한 위장 분신 소환(최대 2체, 7초 지속). 분신 공격도 잣지 9스택(10 피해) 누적, 1타에 소멸.</div></div>
           </div>
-      <div id="photosP1" class="photo-list editor-only"></div>
+      <div id="photosP1" class="photo-list editor-only"><div class="photo-row"><div class="photo-meta"><img class="thumb" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%23161b22%22%2F%3E%3Ctext%20x%3D%2218%22%20y%3D%2223%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3E%F0%9F%A4%A5%3C%2Ftext%3E%3C%2Fsvg%3E"><span class="slot-title">기본 사진</span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%23161b22%22%2F%3E%3Ctext%20x%3D%2218%22%20y%3D%2223%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3E%F0%9F%A4%A5%3C%2Ftext%3E%3C%2Fsvg%3E"><span class="slot-title">😈 조롱/변신 사진</span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div></div>
     </section>
 
     <!-- Center Column: 600x600 Arena + Compact HUD + Combat Log -->
@@ -1263,7 +1214,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <canvas id="arenaCanvas" width="600" height="600"></canvas>
 
         <div id="readyOverlay" class="overlay ready-mask show">
-          <div id="readyMatchTxt" class="vs-pill">🚚 최진영 VS 🚬 김동우</div>
+          <div id="readyMatchTxt" class="vs-pill">🤥 이준명 VS 🥋 임재민</div>
           <button id="btnOverlayStart" class="btn btn-primary btn-cta">⚔️ 전투 시작 (START BATTLE)</button>
         </div>
 
@@ -1278,26 +1229,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="hud-grid">
         <div class="hud-card p1">
           <div class="hud-top">
-            <span id="hudP1Name">🚚 최진영</span>
-            <span id="hudP1HpTxt">150 / 150</span>
+            <span id="hudP1Name">🤥 이준명</span>
+            <span id="hudP1HpTxt" class="hud-hp-num">100 / 100</span>
           </div>
           <div class="bar-track"><div id="hudP1HpBar" class="bar-fill hp-fill" style="width: 100%;"></div></div>
-          <div id="hudP1KiArea">
-                <div class="dual-bars">
-                  <div class="bar-track" title="물통 쿨타임"><div class="bar-fill jug-fill" style="width:42.857142857142854%"></div></div>
-                  <div class="bar-track" title="트럭 쿨타임"><div class="bar-fill truck-fill" style="width:0%"></div></div>
-                </div></div>
+          <div id="hudP1KiArea"><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
           <div id="hudP1Chips" class="status-chips"></div>
         </div>
 
         <div class="hud-card p2">
           <div class="hud-top">
-            <span id="hudP2Name">🚬 김동우</span>
-            <span id="hudP2HpTxt">150 / 150</span>
+            <span id="hudP2Name">🥋 임재민</span>
+            <span id="hudP2HpTxt" class="hud-hp-num">150 / 150</span>
           </div>
           <div class="bar-track"><div id="hudP2HpBar" class="bar-fill hp-fill" style="width: 100%;"></div></div>
           <div id="hudP2KiArea"><div class="bar-track"><div class="bar-fill ki-fill" style="width:0%"></div></div></div>
-          <div id="hudP2Chips" class="status-chips"></div>
+          <div id="hudP2Chips" class="status-chips"><span class="chip">🦶피격 0/3</span></div>
         </div>
       </div>
 
@@ -1310,17 +1257,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span class="badge badge-p2">PLAYER 2 (ROSE)</span>
         <span id="p2StateTxt" class="state-label">READY</span>
       </div>
-      <select id="selP2" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 125)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
+      <select id="selP2" class="char-select"><option value="choi_jinyoung">🚚 최진영 (HP 150)</option><option value="kim_dongwoo">🚬 김동우 (HP 150)</option><option value="lee_junmyeong">🤥 이준명 (HP 100)</option><option value="im_jaemin">🥋 임재민 (HP 150)</option><option value="monkey_sungjun">👒 몽키 D 성준 (HP 150)</option></select>
       <div id="cardP2" class="info-card">
             <div class="info-head">
-              <span>🚬 김동우</span>
-              <span class="stat-pill">HP 150 · SPD 175</span>
+              <span>🥋 임재민</span>
+              <span class="stat-pill">HP 150 · SPD 200</span>
             </div>
-            <div class="info-desc"><strong>패시브:</strong> 🚬 흡연 자해: 투척 시 자신에게 -3 HP (최소 1 HP 유지)</div>
-            <div><strong>🚬 담배꽁초 투척 (1.9s)</strong><div class="info-desc">단발 가드(≥0.35s) 담배꽁초(속도 470, 직접 8 피해) + 비중첩 3.0초 화상(0.75초마다 2 피해).</div></div>
-            <div><strong>💨 이동형 간접흡연 오라 (Ki 5.5s)</strong><div class="info-desc">3.5초간 김동우 중심 반경 130px 원형 연기 오라 생성 — 내부 적에게 0.25초마다 1 틱뎀.</div></div>
+            <div class="info-desc"><strong>패시브:</strong> 🦶 3대 피격 날라차기: 피격 3회마다 고속 유도 날라차기(20 / 각성 25 피해)</div>
+            <div><strong>🥋 반격 특화 (근접 평타 없음)</strong><div class="info-desc">근거리 접촉 시 일반 타격 피해 없음 — 피격 3회마다 날라차기 반격에 집중.</div></div>
+            <div><strong>🛡️ 1회성 막기(4.0s) &amp; 🔥 각성(HP≤30%)</strong><div class="info-desc">비각성 시 4.0초마다 1회성 막기(피해 30% 경감 후 해제). HP 30% 이하 영구 각성 시 주기적 막기 대신 상시 피해 30% 감소 + 날라차기(25 피해 · 고속) 강화.</div></div>
           </div>
-      <div id="photosP2" class="photo-list editor-only"></div>
+      <div id="photosP2" class="photo-list editor-only"><div class="photo-row"><div class="photo-meta"><img class="thumb" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%23161b22%22%2F%3E%3Ctext%20x%3D%2218%22%20y%3D%2223%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%8B%3C%2Ftext%3E%3C%2Fsvg%3E"><span class="slot-title">기본 사진</span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%23161b22%22%2F%3E%3Ctext%20x%3D%2218%22%20y%3D%2223%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%8B%3C%2Ftext%3E%3C%2Fsvg%3E"><span class="slot-title">🥋 날라차기 사진</span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%23161b22%22%2F%3E%3Ctext%20x%3D%2218%22%20y%3D%2223%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%8B%3C%2Ftext%3E%3C%2Fsvg%3E"><span class="slot-title">🔥 각성 사진</span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><div class="photo-row"><div class="photo-meta"><img class="thumb" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%23161b22%22%2F%3E%3Ctext%20x%3D%2218%22%20y%3D%2223%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%8B%3C%2Ftext%3E%3C%2Fsvg%3E"><span class="slot-title">⚡ 각성 날라차기 사진</span></div><div class="photo-actions"><input type="file" accept="image/*" style="display: none;"><button class="btn btn-sm btn-primary">업로드</button></div></div><label class="photo-row" style="cursor: pointer; justify-content: flex-start;"><input type="checkbox"><span class="slot-title">↔️ 날라차기 방향 반전</span></label></div>
     </section>
   </main>
 
@@ -1334,7 +1281,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button id="btnCloseModal" class="btn btn-sm">✕ 닫기</button>
       </div>
       <div class="modal-note">
-        샌드박스 환경에서 자동 다운로드가 차단될 경우 <strong>[🌐 새 탭에서 열어 저장 (Ctrl+S)]</strong> 또는 <strong>[📋 전체 코드 클립보드 복사]</strong>를 사용해 <code>index.html</code>로 저장하세요.
+        샌드박스 환경에서 자동 다운로드가 차단될 경우 <strong>[🌐 새 탭에서 열어 저장 (Ctrl+S)]</strong> 또는 <strong>[📋 전체 코드 클립보드 복사]</strong>를 눌러 메모장에 붙여넣은 뒤 파일 형식을 <code>모든 파일(*.*)</code>, 이름을 <code>index.html</code>로 저장하세요.
       </div>
       <div class="modal-btns">
         <button id="btnModalOpenTab" class="btn btn-violet">🌐 새 탭에서 열어 저장 (Ctrl+S)</button>
@@ -1348,6 +1295,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <script id="embeddedPhotosScript">
     window.EMBEDDED_PHOTOS = {};
     window.DEPLOY_MODE = true;
+    window.IM_KICK_FLIP_INVERT = false;
   </script>
 
   <script>
@@ -1360,7 +1308,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const CONFIG = {
         ARENA: 600,
         FLOOR_Y: 572,
-        MAX_PHOTO_DIM: 360,
+        MAX_PHOTO_DIM: 380,
         CAPS: { particles: 140, popups: 40, projectiles: 85, shockwaves: 18, puddles: 26, logs: 40, trails: 20 },
         LIE_TEXTS: ['진짜임', 'ㄹㅇ', '팩트', '믿어'],
         CHARS: {
@@ -1377,13 +1325,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             truckDur: 1.15,
             slots: [
               { key: 'base', label: '기본 사진' },
-              { key: 'truck', label: '🚚 트럭 탑승 사진' }
+              { key: 'truck', label: '🚚 생수 트럭 사진' }
             ],
             passive: '💧 18.9L 물통 1타 즉폭: 본인 공격 적중 시 대형 물통 즉시 폭발',
             basicTitle: '💧 500ml 생수통 투척 (1.25s)',
             basicDesc: '무반사 500ml 생수통 투척(속도 430, 피해 5). 벽 충돌 시 물보라 파쇄.',
             specialTitle: '🫧 물통 설치(3.5s) & 🚚 생수 트럭(9.0s)',
-            specialDesc: '3.5초마다 18.9L 물통(HP 10, 최대 3개, 75px 이격) 설치 — 파괴 시 10방향 물방울(각 3 피해) 연쇄 폭발. 9초마다 1.15초간 트럭 2.3배 돌진(적 충돌 시 13 피해 후 즉시 종료).'
+            specialDesc: '3.5초마다 18.9L 물통(HP 10, 최대 3개, 75px 이격) 설치 — 파괴 시 물방울 6갈래(각 3 피해) 사방 폭발. 9초마다 1.15초간 트럭 2.2배 돌진(적 충돌 시 13 피해 후 즉시 종료).'
           },
           kim_dongwoo: {
             id: 'kim_dongwoo',
@@ -1391,31 +1339,34 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             emoji: '🚬',
             color: '#f97316',
             maxHp: 150,
-            speed: 175,
+            speed: 170,
             radius: 34,
             kiCd: 5.5,
             slots: [{ key: 'base', label: '기본 사진' }],
             passive: '🚬 흡연 자해: 투척 시 자신에게 -3 HP (최소 1 HP 유지)',
             basicTitle: '🚬 담배꽁초 투척 (1.9s)',
-            basicDesc: '단발 가드(≥0.35s) 담배꽁초(속도 470, 직접 8 피해) + 비중첩 3.0초 화상(0.75초마다 2 피해).',
+            basicDesc: '단발 가드(≥0.28s) 담배꽁초(속도 470, 직접 8 피해) + 비중첩 3.0초 화상(0.75초마다 2 피해).',
             specialTitle: '💨 이동형 간접흡연 오라 (Ki 5.5s)',
-            specialDesc: '3.5초간 김동우 중심 반경 130px 원형 연기 오라 생성 — 내부 적에게 0.25초마다 1 틱뎀.'
+            specialDesc: '3.5초간 김동우 중심 반경 130px 원형 연기 오라 생성 — 내부 적에게 0.25초마다 1 틱뎀 + 꽁초 1발 즉시 투척.'
           },
           lee_junmyeong: {
             id: 'lee_junmyeong',
             name: '이준명',
             emoji: '🤥',
             color: '#a855f7',
-            maxHp: 125,
+            maxHp: 100,
             speed: 195,
             radius: 33,
             kiCd: 3.2,
-            slots: [{ key: 'base', label: '기본 사진' }],
-            passive: '💥 거짓말 8스택: 진짜·가짜 말풍선 합산 8회 적중 시 16 폭발 피해',
+            slots: [
+              { key: 'base', label: '기본 사진' },
+              { key: 'alt', label: '😈 조롱/변신 사진' }
+            ],
+            passive: '💥 잣지 9스택 & 😈 조롱: 진짜 공격 적중·9스택 폭발 시 1.8초 조롱(분신 공유)',
             basicTitle: '💬 거짓말 탄환 3발 (1.35s)',
-            basicDesc: '꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 7 피해 + 가짜 2발 0 피해 "뻥!").',
+            basicDesc: '꼬리 달린 말풍선 3발 부채꼴 발사(진짜 1발 4 피해 + 가짜 2발 0 피해 "뻥!").',
             specialTitle: '👥 완전 위장 분신술 (Ki 3.2s)',
-            specialDesc: '본체와 100% 동일한 위장 분신 소환(최대 2체, 7초 지속). 분신 공격도 8스택 누적, 1타에 소멸.'
+            specialDesc: '본체와 100% 동일한 위장 분신 소환(최대 2체, 7초 지속). 분신 공격도 잣지 9스택(10 피해) 누적, 1타에 소멸.'
           },
           im_jaemin: {
             id: 'im_jaemin',
@@ -1425,16 +1376,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             maxHp: 150,
             speed: 200,
             radius: 34,
-            kiCd: 4.5,
+            kiCd: 4.0,
             slots: [
               { key: 'base', label: '기본 사진' },
-              { key: 'awake', label: '🔥 각성 사진' }
+              { key: 'kick', label: '🥋 날라차기 사진' },
+              { key: 'awaken', label: '🔥 각성 사진' },
+              { key: 'awakenKick', label: '⚡ 각성 날라차기 사진' }
             ],
-            passive: '🦶 3대 피격 반격 날라차기: 피격 3회마다 고속 유도 날라차기(11 / 각성 16 피해)',
-            basicTitle: '👊 근접 돌진 정권 (1.5s)',
-            basicDesc: '근거리 접근 시 고속 돌진 정권 타격(6 피해) + 3회 피격 반격 날라차기.',
-            specialTitle: '🛡️ 주기적 막기(4.5s) & 🔥 각성(HP≤30%)',
-            specialDesc: 'HP > 30% 시 4.5초마다 2초간 육각 방패 막기(-30% 피해). HP 30% 이하 영구 각성 시 막기 해제 + 이속 증가 & 날라차기 16 피해.'
+            passive: '🦶 3대 피격 날라차기: 피격 3회마다 고속 유도 날라차기(20 / 각성 25 피해)',
+            basicTitle: '🥋 반격 특화 (근접 평타 없음)',
+            basicDesc: '근거리 접촉 시 일반 타격 피해 없음 — 피격 3회마다 날라차기 반격에 집중.',
+            specialTitle: '🛡️ 1회성 막기(4.0s) & 🔥 각성(HP≤30%)',
+            specialDesc: '비각성 시 4.0초마다 1회성 막기(피해 30% 경감 후 해제). HP 30% 이하 영구 각성 시 주기적 막기 대신 상시 피해 30% 감소 + 날라차기(25 피해 · 고속) 강화.'
           },
           monkey_sungjun: {
             id: 'monkey_sungjun',
@@ -1442,15 +1395,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             emoji: '👒',
             color: '#ef4444',
             maxHp: 150,
-            speed: 190,
+            speed: 200,
             radius: 34,
-            kiCd: 4.4,
+            kiCd: 4.8,
             slots: [{ key: 'base', label: '기본 사진' }],
             passive: '🔄 기어 순환: Ki 충전마다 광명기어 1 → 2 → 3 순서로 발동',
             basicTitle: '👊 고무고무 난타 (0.95s)',
-            basicDesc: '상대 방향 부채꼴로 늘어나는 고무 주먹 7연타(사거리 105px, 타당 3 피해, 0.042초 간격).',
-            specialTitle: '⚙️ 광명기어 1 · 2 · 3 (Ki 4.4s)',
-            specialDesc: '기어1: 양변기(12 피해, 무반사 + 감속 물줄기 -45%) → 기어2: IC카드 부메랑(왕복 7 피해) → 기어3: 야구공(12)·축구공(7, 무한반사)·배트(15) 중 택1 투척!'
+            basicDesc: '상대 방향 부채꼴로 늘어나는 고무 주먹 7연타(사거리 82px, 타당 3 피해, 0.042초 간격).',
+            specialTitle: '⚙️ 광명기어 1 · 2 · 3 (Ki 4.8s)',
+            specialDesc: '기어1: 양변기(11 피해, 무반사 + 감속 물줄기 -45%) → 기어2: IC카드 부메랑(왕복 7 피해) → 기어3: 야구공(7, 고속)·축구공(7, 무한반사)·배트(15) 중 택1 투척!'
           }
         }
       };
@@ -1713,8 +1666,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         let elapsed = 0;
         let hitStop = 0;
         let shake = 0;
-        let p1Id = 'choi_jinyoung';
-        let p2Id = 'kim_dongwoo';
+        let p1Id = 'lee_junmyeong';
+        let p2Id = 'im_jaemin';
 
         let fighters = [];
         let clones = [];
@@ -1778,12 +1731,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             burnSource: null,
             slowTimer: 0,
             lieStacks: 0,
+            transformTimer: 0,
             auraTimer: 0,
             auraTick: 0,
             hitCount: 0,
             kickTimer: 0,
             kickConnected: false,
-            guardTimer: 0,
+            guardActive: false,
             awakened: false,
             gatlingLeft: 0,
             gatlingTick: 0,
@@ -1840,7 +1794,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
         }
 
-        function dealDamage(attacker, target, amount, hx, hy, kb = 120, opts = {}) {
+        function applyDamage(attacker, target, amount, hx, hy, kb = 120, opts = {}) {
           if (!target || !target.alive || state !== 'RUNNING') return;
           if (!Number.isFinite(amount) || amount <= 0) return;
 
@@ -1853,9 +1807,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
 
           let dmg = Math.round(amount);
-          if (target.charId === 'im_jaemin' && !target.awakened && target.guardTimer > 0) {
-            dmg = Math.max(1, Math.round(dmg * 0.7));
-            addPopup(target.x, target.y - 34, '🛡️막기 -30%', '#38bdf8', 12);
+          if (target.charId === 'im_jaemin') {
+            if (target.awakened) {
+              dmg = Math.max(1, Math.round(dmg * 0.7));
+            } else if (target.guardActive) {
+              dmg = Math.max(1, Math.round(dmg * 0.7));
+              target.guardActive = false;
+              addSparks(target.x, target.y, '#38bdf8', 10, 160);
+            }
           }
 
           target.hp = Math.max(0, target.hp - dmg);
@@ -1895,12 +1854,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               const foe = fighters[1 - target.side];
               if (foe && foe.alive) {
                 const ang = Math.atan2(foe.y - target.y, foe.x - target.x);
-                const kSpd = target.awakened ? 860 : 490;
+                const kSpd = target.awakened ? 960 : 780;
                 target.vx = Math.cos(ang) * kSpd;
                 target.vy = Math.sin(ang) * kSpd;
               }
               addShockwave(target.x, target.y, target.awakened ? '#ef4444' : '#3b82f6', 85);
-              addPopup(target.x, target.y - 34, '🦶반격 날라차기!', target.awakened ? '#f87171' : '#60a5fa', 15);
+              addPopup(target.x, target.y - 34, '날라차기', target.awakened ? '#f87171' : '#60a5fa', 15);
               AudioSystem.special();
             }
           }
@@ -1908,11 +1867,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           // Im Jaemin Permanent Awakening at HP <= 30%
           if (target.charId === 'im_jaemin' && !target.awakened && target.hp > 0 && target.hp <= target.maxHp * 0.3) {
             target.awakened = true;
-            target.guardTimer = 0;
+            target.guardActive = false;
             addShockwave(target.x, target.y, '#ef4444', 130);
             addSparks(target.x, target.y, '#f97316', 20, 240);
-            addPopup(target.x, target.y - 36, '🔥각성! 막기 해제', '#f87171', 15);
-            callbacks.onLog(`🔥 임재민 HP 30% 이하 각성! 막기 해제 & 날라차기(16) 강화!`);
+            addPopup(target.x, target.y - 36, '🔥각성! 상시 -30%', '#f87171', 15);
+            callbacks.onLog(`🔥 임재민 HP 30% 이하 각성! 상시 피해 30% 감소 & 날라차기(25) 강화!`);
             AudioSystem.heavy();
           }
 
@@ -1930,7 +1889,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         function shootCigarette(owner, angle, applyRecoil) {
           if (owner.cigGuard > 0) return;
-          owner.cigGuard = 0.35;
+          owner.cigGuard = 0.28;
           if (applyRecoil && owner.hp > 1) {
             owner.hp = Math.max(1, owner.hp - 3);
             addPopup(owner.x, owner.y - 26, '흡연 자해 -3', '#fb923c', 12);
@@ -1963,16 +1922,59 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               owner: realOwner,
               isReal,
               word: CONFIG.LIE_TEXTS[Math.floor(Math.random() * CONFIG.LIE_TEXTS.length)],
-              x: source.x + Math.cos(a) * (source.radius + 10),
-              y: source.y + Math.sin(a) * (source.radius + 10),
-              vx: Math.cos(a) * 355,
-              vy: Math.sin(a) * 355,
-              radius: 16,
+              x: source.x + Math.cos(a) * (source.radius + 8),
+              y: source.y + Math.sin(a) * (source.radius + 8),
+              vx: Math.cos(a) * 380,
+              vy: Math.sin(a) * 380,
+              rot: 0,
+              rotSpd: 0,
+              radius: 14,
               bounces: 0,
-              dmg: isReal ? 7 : 0,
-              kb: isReal ? 130 : 0,
+              dmg: isReal ? 4 : 0,
+              kb: isReal ? 120 : 0,
               life: 2.8
             }, CONFIG.CAPS.projectiles);
+          }
+        }
+
+        function triggerLeeTransform(owner) {
+          if (!owner || !owner.alive || owner.charId !== 'lee_junmyeong') return;
+          const wasTransformed = owner.transformTimer > 0;
+          owner.transformTimer = 1.8;
+          if (!wasTransformed) {
+            addShockwave(owner.x, owner.y, '#d946ef', 90);
+            addSparks(owner.x, owner.y, '#e879f9', 14, 190);
+            addPopup(owner.x, owner.y - 38, '병신 ㅋㅋ', '#e879f9', 16);
+            AudioSystem.special();
+          }
+        }
+
+        function incrementLieStack(attacker, target) {
+          if (target.isClone || !target.alive) return;
+          target.lieStacks++;
+          if (target.lieStacks >= 9) {
+            target.lieStacks = 0;
+            triggerLeeTransform(attacker);
+            addShockwave(target.x, target.y, '#a855f7', 115);
+            applyDamage(attacker, target, 10, target.x, target.y, 240, {
+              heavy: true,
+              label: '💥잣지 9스택!',
+              color: '#e879f9',
+              spark: '#c084fc'
+            });
+            callbacks.onLog(`💥 이준명 잣지 9스택 폭발! ${target.def.name}에게 10 피해!`);
+          }
+        }
+
+        function triggerLeeTransform(owner) {
+          if (!owner || !owner.alive || owner.charId !== 'lee_junmyeong') return;
+          const wasTransformed = owner.transformTimer > 0;
+          owner.transformTimer = 1.8;
+          if (!wasTransformed) {
+            addShockwave(owner.x, owner.y, '#d946ef', 90);
+            addSparks(owner.x, owner.y, '#e879f9', 14, 190);
+            addPopup(owner.x, owner.y - 38, '😈 변신!', '#e879f9', 15);
+            AudioSystem.special();
           }
         }
 
@@ -1981,8 +1983,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           target.lieStacks++;
           if (target.lieStacks >= 8) {
             target.lieStacks = 0;
+            triggerLeeTransform(attacker);
             addShockwave(target.x, target.y, '#a855f7', 115);
-            dealDamage(attacker, target, 16, target.x, target.y, 240, {
+            applyDamage(attacker, target, 16, target.x, target.y, 240, {
               heavy: true,
               label: '💥거짓말 8스택!',
               color: '#e879f9',
@@ -2027,11 +2030,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           shake = Math.max(shake, 6);
           addShockwave(jug.x, jug.y, '#38bdf8', 95);
           addSparks(jug.x, jug.y, '#67e8f9', 16, 220);
-          addPopup(jug.x, jug.y - 22, popupText || '🫧💥물통 폭발!', '#38bdf8', 14);
+          if (popupText) addPopup(jug.x, jug.y - 22, popupText, '#38bdf8', 14);
           AudioSystem.heavy();
 
-          for (let i = 0; i < 10; i++) {
-            const a = (Math.PI * 2 * i) / 10;
+          const baseAngle = Math.random() * Math.PI * 2;
+          for (let i = 0; i < 6; i++) {
+            const a = baseAngle + (Math.PI * 2 * i) / 6;
             capPush(projectiles, {
               kind: 'droplet',
               owner: jug.owner,
@@ -2058,9 +2062,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             f.basicCd = 1.9;
             f.auraTimer = 3.5;
             f.auraTick = 0;
+            shootCigarette(f, toEnemy, false);
             addShockwave(f.x, f.y, '#94a3b8', 130);
             addPopup(f.x, f.y - 32, '💨간접흡연 오라!', '#cbd5e1', 15);
-            callbacks.onLog(`💨 김동우 [간접흡연 오라] 3.5초 발동!`);
+            callbacks.onLog(`💨 김동우 [간접흡연 오라] 3.5초 발동 + 담배꽁초 투척!`);
           } else if (f.charId === 'lee_junmyeong') {
             const activeClones = clones.filter((c) => c.owner === f && c.alive);
             if (activeClones.length >= 2) activeClones[0].alive = false;
@@ -2087,10 +2092,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             callbacks.onLog(`👥 이준명 [완전 위장 분신술] 소환!`);
           } else if (f.charId === 'im_jaemin') {
             if (!f.awakened) {
-              f.guardTimer = 2.0;
+              f.guardActive = true;
               addShockwave(f.x, f.y, '#38bdf8', 75);
-              addPopup(f.x, f.y - 32, '🛡️막기! (-30%)', '#38bdf8', 14);
-              callbacks.onLog(`🛡️ 임재민 [막기] 2초 발동 (받는 피해 30% 경감)`);
+              callbacks.onLog(`🛡️ 임재민 [방어 태세] 활성화! (다음 피격 1회 30% 경감)`);
             }
           } else if (f.charId === 'monkey_sungjun') {
             const gear = (f.gearIndex % 3) + 1;
@@ -2108,7 +2112,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 rotSpd: 0,
                 radius: 34,
                 bounces: 0,
-                dmg: 12,
+                dmg: 11,
                 kb: 210,
                 life: 3.8,
                 puddleTick: 0
@@ -2145,18 +2149,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   owner: f,
                   x: f.x + Math.cos(toEnemy) * (f.radius + 10),
                   y: f.y + Math.sin(toEnemy) * (f.radius + 10),
-                  vx: Math.cos(toEnemy) * 560,
-                  vy: Math.sin(toEnemy) * 560,
+                  vx: Math.cos(toEnemy) * 680,
+                  vy: Math.sin(toEnemy) * 680,
                   rot: 0,
-                  rotSpd: 18,
+                  rotSpd: 22,
                   radius: 12,
                   bounces: 0,
-                  dmg: 12,
-                  kb: 160,
+                  dmg: 7,
+                  kb: 150,
                   life: 2.5
                 }, CONFIG.CAPS.projectiles);
                 addPopup(f.x, f.y - 32, '⚾기어3: 야구공!', '#fde047', 14);
-                callbacks.onLog(`⚾ 몽키 D 성준 [기어3: 야구공] 투척!`);
+                callbacks.onLog(`⚾ 몽키 D 성준 [기어3: 고속 야구공] 투척!`);
               } else if (pick === 1) {
                 capPush(projectiles, {
                   kind: 'soccer',
@@ -2276,7 +2280,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               f.burnTick -= dt;
               if (f.burnTick <= 0) {
                 f.burnTick = 0.75;
-                dealDamage(f.burnSource, f, 2, f.x, f.y - 10, 0, {
+                applyDamage(f.burnSource, f, 2, f.x, f.y - 10, 0, {
                   isDot: true, silent: true, label: '🔥-2', color: '#fb923c', spark: '#fb923c'
                 });
                 AudioSystem.sizzle();
@@ -2285,16 +2289,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
 
             if (f.slowTimer > 0) f.slowTimer -= dt;
-            if (f.guardTimer > 0) f.guardTimer -= dt;
+            if (f.transformTimer > 0) f.transformTimer = Math.max(0, f.transformTimer - dt);
 
             let moveSpd = f.def.speed * (f.slowTimer > 0 ? 0.55 : 1) * (f.awakened ? 1.22 : 1);
             if (f.kickTimer > 0) {
               f.kickTimer -= dt;
-              moveSpd = f.awakened ? 860 : 490;
-              capPush(trails, { x: f.x, y: f.y, color: f.awakened ? '#ef4444' : '#3b82f6', life: 0.16, maxLife: 0.16 }, CONFIG.CAPS.trails);
+              moveSpd = f.awakened ? 960 : 780;
+              capPush(trails, { x: f.x, y: f.y, color: f.awakened ? '#facc15' : '#3b82f6', life: 0.16, maxLife: 0.16 }, CONFIG.CAPS.trails);
             } else if (f.truckActive > 0) {
               f.truckActive -= dt;
-              moveSpd = f.def.speed * 2.3;
+              moveSpd = f.def.speed * 2.2;
               if (Math.random() < 0.45) addSparks(f.x - f.facing * 26, f.y + 14, '#94a3b8', 1, 60);
             }
             regulateSpeed(f, moveSpd);
@@ -2316,8 +2320,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               if (f.auraTick <= 0) {
                 f.auraTick = 0.25;
                 if (Math.hypot(enemy.x - f.x, enemy.y - f.y) <= 130 + enemy.radius) {
-                  dealDamage(f, enemy, 1, enemy.x, enemy.y - 8, 0, {
-                    isDot: true, silent: true, label: '💨-1', color: '#cbd5e1', spark: '#94a3b8'
+                  applyDamage(f, enemy, 1, enemy.x, enemy.y - 8, 0, {
+                    isDot: true, silent: true, label: '-1', color: '#cbd5e1', spark: '#94a3b8'
                   });
                   if (state !== 'RUNNING') break;
                 }
@@ -2337,8 +2341,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   f.truckCdTimer = 0;
                   f.truckActive = f.def.truckDur;
                   const ang = Math.atan2(enemy.y - f.y, enemy.x - f.x);
-                  f.vx = Math.cos(ang) * f.def.speed * 2.3;
-                  f.vy = Math.sin(ang) * f.def.speed * 2.3;
+                  f.vx = Math.cos(ang) * f.def.speed * 2.2;
+                  f.vy = Math.sin(ang) * f.def.speed * 2.2;
                   addShockwave(f.x, f.y, '#f97316', 95);
                   addPopup(f.x, f.y - 32, '🚚생수 트럭 돌진!', '#fb923c', 15);
                   callbacks.onLog(`🚚 최진영 [생수 트럭] 탑승 고속 돌진!`);
@@ -2363,7 +2367,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               if (f.gatlingTick <= 0) {
                 f.gatlingTick = 0.042;
                 const a = f.gatlingAngle + (Math.random() * 2 - 1) * (38 * Math.PI / 180);
-                const reach = 105;
+                const reach = 82;
                 const tx = f.x + Math.cos(a) * reach;
                 const ty = f.y + Math.sin(a) * reach;
                 punches.push({ x: f.x, y: f.y, tx, ty, angle: a, life: 0.1, maxLife: 0.1 });
@@ -2373,7 +2377,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   const dx = t.x - f.x, dy = t.y - f.y;
                   if (Math.hypot(dx, dy) <= reach + t.radius) {
                     const diff = Math.abs(Math.atan2(Math.sin(Math.atan2(dy, dx) - a), Math.cos(Math.atan2(dy, dx) - a)));
-                    if (diff < 0.36) dealDamage(f, t, 3, t.x, t.y, 45, { spark: '#ef4444' });
+                    if (diff < 0.36) applyDamage(f, t, 3, t.x, t.y, 45, { spark: '#ef4444' });
                   }
                 });
                 f.gatlingLeft--;
@@ -2394,16 +2398,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 f.basicCd = 1.35;
                 shootLieSpread(f, f, toEnemy, false);
               } else if (f.charId === 'im_jaemin') {
-                const targets = [enemy, ...clones.filter((c) => c.alive && c.side !== f.side)];
-                const near = targets.find((t) => Math.hypot(t.x - f.x, t.y - f.y) <= f.radius + t.radius + 36);
-                if (near) {
-                  f.basicCd = 1.5;
-                  f.vx = Math.cos(toEnemy) * 340;
-                  f.vy = Math.sin(toEnemy) * 340;
-                  dealDamage(f, near, 6, near.x, near.y, 135, { label: '👊돌진 정권 -6', color: '#60a5fa', spark: '#38bdf8' });
-                } else {
-                  f.basicCd = 0.25;
-                }
+                f.basicCd = 1.0;
               } else if (f.charId === 'monkey_sungjun') {
                 f.basicCd = 0.95;
                 f.gatlingLeft = 7;
@@ -2450,25 +2445,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
             if (f0.kickTimer > 0 && !f0.kickConnected) {
               f0.kickConnected = true; f0.kickTimer = 0;
-              const kDmg = f0.awakened ? 16 : 11;
-              dealDamage(f0, f1, kDmg, f1.x, f1.y, f0.awakened ? 520 : 320, {
-                heavy: true, label: `🦶반격 날라차기 -${kDmg}!`, color: '#38bdf8'
+              const kDmg = f0.awakened ? 25 : 20;
+              applyDamage(f0, f1, kDmg, f1.x, f1.y, f0.awakened ? 520 : 320, {
+                heavy: true, label: `날라차기 -${kDmg}!`, color: f0.awakened ? '#facc15' : '#38bdf8'
               });
             }
             if (state === 'RUNNING' && f1.kickTimer > 0 && !f1.kickConnected) {
               f1.kickConnected = true; f1.kickTimer = 0;
-              const kDmg = f1.awakened ? 16 : 11;
-              dealDamage(f1, f0, kDmg, f0.x, f0.y, f1.awakened ? 520 : 320, {
-                heavy: true, label: `🦶반격 날라차기 -${kDmg}!`, color: '#38bdf8'
+              const kDmg = f1.awakened ? 25 : 20;
+              applyDamage(f1, f0, kDmg, f0.x, f0.y, f1.awakened ? 520 : 320, {
+                heavy: true, label: `날라차기 -${kDmg}!`, color: f1.awakened ? '#facc15' : '#38bdf8'
               });
             }
             if (state === 'RUNNING' && f0.truckActive > 0) {
               f0.truckActive = 0;
-              dealDamage(f0, f1, 13, f1.x, f1.y, 310, { heavy: true, label: '🚚💥트럭 충돌! -13', color: '#fb923c' });
+              applyDamage(f0, f1, 13, f1.x, f1.y, 310, { heavy: true, label: '🚚💥충돌 종료! -13', color: '#fb923c' });
             }
             if (state === 'RUNNING' && f1.truckActive > 0) {
               f1.truckActive = 0;
-              dealDamage(f1, f0, 13, f0.x, f0.y, 310, { heavy: true, label: '🚚💥트럭 충돌! -13', color: '#fb923c' });
+              applyDamage(f1, f0, 13, f0.x, f0.y, 310, { heavy: true, label: '🚚💥충돌 종료! -13', color: '#fb923c' });
             }
           }
 
@@ -2487,7 +2482,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
             if (enemy.truckActive > 0 && Math.hypot(enemy.x - c.x, enemy.y - c.y) < enemy.radius + c.radius) {
               enemy.truckActive = 0;
-              dealDamage(enemy, c, 13, c.x, c.y, 200, { heavy: true });
+              addPopup(enemy.x, enemy.y - 30, '🚚💥충돌 종료!', '#fb923c', 14);
+              applyDamage(enemy, c, 13, c.x, c.y, 200, { heavy: true });
             }
           }
 
@@ -2510,7 +2506,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             const enemy = fighters[1 - pd.owner.side];
             if (Math.hypot(enemy.x - pd.x, enemy.y - pd.y) < pd.radius + enemy.radius * 0.7) {
               enemy.slowTimer = 2.2;
-              addPopup(enemy.x, enemy.y - 24, '💧미끄럼! (-45%)', '#38bdf8', 12);
               puddles.splice(i, 1);
             }
           }
@@ -2581,7 +2576,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               if (!target.alive) continue;
               if (Math.hypot(p.x - target.x, p.y - target.y) < p.radius + target.radius) {
                 if (p.kind === 'cigarette') {
-                  dealDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#fb923c' });
+                  applyDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#fb923c' });
                   if (!target.isClone) {
                     const burning = target.burnTimer > 0;
                     target.burnTimer = 3.0;
@@ -2593,7 +2588,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   hitBody = true;
                 } else if (p.kind === 'lie') {
                   if (p.isReal) {
-                    dealDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#c084fc', label: '팩트폭격 -7' });
+                    applyDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#c084fc', label: '팩트폭격 -4' });
+                    triggerLeeTransform(p.owner);
                   } else {
                     addPopup(p.x, p.y - 12, '뻥!', '#c084fc', 12);
                     AudioSystem.pop();
@@ -2604,10 +2600,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 } else if (p.kind === 'card') {
                   if (p.hitCd <= 0) {
                     p.hitCd = 0.35;
-                    dealDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#fde047' });
+                    applyDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { spark: '#fde047' });
                   }
                 } else {
-                  dealDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { heavy: p.dmg >= 12, spark: '#38bdf8' });
+                  applyDamage(p.owner, target, p.dmg, p.x, p.y, p.kb, { heavy: p.dmg >= 12, spark: '#38bdf8' });
                   p.life = 0;
                   hitBody = true;
                 }
@@ -2622,7 +2618,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               if (!jug.alive || p.originJug === jug) continue;
               if (Math.hypot(p.x - jug.x, p.y - jug.y) < p.radius + jug.radius) {
                 if (p.owner === jug.owner) {
-                  detonateJug(jug, '💥1타 즉폭!');
+                  detonateJug(jug, '');
                 } else {
                   jug.hp -= Math.max(2, p.dmg);
                   jug.flash = 0.1;
@@ -2855,8 +2851,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             ctx.restore();
           }
 
+          // Lee Junmyeong Transformed Aura (Shared by Main & Clones)
+          const leeTransformed = ent.charId === 'lee_junmyeong' && refOwner.transformTimer > 0;
+          if (leeTransformed) {
+            ctx.save();
+            const pulse = 1 + Math.sin(sec * 16) * 0.09;
+            const g = ctx.createRadialGradient(x, y, r * 0.45, x, y, r * 1.5 * pulse);
+            g.addColorStop(0, 'rgba(232, 121, 249, 0.4)');
+            g.addColorStop(0.6, 'rgba(168, 85, 247, 0.32)');
+            g.addColorStop(1, 'rgba(168, 85, 247, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(x, y, r * 1.5 * pulse, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
           const drivingTruck = !ent.isClone && ent.charId === 'choi_jinyoung' && ent.truckActive > 0;
           const truckPhoto = drivingTruck ? PhotoManager.get('choi_jinyoung', 'truck') : null;
+          const kicking = !ent.isClone && ent.charId === 'im_jaemin' && ent.kickTimer > 0;
+          const kickPhoto = kicking
+            ? (ent.awakened
+              ? (PhotoManager.get('im_jaemin', 'awakenKick') || PhotoManager.get('im_jaemin', 'kick') || PhotoManager.get('im_jaemin', 'awaken'))
+              : PhotoManager.get('im_jaemin', 'kick'))
+            : null;
 
           if (drivingTruck && truckPhoto) {
             ctx.save();
@@ -2871,23 +2887,59 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               ctx.stroke();
             }
             ctx.restore();
-            drawPhoto(truckPhoto, x, y, 130, rim, ent.flash, ent.vx > 0, true);
+            drawPhoto(truckPhoto, x, y, 132, rim, ent.flash, ent.vx > 0, true);
+          } else if (kicking && kickPhoto) {
+            ctx.save();
+            const dir = ent.vx >= 0 ? 1 : -1;
+            ctx.strokeStyle = ent.awakened ? 'rgba(250, 204, 21, 0.9)' : 'rgba(56, 189, 248, 0.85)';
+            ctx.lineWidth = ent.awakened ? 3.5 : 3;
+            for (let s = -1; s <= 1; s++) {
+              const sy = y + s * 14;
+              ctx.beginPath();
+              ctx.moveTo(x - dir * 42, sy);
+              ctx.lineTo(x - dir * (74 + Math.sin(sec * 36 + s) * 10), sy);
+              ctx.stroke();
+            }
+            ctx.restore();
+            const kickGlow = ent.awakened ? '#facc15' : rim;
+            const kickScale = ent.awakened ? 1.3 : 1.25;
+            let flipKick = dir > 0;
+            if (window.IM_KICK_FLIP_INVERT) flipKick = !flipKick;
+            drawPhoto(kickPhoto, x, y, r * 2.35 * kickScale, kickGlow, ent.flash, flipKick, false);
           } else {
-            const slot = (ent.charId === 'im_jaemin' && refOwner.awakened && PhotoManager.get('im_jaemin', 'awake')) ? 'awake' : 'base';
+            let slot = 'base';
+            if (leeTransformed && PhotoManager.get('lee_junmyeong', 'alt')) {
+              slot = 'alt';
+            } else if (!ent.isClone && ent.charId === 'im_jaemin' && ent.awakened && PhotoManager.get('im_jaemin', 'awaken')) {
+              slot = 'awaken';
+            }
             const photo = PhotoManager.get(ent.charId, slot);
 
             if (photo) {
-              drawPhoto(photo, x, y, r * 2.35, rim, ent.flash, false, false);
+              const boxSize = leeTransformed ? r * 2.35 * (1.15 + Math.sin(sec * 18) * 0.03) : r * 2.35;
+              const drawRim = leeTransformed ? '#e879f9' : (ent.awakened ? '#facc15' : rim);
+              drawPhoto(photo, x, y, boxSize, drawRim, ent.flash, false, false);
             } else {
               ctx.save();
               if (ent.flash > 0) ctx.filter = 'brightness(2.0)';
-              drawFallbackAvatar(x, y, r, ent.def, ent.side, !ent.isClone && ent.kickTimer > 0, ent.facing);
+              if (leeTransformed) {
+                ctx.translate(x, y);
+                ctx.scale(1.15, 1.15);
+                drawFallbackAvatar(0, 0, r, { ...ent.def, emoji: '😈' }, ent.side, false, ent.facing);
+                ctx.fillStyle = '#e879f9';
+                ctx.beginPath();
+                ctx.moveTo(-12, -r * 0.65); ctx.lineTo(-18, -r * 1.05); ctx.lineTo(-4, -r * 0.78); ctx.closePath(); ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(12, -r * 0.65); ctx.lineTo(18, -r * 1.05); ctx.lineTo(4, -r * 0.78); ctx.closePath(); ctx.fill();
+              } else {
+                drawFallbackAvatar(x, y, r, ent.def, ent.side, kicking, ent.facing);
+              }
               ctx.restore();
             }
             if (drivingTruck) drawPorterTruck(x, y + 12, ent.facing, sec);
           }
 
-          if (!ent.isClone && ent.charId === 'im_jaemin' && !ent.awakened && ent.guardTimer > 0) {
+          if (!ent.isClone && ent.charId === 'im_jaemin' && !ent.awakened && ent.guardActive) {
             drawHexShield(x, y, r, ent.facing);
           }
 
@@ -2900,9 +2952,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           ctx.fillStyle = refOwner.hp / refOwner.maxHp > 0.3 ? '#10b981' : '#ef4444';
           ctx.fillRect(bx, by, bw * (refOwner.hp / refOwner.maxHp), 7);
 
-          ctx.font = 'bold 10px sans-serif';
-          ctx.fillStyle = '#f8fafc';
+          ctx.font = '900 14px sans-serif';
           ctx.textAlign = 'center';
+          ctx.fillStyle = '#000';
+          ctx.fillText(`${Math.ceil(refOwner.hp)}`, x + 1, by - 2);
+          ctx.fillStyle = '#f8fafc';
           ctx.fillText(`${Math.ceil(refOwner.hp)}`, x, by - 3);
 
           if (refOwner.charId === 'choi_jinyoung') {
@@ -2937,9 +2991,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
           let topY = y - r - 10;
           if (refOwner.lieStacks > 0) {
-            ctx.font = 'bold 11px sans-serif'; ctx.fillStyle = '#e879f9'; ctx.textAlign = 'center';
-            ctx.fillText(`거짓 ${refOwner.lieStacks}/8`, x, topY);
-            topY -= 13;
+            ctx.font = 'bold 12px sans-serif'; ctx.fillStyle = '#e879f9'; ctx.textAlign = 'center';
+            ctx.fillText(`잣지 x${refOwner.lieStacks}`, x, topY);
+            topY -= 14;
+          }
+          if (leeTransformed) {
+            ctx.font = 'bold 12px sans-serif'; ctx.fillStyle = '#e879f9'; ctx.textAlign = 'center';
+            ctx.fillText('병신 ㅋㅋ', x, topY);
+            topY -= 14;
           }
           if (!ent.isClone && refOwner.burnTimer > 0) {
             ctx.font = 'bold 11px sans-serif'; ctx.fillStyle = '#fb923c'; ctx.textAlign = 'center';
@@ -3156,6 +3215,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const isDeploy = Boolean(window.DEPLOY_MODE);
         let exportState = { content: '', filename: 'index.html', url: null };
         let toastTimer = null;
+        let rafId = null;
 
         function $(id) { return document.getElementById(id); }
 
@@ -3216,9 +3276,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             const chips = [];
             if (f.burnTimer > 0) chips.push(`🔥화상`);
             if (f.slowTimer > 0) chips.push(`💧감속`);
-            if (f.guardTimer > 0) chips.push(`🛡️막기`);
-            if (f.awakened) chips.push(`🔥각성`);
-            if (f.lieStacks > 0) chips.push(`💬거짓 ${f.lieStacks}/8`);
+            if (f.guardActive) chips.push(`🛡️방어`);
+            if (f.awakened) chips.push(`🔥각성(-30%)`);
+            if (f.transformTimer > 0) chips.push(`😈병신 ㅋㅋ`);
+            if (f.lieStacks > 0) chips.push(`💬잣지 ${f.lieStacks}/9`);
             if (f.charId === 'im_jaemin') chips.push(`🦶피격 ${f.hitCount}/3`);
             if (f.charId === 'monkey_sungjun') chips.push(`⚙️다음 기어 ${(f.gearIndex % 3) + 1}`);
             if (f.truckActive > 0) chips.push(`🚚돌진중`);
@@ -3343,72 +3404,77 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             row.appendChild(acts);
             list.appendChild(row);
           });
-        }
 
-        function openExportModal(title, filename, htmlStr) {
-          try { if (exportState.url) URL.revokeObjectURL(exportState.url); } catch (e) {}
-          let url = null;
-          try {
-            url = URL.createObjectURL(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }));
-          } catch (e) {}
-          exportState = { content: htmlStr, filename, url };
-
-          const dl = $('linkDownload');
-          if (dl && url) {
-            dl.href = url;
-            dl.download = filename;
-            try { dl.click(); } catch (e) {}
+          if (c.id === 'im_jaemin') {
+            const optRow = document.createElement('label');
+            optRow.className = 'photo-row';
+            optRow.style.cursor = 'pointer';
+            optRow.style.justifyContent = 'flex-start';
+            const chk = document.createElement('input');
+            chk.type = 'checkbox';
+            chk.checked = Boolean(window.IM_KICK_FLIP_INVERT);
+            chk.addEventListener('change', () => {
+              window.IM_KICK_FLIP_INVERT = chk.checked;
+              renderSidePanel(0);
+              renderSidePanel(1);
+            });
+            const lbl = document.createElement('span');
+            lbl.className = 'slot-title';
+            lbl.textContent = '↔️ 날라차기 방향 반전';
+            optRow.appendChild(chk);
+            optRow.appendChild(lbl);
+            list.appendChild(optRow);
           }
-          const kb = Math.max(1, Math.round(htmlStr.length / 1024));
-          if ($('exportTitle')) $('exportTitle').textContent = `${title} (${kb} KB)`;
-          if ($('exportCode')) $('exportCode').value = htmlStr;
-          if ($('exportModal')) $('exportModal').classList.add('show');
         }
 
-        function exportHtml(deployMode) {
+        function exportHtml(deploy) {
           try {
-            const docClone = document.documentElement.cloneNode(true);
-            const bodyClone = docClone.querySelector('body');
-            if (bodyClone) {
-              bodyClone.classList.remove('deploy-preview');
-              if (deployMode) bodyClone.classList.add('deploy-mode');
-              else bodyClone.classList.remove('deploy-mode');
+            const clone = document.documentElement.cloneNode(true);
+            const body = clone.querySelector('body');
+            if (body) {
+              body.classList.remove('deploy-preview');
+              if (deploy) body.classList.add('deploy-mode');
+              else body.classList.remove('deploy-mode');
             }
-            const logClone = docClone.querySelector('#combatLog');
-            if (logClone) logClone.innerHTML = '';
-            const rClone = docClone.querySelector('#readyOverlay');
-            if (rClone) rClone.classList.add('show');
-            const eClone = docClone.querySelector('#endOverlay');
-            if (eClone) eClone.classList.remove('show');
-            const mClone = docClone.querySelector('#exportModal');
-            if (mClone) mClone.classList.remove('show');
-            const cClone = docClone.querySelector('#exportCode');
-            if (cClone) cClone.textContent = '';
+            const modal = clone.querySelector('#exportModal');
+            if (modal) modal.classList.remove('show');
+            const toast = clone.querySelector('#toast');
+            if (toast) toast.classList.remove('show');
 
-            if (deployMode) {
-              const p1L = docClone.querySelector('#photosP1');
-              const p2L = docClone.querySelector('#photosP2');
-              if (p1L) p1L.innerHTML = '';
-              if (p2L) p2L.innerHTML = '';
-            }
-
-            const safeJson = PhotoManager.exportJSON().replace(/<\//g, '<\\/');
-            const oldScript = docClone.querySelector('#embeddedPhotosScript');
+            const oldScript = clone.querySelector('#embeddedPhotosScript');
+            const newScript = document.createElement('script');
+            newScript.id = 'embeddedPhotosScript';
+            newScript.textContent =
+              '\n    window.EMBEDDED_PHOTOS = ' + PhotoManager.exportJSON() + ';\n' +
+              '    window.DEPLOY_MODE = ' + (deploy ? 'true' : 'false') + ';\n' +
+              '    window.IM_KICK_FLIP_INVERT = ' + (window.IM_KICK_FLIP_INVERT ? 'true' : 'false') + ';\n  ';
             if (oldScript && oldScript.parentNode) {
-              const newScript = document.createElement('script');
-              newScript.id = 'embeddedPhotosScript';
-              newScript.textContent = `\n    window.EMBEDDED_PHOTOS = ${safeJson};\n    window.DEPLOY_MODE = ${deployMode ? 'true' : 'false'};\n  `;
               oldScript.parentNode.replaceChild(newScript, oldScript);
             }
 
-            const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
-            openExportModal(
-              deployMode ? '🚀 배포용 HTML (index.html)' : '⬇️ 편집용 HTML',
-              deployMode ? 'index.html' : 'weapon_ball_battle_editor.html',
-              fullHtml
-            );
+            const htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const filename = deploy ? 'index.html' : 'weapon_ball_battle_editor.html';
+
+            if (exportState.url) {
+              try { URL.revokeObjectURL(exportState.url); } catch (e) {}
+            }
+            const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            exportState = { content: htmlText, filename, url };
+
+            if ($('exportTitle')) {
+              $('exportTitle').textContent = deploy
+                ? '🚀 배포용 index.html 내보내기'
+                : '⬇️ 편집용 HTML 백업 내보내기';
+            }
+            if ($('exportCode')) $('exportCode').value = htmlText;
+            if ($('linkDownload')) {
+              $('linkDownload').href = url;
+              $('linkDownload').download = filename;
+            }
+            if ($('exportModal')) $('exportModal').classList.add('show');
           } catch (err) {
-            showToast('⚠️ HTML 내보내기 중 오류가 발생했습니다.');
+            showToast('⚠️ 내보내기 중 오류가 발생했습니다.');
           }
         }
 
@@ -3451,7 +3517,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               opt.textContent = `${c.emoji} ${c.name} (HP ${c.maxHp})`;
               sel.appendChild(opt);
             });
-            sel.value = idx === 0 ? 'choi_jinyoung' : 'kim_dongwoo';
+            sel.value = idx === 0 ? 'lee_junmyeong' : 'im_jaemin';
             sel.addEventListener('change', () => {
               renderSidePanel(idx);
               CombatEngine.setupMatch($('selP1').value, $('selP2').value);
@@ -3519,22 +3585,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
           renderSidePanel(0);
           renderSidePanel(1);
-          CombatEngine.setupMatch('choi_jinyoung', 'kim_dongwoo');
+          CombatEngine.setupMatch('lee_junmyeong', 'im_jaemin');
 
           PhotoManager.init(() => {
             renderSidePanel(0);
             renderSidePanel(1);
           });
 
+          if (rafId !== null) cancelAnimationFrame(rafId);
           let last = performance.now();
           function loop(now) {
             const dt = (now - last) * 0.001;
             last = now;
             CombatEngine.tick(dt);
             Renderer.drawFrame(now);
-            requestAnimationFrame(loop);
+            rafId = requestAnimationFrame(loop);
           }
-          requestAnimationFrame(loop);
+          rafId = requestAnimationFrame(loop);
         }
 
         return { init };
