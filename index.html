@@ -908,7 +908,7 @@ document.addEventListener('click',function(event){
             name: '이준명',
             emoji: '🤥',
             color: '#a855f7',
-            maxHp: 80,
+            maxHp: 75,
             speed: 195,
             radius: 33,
             kiCd: 3.2,
@@ -916,7 +916,7 @@ document.addEventListener('click',function(event){
               { key: 'base', label: '기본 사진', file: 'lee' },
               { key: 'alt', label: '😈 조롱/변신 사진', file: 'lee_taunt' }
             ],
-            passive: '💥 잣지 9스택(9 피해 · 폭발마다 투사체 +1, 최대 5발) & 😈 1회 부활(HP 20 · 일시 무적 & 고속 이동 "빨았어 ㅋㅋ")',
+            passive: '💥 잣지 9스택(9 피해 · 폭발마다 투사체 +1, 최대 5발) & 😈 1회 부활(HP 20 · 짧은 무적 & 고속 이동 "빨았어 ㅋㅋ")',
             basicTitle: '💬 거짓말 탄환 2~5발 (1.35s)',
             basicDesc: '초기 2발(모두 가짜 "뻥!" · 0 피해, 적중 시 잣지 스택 누적) 부채꼴 발사. 잣지 스택 폭발마다 투사체 1발씩 증가(최대 5발, 분신 공유).',
             specialTitle: '👥 완전 위장 분신술 (Ki 3.2s)',
@@ -941,7 +941,7 @@ document.addEventListener('click',function(event){
             basicTitle: '👊 기본 근접공격 (0.9s)',
             basicDesc: '근거리의 적 캐릭터 및 모든 오브젝트(물통·촬영장비·분신)에 4 피해를 입힙니다.',
             specialTitle: '🛡️ 단기 막기(1.5s) & 🔥 각성(HP≤30%)',
-            specialDesc: '비각성 시 4.0초마다 1.5초간 1회성 막기(30% 경감). HP 30% 이하 영구 각성 시 도트 포함 모든 피해 50% 반내림(0.5→0) + 날라차기(20 피해) 강화.'
+            specialDesc: '비각성 시 4.0초마다 1.5초간 1회성 막기(30% 경감). HP 30% 이하 영구 각성 시 도트 포함 모든 피해 30% 경감 + 이동속도 대폭 증가 + 날라차기(20 피해) 강화.'
           },
           monkey_sungjun: {
             id: 'monkey_sungjun',
@@ -1494,7 +1494,7 @@ document.addEventListener('click',function(event){
 
           if (target.charId === 'im_jaemin') {
             if (target.awakened) {
-              dmg = Math.floor(dmg * 0.5);
+              dmg = Math.floor(dmg * 0.7);
             } else if (target.guardActive && target.guardTimer > 0) {
               dmg = Math.max(0, Math.floor(dmg * 0.7));
               target.guardActive = false;
@@ -1536,11 +1536,11 @@ document.addEventListener('click',function(event){
             AudioSystem.hit();
           }
 
-          // 이준명 1회 부활 (HP 20 + 일시 무적 1.8s + 고속 이동 2.4s + 대형 이펙트)
+          // 이준명 1회 부활 (HP 20 + 짧은 무적 1.5s + 고속 이동 2.4s + 대형 이펙트)
           if (target.charId === 'lee_junmyeong' && target.hp <= 0 && !target.revived) {
             target.revived = true;
             target.hp = 20;
-            target.invulnTimer = 1.8;
+            target.invulnTimer = 1.5;
             target.hasteTimer = 2.4;
             target.transformTimer = 2.2;
             target.burnTimer = 0;
@@ -1553,7 +1553,7 @@ document.addEventListener('click',function(event){
             addSparks(target.x, target.y, '#e879f9', 36, 300);
             addSparks(target.x, target.y, '#facc15', 24, 240);
             addPopup(target.x, target.y - target.radius - 26, '빨았어 ㅋㅋ', '#facc15', 34, 1.45);
-            callbacks.onLog(`😈 이준명 부활! "빨았어 ㅋㅋ" (HP 20 · 일시 무적 & 고속 이동)`);
+            callbacks.onLog(`😈 이준명 부활! "빨았어 ㅋㅋ" (HP 20 · 무적 1.5s & 고속 이동)`);
             AudioSystem.heavy();
             return;
           }
@@ -1565,8 +1565,8 @@ document.addEventListener('click',function(event){
             target.guardTimer = 0;
             addShockwave(target.x, target.y, '#ef4444', 130);
             addSparks(target.x, target.y, '#f97316', 20, 240);
-            addPopup(target.x, target.y - 36, '🔥각성! 모든 피해 -50%', '#f87171', 15);
-            callbacks.onLog(`🔥 임재민 HP 30% 이하 각성! 모든 피해 50% 감소(반내림) & 날라차기(20) 강화!`);
+            addPopup(target.x, target.y - 36, '🔥각성! 피해-30% & 고속', '#f87171', 15);
+            callbacks.onLog(`🔥 임재민 HP 30% 이하 각성! 피해 30% 경감 + 이동속도 대폭 증가 + 날라차기(20) 강화!`);
             AudioSystem.heavy();
           }
 
@@ -2398,7 +2398,8 @@ document.addEventListener('click',function(event){
             }
 
             const bleedSlow = f.bleeds && f.bleeds.length > 0 ? Math.max(0.55, 1 - f.bleeds.length * 0.12) : 1.0;
-            const speedMod = (f.slowTimer > 0 ? 0.55 : 1.0) * bleedSlow * (f.hasteTimer > 0 ? 1.85 : 1.0);
+            const awakeSpeedMod = (f.charId === 'im_jaemin' && f.awakened) ? 1.5 : 1.0;
+            const speedMod = (f.slowTimer > 0 ? 0.55 : 1.0) * bleedSlow * (f.hasteTimer > 0 ? 1.85 : 1.0) * awakeSpeedMod;
             const baseSpd = f.spec.speed * speedMod;
 
             if (f.kickTimer > 0) {
@@ -2813,7 +2814,7 @@ document.addEventListener('click',function(event){
 
             c.basicCd -= dt;
             if (c.basicCd <= 0) {
-              c.basicCd = 1.5;
+              c.basicCd = 1.35;
               const enemy = fighters[1 - c.side];
               const toAng = Math.atan2(enemy.y - c.y, enemy.x - c.x);
               shootLieSpread(c.owner, c, toAng, true);
@@ -3310,13 +3311,20 @@ document.addEventListener('click',function(event){
             if (ref.charId === 'choi_jinyoung') {
               const jugRatio = Math.max(0, Math.min(1, ref.jugCdTimer / ref.spec.jugCd));
               const truckRatio = ref.truckActive ? 1 : Math.max(0, Math.min(1, ref.truckCdTimer / ref.spec.truckCd));
-              const halfW = (bw - 2) * 0.5;
+              // 대형물통 바 (김동우 1단 오라 바와 동일한 노란색)
               ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
               ctx.beginPath(); ctx.roundRect(bx - 1, by + 8, bw + 2, 6, 2); ctx.fill();
-              ctx.fillStyle = '#22d3ee';
-              if (jugRatio > 0) ctx.fillRect(bx, by + 9, halfW * jugRatio, 4);
-              ctx.fillStyle = '#fb923c';
-              if (truckRatio > 0) ctx.fillRect(bx + halfW + 2, by + 9, halfW * truckRatio, 4);
+              ctx.fillStyle = '#facc15';
+              if (jugRatio > 0) {
+                ctx.beginPath(); ctx.roundRect(bx, by + 9, bw * jugRatio, 4, 2); ctx.fill();
+              }
+              // 생수 트럭 배달 바 (김동우 2단 줄담 바와 동일한 주황-빨강)
+              ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+              ctx.beginPath(); ctx.roundRect(bx - 1, by + 15, bw + 2, 6, 2); ctx.fill();
+              ctx.fillStyle = '#f97316';
+              if (truckRatio > 0) {
+                ctx.beginPath(); ctx.roundRect(bx, by + 16, bw * truckRatio, 4, 2); ctx.fill();
+              }
             } else if (ref.charId === 'kim_dongwoo') {
               const kiRatio = Math.max(0, Math.min(1, ref.kiTimer / ref.spec.kiCd));
               const julRatio = Math.max(0, Math.min(1, ref.juldamTimer / ref.spec.juldamCd));
@@ -3968,8 +3976,8 @@ document.addEventListener('click',function(event){
               const jugPct = Math.min(100, (f.jugCdTimer / f.spec.jugCd) * 100);
               const truckPct = f.truckActive ? 100 : Math.min(100, (f.truckCdTimer / f.spec.truckCd) * 100);
               sub.innerHTML = `
-                <div class="sub-bar-row"><span>🫧물통</span><div class="bar-track"><div class="bar-fill jug-fill" style="width:${jugPct}%"></div></div></div>
-                <div class="sub-bar-row"><span>🚚배달</span><div class="bar-track"><div class="bar-fill truck-fill" style="width:${truckPct}%"></div></div></div>
+                <div class="sub-bar-row"><span>🫧물통</span><div class="bar-track"><div class="bar-fill ki-fill" style="width:${jugPct}%"></div></div></div>
+                <div class="sub-bar-row"><span>🚚배달</span><div class="bar-track"><div class="bar-fill juldam-fill" style="width:${truckPct}%"></div></div></div>
               `;
             } else if (f.charId === 'kim_dongwoo') {
               const kiPct = Math.min(100, (f.kiTimer / f.spec.kiCd) * 100);
@@ -4008,7 +4016,7 @@ document.addEventListener('click',function(event){
             if (f.slowTimer > 0) chips.push(`💧감속`);
             if (f.hasteTimer > 0) chips.push(`🏃가속`);
             if (f.guardActive) chips.push(`🛡️막기 ${f.guardTimer.toFixed(1)}s`);
-            if (f.awakened) chips.push(`🔥각성(-50%)`);
+            if (f.awakened) chips.push(`🔥각성(-30%·고속)`);
             if (f.transformTimer > 0) chips.push(`😈병신 ㅋㅋ`);
             if (f.lieStacks > 0) chips.push(`💬잣지 ${f.lieStacks}/9`);
             if (f.charId === 'lee_junmyeong') chips.push(`💬투사체 ${f.lieProjCount}/5`);
